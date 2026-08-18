@@ -74,7 +74,7 @@ const COMMANDS: CommandSpec[] = [
       href: null,
       lines: [
         output({ text: formatUptime({ since: UPTIME_ORIGIN, now }) }),
-        note({ text: 'Counted from the start of the Computer Engineering programme, Sept 2012.' }),
+        note({ text: 'Counted from the Computer Engineering programme completing, July 2014.' }),
       ],
     }),
   },

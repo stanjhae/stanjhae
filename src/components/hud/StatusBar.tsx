@@ -85,7 +85,7 @@ export function StatusBar() {
 
         {/* ── Uptime ───────────────────────────────────────────────────────
             The counter is the conceit in one line: the career as a process
-            that has been running since 2012 and has not been restarted. */}
+            that has been running since 2014 and has not been restarted. */}
         <HStack gap="xs" className="hidden min-w-0 md:flex">
           <Text variant="label" as="span" tone="faint" className="shrink-0">
             UPTIME

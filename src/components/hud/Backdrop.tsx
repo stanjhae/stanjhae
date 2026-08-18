@@ -14,8 +14,12 @@ import { createBackdropRenderer, type BackdropRenderer } from './backdrop-gl';
 const TARGET_FPS = 30;
 const FRAME_BUDGET_MS = 1000 / TARGET_FPS;
 
-/** DAYLIGHT OPS needs a lighter hand — dark ink on paper reads far louder. */
-const GAIN_BY_THEME: Record<string, number> = { dark: 1, light: 0.55 };
+/**
+ * DAYLIGHT OPS needs a lighter hand — dark ink on paper reads far louder. The
+ * two are not a fixed ratio: the shader was pulled back for both themes, and
+ * light needs a little of that back or the field disappears into the paper.
+ */
+const GAIN_BY_THEME: Record<string, number> = { dark: 1, light: 0.7 };
 
 /**
  * THE INSTRUMENT FIELD.
@@ -123,7 +127,7 @@ export function Backdrop() {
         <HudCanvas
           ref={canvasRef}
           className={cn('absolute inset-0 h-full w-full opacity-0', {
-            'opacity-90 light:opacity-70': fieldActive,
+            'opacity-70 light:opacity-60': fieldActive,
           })}
         />
       )}

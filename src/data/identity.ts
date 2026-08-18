@@ -11,17 +11,19 @@ import type { ContactChannel, HeadlineStat, Identity } from './types';
 /**
  * UPTIME ORIGIN — the epoch the live counter runs from.
  *
- * The CV states "12+ YRS BUILDING SOFTWARE" and dates the Covenant University
- * Computer Engineering programme from 2012. Those two facts pin the same
- * starting point: the counter runs from the beginning of that programme, which
- * is when the software actually started getting written.
+ * The counter must say exactly what the CV says: "12+ YRS BUILDING SOFTWARE".
+ * That claim is the ceiling as well as the floor here — a live readout that
+ * climbs past the source document is the one failure this site cannot afford,
+ * because every figure on it is supposed to trace back to the CV.
  *
- * September is the standard Nigerian university intake month, so 1 Sept 2012 is
- * the defensible constant. It is also conservative with respect to the CV's own
- * claim — "12+" is a floor, and a 2012 origin only ever reads higher, never
- * lower. Fixed in UTC so the server and the client agree on the digits.
+ * So the origin is the completion of the Covenant University Computer
+ * Engineering programme, which the CV dates 2012–2014. The Nigerian academic
+ * session runs to midsummer, so 1 July 2014 is the defensible constant: it is
+ * the last dated fact before the professional record begins, and it reads 12
+ * years and change today rather than the near-fourteen an intake-date origin
+ * would assert. Fixed in UTC so the server and the client agree on the digits.
  */
-export const UPTIME_ORIGIN_ISO = '2012-09-01T00:00:00.000Z';
+export const UPTIME_ORIGIN_ISO = '2014-07-01T00:00:00.000Z';
 export const UPTIME_ORIGIN = new Date(UPTIME_ORIGIN_ISO);
 
 /**
@@ -96,7 +98,7 @@ const headlineStats: HeadlineStat[] = [
     label: 'BUILDING SOFTWARE',
     display: '12+ YRS',
     odometer: { value: 12, prefix: '', suffix: '+ YRS' },
-    source: 'Continuous since 2012',
+    source: 'Continuous since 2014, Covenant University onward',
   },
   {
     id: 'zero-to-one',

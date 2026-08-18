@@ -877,7 +877,15 @@ export async function createGlobeScene({
        so labels are de-collided vertically within each side and joined back to
        their marker by a leader line rather than allowed to overprint. */
     const lineHeight = compact ? 11 : 13;
-    const blockHeight = lineHeight * 2 + 4;
+    const titleSize = compact ? 9 : 10.5;
+    const metaSize = compact ? 8 : 9;
+
+    /* Not overlapping is not the same as reading as two separate labels. The
+       block a placement occupies is its title cap-height plus the meta line
+       below it; the clear air on top of that is what stops a pair like
+       Budapest/Debrecen looking like one four-line caption that wrapped. */
+    const clearAir = compact ? 10 : 14;
+    const blockHeight = titleSize + lineHeight + clearAir;
 
     for (const direction of [1, -1] as const) {
       const column = placements
@@ -892,9 +900,6 @@ export async function createGlobeScene({
         }
       }
     }
-
-    const titleSize = compact ? 9 : 10.5;
-    const metaSize = compact ? 8 : 9;
 
     for (const { marker, anchorX, anchorY, direction, labelY, alpha } of placements) {
       const colour = marker.current ? palette.signal : palette.ink;

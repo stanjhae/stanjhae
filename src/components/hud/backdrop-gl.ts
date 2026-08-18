@@ -86,7 +86,11 @@ void main() {
   // Concentrated low and centre, gone by the edges, so the chrome always wins.
   float falloff = 1.0 - smoothstep(0.06, 0.86, distance(uv, vec2(0.5, 0.24)));
 
-  float alpha = (bands * 0.5 + haze * 0.14 + sweep * 0.22) * (0.18 + falloff * 0.95) * uGain;
+  // Weights are deliberately lopsided. The haze is the term that reads as a
+  // cloud behind the headline, so it is held down hardest; the bands are the
+  // instrument line and keep most of their amplitude. The floor on the falloff
+  // is what let the field reach the corners, so it comes down with them.
+  float alpha = (bands * 0.4 + haze * 0.05 + sweep * 0.18) * (0.09 + falloff * 0.85) * uGain;
   alpha = clamp(alpha, 0.0, 1.0);
 
   vec3 color = mix(uField, uBloom, clamp(bands * 0.75 + sweep, 0.0, 1.0));
