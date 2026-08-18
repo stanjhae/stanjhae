@@ -1,0 +1,125 @@
+import type { Metadata, Viewport } from 'next';
+import { Archivo, Geist_Mono } from 'next/font/google';
+import type { ReactNode } from 'react';
+
+import { Providers } from '@/app/providers';
+import { BOOT_INIT_SCRIPT } from '@/components/boot/boot-init-script';
+import { HudShell } from '@/components/hud/HudShell';
+import { identity } from '@/data';
+import { tokenHex } from '@/lib/build-tokens';
+import { cn } from '@/lib/cn';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
+
+import './globals.css';
+
+/** All console chrome. Variable weights so the type scale can breathe. */
+const consoleMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-console-mono',
+  display: 'swap',
+});
+
+/**
+ * Display headlines. Archivo carries a `wdth` axis, which is what makes the
+ * condensed poster-grotesk look available via `font-stretch-*` utilities.
+ */
+const consoleDisplay = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-console-display',
+  display: 'swap',
+});
+
+/**
+ * Root metadata.
+ *
+ * `metadataBase` is what lets the per-route `opengraph-image` convention resolve
+ * to an absolute URL — without it Next warns and social crawlers get a relative
+ * path they cannot fetch. Routes inherit everything here and override only their
+ * title and description, so the card art and the site name stay consistent.
+ */
+export const metadata: Metadata = {
+  metadataBase: SITE_URL,
+  title: {
+    default: `${identity.name} — ${identity.discipline}`,
+    template: `%s — ${identity.name}`,
+  },
+  description: identity.positioning,
+  applicationName: SITE_NAME,
+  authors: [{ name: identity.name }],
+  creator: identity.name,
+  keywords: [
+    'CTO',
+    'Principal Engineer',
+    'React Native',
+    'Next.js',
+    'TypeScript',
+    'Web3',
+    'Solidity',
+    'Dubai',
+  ],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    title: `${identity.name} — ${identity.discipline}`,
+    description: identity.positioning,
+    url: '/',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${identity.name} — ${identity.discipline}`,
+    description: identity.positioning,
+  },
+  robots: { index: true, follow: true },
+};
+
+/**
+ * Drives the browser chrome colour to match the console field in both themes.
+ * The values are the `surface` token, read out of `globals.css` at build time
+ * rather than transcribed, because a `<meta>` tag cannot resolve a custom
+ * property.
+ */
+export const viewport: Viewport = {
+  colorScheme: 'dark light',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: tokenHex({ name: 'surface', theme: 'dark' }) },
+    { media: '(prefers-color-scheme: light)', color: tokenHex({ name: 'surface', theme: 'light' }) },
+  ],
+};
+
+export interface RootLayoutProps {
+  children: ReactNode;
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(consoleMono.variable, consoleDisplay.variable)}
+    >
+      <head>
+        {/* Decides whether this visitor gets the cold boot, before first paint.
+            See `boot-init-script` for why this cannot be an effect. */}
+        <script dangerouslySetInnerHTML={{ __html: BOOT_INIT_SCRIPT }} />
+      </head>
+      <body className="bg-surface text-ink font-mono antialiased">
+        <Providers>
+          {/* ─────────────────────────────────────────────────────────────
+              HUD SHELL
+
+              The persistent chrome — status bar, module rail, telemetry
+              ticker, cursor reticle, backdrop, boot sequence and command bar
+              — wraps every route. `HudShell` owns the content offsets and the
+              page gutters; route pages render a plain normal-flow stack and
+              know nothing about the chrome. The contract is documented on
+              `HudShell` itself.
+              ───────────────────────────────────────────────────────────── */}
+          <HudShell>{children}</HudShell>
+        </Providers>
+      </body>
+    </html>
+  );
+}

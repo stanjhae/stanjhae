@@ -1,0 +1,48 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# next.js
+/.next/
+# Per-agent dist dirs (NEXT_DIST_DIR=.next-<name>). Tailwind's source scanner
+# honours .gitignore, and an unignored build dir gets scanned as if its binary
+# chunks were class names — which breaks the CSS build outright.
+/.next-*/
+/out/
+next-env.d.ts
+
+# Local working directory: recovery tarballs and verification screenshots.
+/.snapshots/
+
+# production
+/build
+
+# testing
+/coverage
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# editors
+.idea
+.vscode/*
+!.vscode/extensions.json
