@@ -90,7 +90,7 @@ void main() {
   // cloud behind the headline, so it is held down hardest; the bands are the
   // instrument line and keep most of their amplitude. The floor on the falloff
   // is what let the field reach the corners, so it comes down with them.
-  float alpha = (bands * 0.4 + haze * 0.05 + sweep * 0.18) * (0.09 + falloff * 0.85) * uGain;
+  float alpha = (bands * 0.42 + haze * 0.06 + sweep * 0.18) * (0.12 + falloff * 0.85) * uGain;
   alpha = clamp(alpha, 0.0, 1.0);
 
   vec3 color = mix(uField, uBloom, clamp(bands * 0.75 + sweep, 0.0, 1.0));

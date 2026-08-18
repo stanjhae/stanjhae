@@ -19,7 +19,7 @@ const FRAME_BUDGET_MS = 1000 / TARGET_FPS;
  * two are not a fixed ratio: the shader was pulled back for both themes, and
  * light needs a little of that back or the field disappears into the paper.
  */
-const GAIN_BY_THEME: Record<string, number> = { dark: 1, light: 0.7 };
+const GAIN_BY_THEME: Record<string, number> = { dark: 1, light: 0.62 };
 
 /**
  * THE INSTRUMENT FIELD.
@@ -127,7 +127,7 @@ export function Backdrop() {
         <HudCanvas
           ref={canvasRef}
           className={cn('absolute inset-0 h-full w-full opacity-0', {
-            'opacity-70 light:opacity-60': fieldActive,
+            'opacity-75 light:opacity-60': fieldActive,
           })}
         />
       )}
