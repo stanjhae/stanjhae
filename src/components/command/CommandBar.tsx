@@ -5,6 +5,8 @@ import {
   mdiAlertOctagonOutline,
   mdiBroom,
   mdiClockOutline,
+  mdiDownload,
+  mdiFileDocumentOutline,
   mdiHandshakeOutline,
   mdiMapMarkerPath,
   mdiRestart,
@@ -282,10 +284,20 @@ export function CommandBar({ bootStorageKey }: CommandBarProps) {
           {modules.map((module) => (
             <CommandRow
               key={module.id}
-              value={`${module.label} ${module.code} channel ${module.channel}`}
-              keywords={[module.id, module.code, module.channel]}
+              value={`${module.plainLabel} ${module.label} ${module.code} channel ${module.channel}`}
+              keywords={[
+                module.id,
+                module.code,
+                module.channel,
+                module.plainLabel,
+                ...(module.id === 'comms' ? ['hire', 'contact', 'email', 'recruit'] : []),
+                ...(module.id === 'overview' ? ['about', 'who'] : []),
+                ...(module.id === 'deployments' ? ['career', 'jobs', 'resume', 'cv'] : []),
+                ...(module.id === 'systems' ? ['work', 'products', 'portfolio'] : []),
+                ...(module.id === 'arsenal' ? ['skills', 'stack', 'tech'] : []),
+              ]}
               iconPath={module.iconPath}
-              name={module.label}
+              name={module.plainLabel}
               hint={module.description}
               trailing={`CH ${module.channel} · KEY ${module.index + 1}`}
               onSelect={() => navigate({ href: module.href })}
@@ -308,6 +320,7 @@ export function CommandBar({ bootStorageKey }: CommandBarProps) {
                   ['output', identity.title],
                   ['output', `${identity.location.display} · ${identity.location.utcOffset}`],
                   ['output', identity.positioning],
+                  ['output', identity.invitation],
                 ],
               });
               blip({ kind: 'confirm' });
@@ -403,10 +416,10 @@ export function CommandBar({ bootStorageKey }: CommandBarProps) {
             .map((channel) => (
               <CommandRow
                 key={channel.id}
-                value={`${channel.label} ${channel.value}`}
-                keywords={[channel.id, 'contact', 'reach']}
+                value={`${channel.plainLabel} ${channel.label} ${channel.value}`}
+                keywords={[channel.id, channel.plainLabel, 'contact', 'reach', 'hire', 'email']}
                 iconPath={channel.iconPath}
-                name={channel.label}
+                name={channel.plainLabel}
                 hint={channel.value}
                 onSelect={() => {
                   blip({ kind: 'confirm' });
@@ -422,6 +435,32 @@ export function CommandBar({ bootStorageKey }: CommandBarProps) {
                 }}
               />
             ))}
+
+          <CommandRow
+            value="View CV"
+            keywords={['cv', 'resume', 'pdf', 'curriculum', 'vitae', 'view']}
+            iconPath={mdiFileDocumentOutline}
+            name="View CV"
+            hint={identity.cv.filename}
+            onSelect={() => {
+              blip({ kind: 'confirm' });
+              window.open(identity.cv.href, '_blank', 'noopener,noreferrer');
+              close();
+            }}
+          />
+
+          <CommandRow
+            value="Download CV"
+            keywords={['cv', 'resume', 'pdf', 'curriculum', 'vitae', 'download', 'save']}
+            iconPath={mdiDownload}
+            name="Download CV"
+            hint={identity.cv.filename}
+            onSelect={() => {
+              blip({ kind: 'confirm' });
+              downloadFile({ href: identity.cv.href, filename: identity.cv.filename });
+              close();
+            }}
+          />
         </Command.Group>
 
         {/* ── Undocumented ───────────────────────────────────────────────
@@ -512,6 +551,16 @@ export function CommandBar({ bootStorageKey }: CommandBarProps) {
       </HStack>
     </Command.Dialog>
   );
+}
+
+function downloadFile({ href, filename }: { href: string; filename: string }) {
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = filename;
+  link.rel = 'noopener';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 }
 
 /* ── Pieces ───────────────────────────────────────────────────────────── */

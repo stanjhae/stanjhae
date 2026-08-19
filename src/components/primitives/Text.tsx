@@ -26,23 +26,26 @@ export type TextElement =
 /**
  * The console type scale.
  *
- * `label` is the workhorse — every HUD field name, panel caption and axis
- * marker. `readout` is for numeric telemetry and is tabular by construction so
- * digits never shift width as values tick.
+ * `label` is HUD chrome — field names, axis ticks, panel codes. `name` and
+ * `body` are what a stranger reads: company, role, the one line. `meta` is
+ * dates and duration — quieter than a name, larger than a field code.
+ * `readout` is numeric telemetry and is tabular so digits never shift.
  */
 export const textVariants = cva('', {
   variants: {
     variant: {
       display:
-        'font-display font-stretch-condensed text-4xl leading-[0.9] font-bold tracking-tight uppercase sm:text-5xl lg:text-6xl',
+        'font-display font-stretch-condensed text-4xl leading-[0.95] font-bold tracking-tight sm:text-5xl lg:text-6xl',
       title:
-        'font-display font-stretch-condensed text-2xl leading-[0.95] font-bold tracking-tight uppercase sm:text-3xl',
+        'font-display font-stretch-condensed text-2xl leading-tight font-bold tracking-tight uppercase sm:text-3xl',
+      name: 'font-display text-xl leading-snug font-semibold tracking-tight sm:text-2xl',
       heading: 'font-mono text-sm leading-snug font-semibold tracking-chrome uppercase',
-      lead: 'font-mono text-base leading-relaxed',
-      body: 'font-mono text-sm leading-relaxed',
+      lead: 'font-mono text-lg leading-relaxed',
+      body: 'font-mono text-base leading-relaxed',
       label: 'font-mono text-[0.6875rem] leading-none font-medium tracking-label uppercase',
       readout: 'font-mono text-2xl leading-none font-semibold tracking-tight tabular-nums',
-      caption: 'font-mono text-[0.6875rem] leading-normal',
+      meta: 'font-mono text-xs leading-normal tracking-normal',
+      caption: 'font-mono text-xs leading-relaxed',
     },
     tone: {
       ink: 'text-ink',
@@ -99,11 +102,13 @@ export type TextVariant = NonNullable<VariantProps<typeof textVariants>['variant
 const DEFAULT_ELEMENT: Record<TextVariant, TextElement> = {
   display: 'h2',
   title: 'h3',
+  name: 'h3',
   heading: 'h4',
   lead: 'p',
   body: 'p',
   label: 'span',
   readout: 'span',
+  meta: 'span',
   caption: 'p',
 };
 

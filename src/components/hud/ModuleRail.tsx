@@ -108,8 +108,22 @@ function RailItem({ module, active }: RailItemProps) {
 
         <Icon path={module.iconPath} className="text-xl md:text-2xl" />
 
-        <Text variant="label" as="span" tone="inherit" className="text-[0.5625rem]">
-          {module.code}
+        <Text
+          variant="caption"
+          as="span"
+          tone="inherit"
+          className="text-[0.625rem] leading-none md:hidden"
+        >
+          {module.plainLabel}
+        </Text>
+
+        <Text
+          variant="caption"
+          as="span"
+          tone="inherit"
+          className="hidden px-0.5 text-center text-[0.625rem] leading-tight md:block"
+        >
+          {module.plainLabel}
         </Text>
 
         {/* Desktop flyout. Decorative — the link is already named by its code
@@ -126,16 +140,16 @@ function RailItem({ module, active }: RailItemProps) {
         >
           <VStack gap="none" className="gap-1">
             <Text variant="label" as="span" tone={active ? 'signal' : 'ink'}>
-              {module.label}
+              {module.plainLabel}
             </Text>
             <Text variant="caption" as="span" tone="faint" className="whitespace-nowrap">
-              CH {module.channel} · KEY {module.index + 1}
+              {module.label} · CH {module.channel} · KEY {module.index + 1}
             </Text>
           </VStack>
         </Box>
 
         <Text variant="label" as="span" className="sr-only">
-          {module.label}
+          {module.plainLabel}, {module.label}
         </Text>
       </Link>
     </Box>

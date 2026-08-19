@@ -45,8 +45,8 @@ export const transmissionSchema = z.object({
       z
         .string()
         .trim()
-        .min(2, 'Callsign needs at least two characters.')
-        .max(CALLSIGN_MAX, `Callsign is capped at ${CALLSIGN_MAX} characters.`),
+        .min(2, 'Name needs at least two characters.')
+        .max(CALLSIGN_MAX, `Name is capped at ${CALLSIGN_MAX} characters.`),
     ),
   channel: z
     .string()
@@ -55,9 +55,9 @@ export const transmissionSchema = z.object({
       z
         .string()
         .trim()
-        .min(1, 'A return channel is required — there is no other way to reply.')
-        .max(CHANNEL_MAX, `Return channel is capped at ${CHANNEL_MAX} characters.`)
-        .pipe(z.email('That does not parse as a reachable address.')),
+        .min(1, 'An email is required — that is how I reply.')
+        .max(CHANNEL_MAX, `Email is capped at ${CHANNEL_MAX} characters.`)
+        .pipe(z.email('That does not look like an email address.')),
     ),
   message: z
     .string()

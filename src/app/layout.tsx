@@ -8,7 +8,8 @@ import { HudShell } from '@/components/hud/HudShell';
 import { identity } from '@/data';
 import { tokenHex } from '@/lib/build-tokens';
 import { cn } from '@/lib/cn';
-import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { buildJsonLd } from '@/lib/json-ld';
+import { canonicalUrl, IS_PREVIEW, SITE_NAME, SITE_URL } from '@/lib/site';
 
 import './globals.css';
 
@@ -41,7 +42,7 @@ const consoleDisplay = Archivo({
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
   title: {
-    default: `${identity.name} — ${identity.discipline}`,
+    default: `${identity.name} — ${identity.title}`,
     template: `%s — ${identity.name}`,
   },
   description: identity.positioning,
@@ -50,29 +51,50 @@ export const metadata: Metadata = {
   creator: identity.name,
   keywords: [
     'CTO',
+    'OXygean',
+    'Hiitown',
     'Principal Engineer',
+    'Engineering Leadership',
+    '0→1',
     'React Native',
     'Next.js',
     'TypeScript',
     'Web3',
     'Solidity',
+    'Fintech',
+    'EdTech',
+    'Stripe',
+    'WhatsApp',
+    'EKS',
+    'Fastlane',
     'Dubai',
   ],
-  alternates: { canonical: '/' },
+  alternates: { canonical: canonicalUrl({ path: '/' }) },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
-    title: `${identity.name} — ${identity.discipline}`,
+    title: `${identity.name} — ${identity.title}`,
     description: identity.positioning,
-    url: '/',
+    url: canonicalUrl({ path: '/' }),
     locale: 'en_US',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: `${identity.name} — ${identity.title}`,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${identity.name} — ${identity.discipline}`,
+    title: `${identity.name} — ${identity.title}`,
     description: identity.positioning,
+    images: ['/opengraph-image'],
   },
-  robots: { index: true, follow: true },
+  robots: IS_PREVIEW
+    ? { index: false, follow: false }
+    : { index: true, follow: true },
 };
 
 /**
@@ -106,6 +128,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <script dangerouslySetInnerHTML={{ __html: BOOT_INIT_SCRIPT }} />
       </head>
       <body className="bg-surface text-ink font-mono antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }}
+        />
         <Providers>
           {/* ─────────────────────────────────────────────────────────────
               HUD SHELL

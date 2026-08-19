@@ -57,9 +57,13 @@ export interface BootSequenceProps {
  * Under `prefers-reduced-motion` this never runs: the head script resolves to
  * `seen` and the console is simply already assembled.
  */
+/** First-play cap. A recruiter from LinkedIn should not sit through the POST. */
+const FIRST_PLAY_CAP_MS = 1000;
+
 export function BootSequence({ timings, totalDurationMs, storageKey }: BootSequenceProps) {
   const { setBooting, blip } = useHud();
   const [visible, setVisible] = useState(true);
+  const [inert, setInert] = useState(false);
 
   const rootRef = useRef<HTMLElement>(null);
   const logRef = useRef<HTMLElement>(null);
@@ -199,6 +203,9 @@ export function BootSequence({ timings, totalDurationMs, storageKey }: BootSeque
       const skip = () => {
         if (handedOverRef.current) return;
         document.documentElement.dataset.boot = 'complete';
+        root.setAttribute('aria-hidden', 'true');
+        root.inert = true;
+        setInert(true);
         assembleChrome();
         timeline.kill();
         gsap.to(root, { opacity: 0, duration: 0.25, ease: 'power2.out', onComplete: handOver });
@@ -212,6 +219,8 @@ export function BootSequence({ timings, totalDurationMs, storageKey }: BootSeque
       window.addEventListener('keydown', onKeyDown);
       window.addEventListener('pointerdown', onPointerDown);
 
+      const firstPlayCap = window.setTimeout(skip, FIRST_PLAY_CAP_MS);
+
       // Watchdog. If the timeline is ever prevented from completing, the
       // console must not stay behind a black rectangle.
       const watchdog = window.setTimeout(handOver, totalDurationMs + 2500);
@@ -219,6 +228,7 @@ export function BootSequence({ timings, totalDurationMs, storageKey }: BootSeque
       return () => {
         window.removeEventListener('keydown', onKeyDown);
         window.removeEventListener('pointerdown', onPointerDown);
+        window.clearTimeout(firstPlayCap);
         window.clearTimeout(watchdog);
       };
     },
@@ -233,6 +243,8 @@ export function BootSequence({ timings, totalDurationMs, storageKey }: BootSeque
       ref={rootRef}
       data-boot-overlay
       aria-label="Console cold boot"
+      aria-hidden={inert ? true : undefined}
+      inert={inert ? true : undefined}
       className="fixed inset-0 z-[80] overflow-hidden bg-surface"
     >
       <Box aria-hidden className="console-grid absolute inset-0 opacity-30" />
@@ -250,7 +262,7 @@ export function BootSequence({ timings, totalDurationMs, storageKey }: BootSeque
                 aria-hidden
                 className="h-2.5 w-2.5 rotate-45 bg-signal motion-safe:animate-pulse"
               />
-              <Text variant="label" as="h1" tone="signal">
+              <Text variant="label" as="p" tone="signal">
                 MISSION CONTROL
               </Text>
             </HStack>

@@ -12,7 +12,7 @@ import type { Waypoint, WaypointArc } from './types';
 export const waypoints: Waypoint[] = [
   {
     id: 'nigeria',
-    label: 'OTA / LAGOS',
+    label: 'LAGOS',
     country: 'Nigeria',
     lat: 6.6718,
     lon: 3.1583,
@@ -48,7 +48,7 @@ export const waypoints: Waypoint[] = [
     lon: 55.2708,
     years: '2021 — Present',
     fromYear: 2021,
-    note: 'Track24, Cashew Payments, Voizzit IndiaFirst, OXygean',
+    note: 'Track24, Cashew, Voizzit, OXygean — Hiitown since 2022',
   },
 ];
 

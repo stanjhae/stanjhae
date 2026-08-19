@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   createContext,
   useCallback,
@@ -67,12 +67,36 @@ const HudContext = createContext<HudContextValue | null>(null);
 /** Idle period before the console drops into the standby sweep. */
 const STANDBY_IDLE_MS = 90_000;
 
+const WIDE_VIEWPORT = '(min-width: 48rem)';
+
+function subscribeWideViewport(onChange: () => void): () => void {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return () => {};
+  }
+  const list = window.matchMedia(WIDE_VIEWPORT);
+  list.addEventListener('change', onChange);
+  return () => list.removeEventListener('change', onChange);
+}
+
+function getWideViewportSnapshot(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia(WIDE_VIEWPORT).matches;
+}
+
+function getWideViewportServerSnapshot(): boolean {
+  return false;
+}
+
 /** Fires only when a shortcut would not be stealing a keystroke from the visitor. */
-function isTypingTarget({ target }: { target: EventTarget | null }): boolean {
+function isOccupiedTarget({ target }: { target: EventTarget | null }): boolean {
   if (!(target instanceof HTMLElement)) return false;
   if (target.isContentEditable) return true;
   const tag = target.tagName;
-  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  // A focused [tabindex] widget (citation scope, custom control) owns its keys.
+  return target.closest('[tabindex]:not([tabindex="-1"])') !== null;
 }
 
 export interface HudProviderProps {
@@ -81,7 +105,13 @@ export interface HudProviderProps {
 
 export function HudProvider({ children }: HudProviderProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const reducedMotion = useReducedMotion();
+  const wideViewport = useSyncExternalStore(
+    subscribeWideViewport,
+    getWideViewportSnapshot,
+    getWideViewportServerSnapshot,
+  );
 
   const audioEnabled = useSyncExternalStore(
     subscribeAudio,
@@ -131,7 +161,8 @@ export function HudProvider({ children }: HudProviderProps) {
      The suspension is applied to the *derived* value rather than by resetting
      state from an effect: the effect only arms a timer and subscribes to
      input, which is what effects are for. */
-  const standbySuspended = reducedMotion || booting || commandOpen;
+  const onContact = pathname === '/comms';
+  const standbySuspended = reducedMotion || booting || commandOpen || !wideViewport || onContact;
 
   useEffect(() => {
     if (standbySuspended) return;
@@ -186,9 +217,10 @@ export function HudProvider({ children }: HudProviderProps) {
         return;
       }
 
+      if (event.defaultPrevented) return;
       if (booting || commandOpen) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
-      if (isTypingTarget({ target: event.target })) return;
+      if (isOccupiedTarget({ target: event.target })) return;
 
       const channel = Number.parseInt(event.key, 10);
       if (Number.isNaN(channel) || channel < 1 || channel > modules.length) return;

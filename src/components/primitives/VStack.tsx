@@ -1,16 +1,12 @@
-import type { ElementType, HTMLAttributes, ReactNode, Ref } from 'react';
+import type { ElementType } from 'react';
 
 import { cn } from '@/lib/cn';
 
+import { withButtonType, type PolymorphicAsProps } from './as-props';
 import type { BoxElement } from './Box';
 import { stackVariants, type StackVariantProps } from './stack-variants';
 
-export interface VStackProps extends HTMLAttributes<HTMLElement>, StackVariantProps {
-  as?: BoxElement;
-  className?: string;
-  children?: ReactNode;
-  ref?: Ref<HTMLElement>;
-}
+export type VStackProps = PolymorphicAsProps<BoxElement, StackVariantProps>;
 
 /** Vertical flex column. Defaults to stretched children, which is what panel bodies want. */
 export function VStack({
@@ -35,7 +31,7 @@ export function VStack({
         className,
       )}
       ref={ref}
-      {...rest}
+      {...withButtonType({ as, props: rest })}
     >
       {children}
     </Component>

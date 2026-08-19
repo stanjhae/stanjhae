@@ -70,14 +70,8 @@ export function StatusBar() {
 
           <Divider orientation="vertical" className="hidden h-4 sm:block" />
 
-          <Text
-            variant="label"
-            as="span"
-            tone="muted"
-            truncate
-            className="hidden min-w-0 lg:inline"
-          >
-            {identity.name.toUpperCase()}
+          <Text variant="label" as="span" tone="muted" truncate className="min-w-0">
+            {identity.shortName}
           </Text>
 
           <StatusPill label="LINK OK" tone="ok" pulse className="hidden sm:inline-flex" />

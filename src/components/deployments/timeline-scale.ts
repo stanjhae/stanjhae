@@ -100,7 +100,7 @@ export function computeYearTicks({ timeline }: { timeline: TimelineWindow }): Ti
   return ticks;
 }
 
-/** A single row of the overlap chart, fully resolved on the server. */
+/** A single engagement's resolved window, fully computed on the server. */
 export interface DeploymentSpan extends BarGeometry {
   id: string;
   release: string;
@@ -136,8 +136,8 @@ export function buildDeploymentSpans({
     kind: deployment.kind,
     status: deployment.status,
     concurrent: deployment.kind !== 'primary',
-    rangeLabel: formatDateRange({ start: deployment.start, end: deployment.end, uppercase: true }),
-    durationLabel: formatDuration({ start: deployment.start, end: deployment.end, now, uppercase: true }),
+    rangeLabel: formatDateRange({ start: deployment.start, end: deployment.end }),
+    durationLabel: formatDuration({ start: deployment.start, end: deployment.end, now }),
     ...computeBarGeometry({ deployment, timeline, now }),
   }));
 }

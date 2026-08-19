@@ -4,8 +4,9 @@ import type { SystemBuild, SystemTier } from './types';
  * The builds, presented by the systems module as monitored services.
  *
  * Three tiers:
- *   flagship — production platforms delivered inside a role. These carry the
- *              real scale numbers and are dated by the parent engagement.
+ *   flagship — production platforms delivered inside a role. Live work first,
+ *              then concluded. These carry the real scale numbers and are
+ *              dated by the parent engagement.
  *   selected — the CV's SELECTED BUILDS block, dated to the month.
  *   earlier  — the CV's EARLIER BUILDS block.
  *
@@ -14,11 +15,12 @@ import type { SystemBuild, SystemTier } from './types';
  * those cases. Nothing here implies live monitoring: `status` describes whether
  * the thing is still running, not an SLA. Do not add uptime percentages.
  *
- * `stack` may legitimately be empty where the CV names no technology for a
- * build — render the absence rather than filling it in.
+ * `stack` may be completed from an owned source repo that implements the
+ * build. Where neither the CV nor a repo names a technology, the list stays
+ * empty — render the absence rather than filling it in.
  */
 export const systems: SystemBuild[] = [
-  /* ── Flagship platforms, most recent first ────────────────────────────── */
+  /* ── Flagship platforms: live work first, then concluded by recency ─── */
   {
     id: 'oxygean-platform',
     name: 'OXygean',
@@ -28,13 +30,98 @@ export const systems: SystemBuild[] = [
     date: null,
     period: { start: { year: 2025, month: 12 }, end: null },
     description:
-      'Consumer platform spanning mobile, web, core APIs and Web3 infrastructure, with system architecture across wallet flows, Safe treasury operations, blockchain integrations and upgradeable Solidity contracts.',
-    stack: ['Solidity', 'Safe', 'Web3'],
+      'The consumer app I run as CTO — ~400,000 monthly active users. React Native with encrypted Realm, NestJS API and Bull worker, admin console, OXME Factory checkout (Privy / MoonPay), and UUPS Solidity on Base with Safe treasury ops.',
+    stack: [
+      'React Native',
+      'Realm',
+      'NestJS',
+      'Bull',
+      'MongoDB',
+      'Redis',
+      'AWS EKS',
+      'Fastlane',
+      'Foundry',
+      'Safe',
+      'Privy',
+      'Solidity',
+    ],
     metrics: [
       { id: 'mau', label: 'MONTHLY ACTIVE USERS', value: '~400,000', numeric: 400000 },
       { id: 'partnerships', label: 'THIRD-PARTY PARTNERSHIPS', value: '6 active', numeric: 6 },
     ],
     originId: 'oxygean-cto',
+  },
+  {
+    id: 'hiitown-events',
+    name: 'Hiitown',
+    category: 'LIFESTYLE + EVENTS',
+    tier: 'flagship',
+    status: 'operational',
+    date: null,
+    period: { start: { year: 2022 }, end: null },
+    description:
+      'Events and ticketing for 15,000+ tickets and 100+ events. React Native and Next.js clients, QR check-in, Apple Wallet passes, WhatsApp ticket delivery, and checkout in Stripe, Paystack and ModemPay.',
+    stack: [
+      'React Native',
+      'Next.js',
+      'NativeWind',
+      'Express',
+      'Cloud Run',
+      'MongoDB',
+      'Supabase',
+      'Stripe',
+      'Paystack',
+      'ModemPay',
+      'Apple Wallet',
+      'WhatsApp Cloud API',
+    ],
+    metrics: [
+      { id: 'tickets', label: 'TICKETS', value: '15,000+', numeric: 15000 },
+      { id: 'events', label: 'EVENTS', value: '100+', numeric: 100 },
+      { id: 'providers', label: 'SERVICE PROVIDERS', value: '10', numeric: 10 },
+    ],
+    originId: 'hiitown-founding-engineer',
+  },
+  {
+    id: 'hiitown-logistics',
+    name: 'Hiitown Logistics',
+    category: 'LAST-MILE + DISPATCH',
+    tier: 'flagship',
+    status: 'operational',
+    date: null,
+    period: { start: { year: 2022 }, end: null },
+    description:
+      'Last-mile rides, parcels and errands — courier tracking, Cloud Tasks dispatch retries, and provider payouts through the same Stripe / Paystack / ModemPay wallet.',
+    stack: ['Cloud Tasks', 'Express', 'Cloud Run', 'Stripe', 'Paystack', 'ModemPay'],
+    metrics: [
+      { id: 'modes', label: 'MODES', value: 'Rides · parcels · errands', numeric: 3 },
+    ],
+    originId: 'hiitown-founding-engineer',
+  },
+  {
+    id: 'hiitown-platform',
+    name: 'Hiitown Multi-Tenant Platform',
+    category: 'PLATFORM + WHITE-LABEL',
+    tier: 'flagship',
+    status: 'operational',
+    date: null,
+    period: { start: { year: 2022 }, end: null },
+    description:
+      'One monorepo: shared design and domain packages, Express for the Hiitown marketplace, Fastify tenants on Cloud Run for Wealthview, Creator Aje and partner brands, media on Cloudflare / Cloudinary.',
+    stack: [
+      'Turborepo',
+      'pnpm',
+      'Fastify',
+      'Express',
+      'Cloud Run',
+      'Cloudflare',
+      'NativeWind',
+      'MongoDB',
+    ],
+    metrics: [
+      { id: 'shared', label: 'SHARED SERVICES', value: 'UI · auth · payments · content · backend', numeric: 5 },
+    ],
+    originId: 'hiitown-founding-engineer',
   },
   {
     id: 'teachbuddy',
@@ -103,42 +190,24 @@ export const systems: SystemBuild[] = [
     ],
     originId: 'track24-frontend-lead',
   },
-  {
-    id: 'hiitown-events',
-    name: 'Hiitown Events',
-    category: 'LIFESTYLE + EVENTS',
-    tier: 'flagship',
-    status: 'operational',
-    date: null,
-    period: { start: { year: 2022 }, end: null },
-    description:
-      'Digital-first lifestyle and events platform launched with React Native, Next.js and Supabase.',
-    stack: ['React Native', 'Next.js', 'Supabase'],
-    metrics: [
-      { id: 'users', label: 'USERS', value: '5,000+', numeric: 5000 },
-      { id: 'events', label: 'EVENTS', value: '100+', numeric: 100 },
-      { id: 'providers', label: 'SERVICE PROVIDERS', value: '10', numeric: 10 },
-    ],
-    originId: 'hiitown-founding-engineer',
-  },
-  {
-    id: 'hiitown-platform',
-    name: 'Hiitown Multi-Tenant Platform',
-    category: 'PLATFORM + WHITE-LABEL',
-    tier: 'flagship',
-    status: 'operational',
-    date: null,
-    period: { start: { year: 2022 }, end: null },
-    description:
-      'Multi-tenant pnpm + Turborepo platform for branded partner apps sharing UI, auth, payments, content and backend services.',
-    stack: ['pnpm', 'Turborepo', 'Multi-tenant'],
-    metrics: [
-      { id: 'shared', label: 'SHARED SERVICES', value: 'UI · auth · payments · content · backend', numeric: 5 },
-    ],
-    originId: 'hiitown-founding-engineer',
-  },
 
   /* ── SELECTED BUILDS ──────────────────────────────────────────────────── */
+  {
+    id: 'ohms',
+    name: 'OHMS',
+    category: 'DATING + IDENTITY',
+    tier: 'selected',
+    status: 'operational',
+    date: null,
+    period: { start: { year: 2026, month: 7 }, end: null },
+    description:
+      'Verified-humans dating platform — three curated matches, no endless swiping. Expo, Next.js and a Fastify API on Cloud Run, Drizzle on Supabase, Stream Chat and Stripe.',
+    stack: ['Expo', 'Next.js', 'Fastify', 'tRPC', 'Drizzle', 'Supabase', 'Stream Chat', 'Stripe'],
+    metrics: [
+      { id: 'surfaces', label: 'SURFACES', value: 'Mobile · Web · Admin', numeric: 3 },
+    ],
+    originId: 'ohms-founding',
+  },
   {
     id: 'trippa',
     name: 'Trippa',
@@ -148,8 +217,8 @@ export const systems: SystemBuild[] = [
     date: { year: 2025, month: 8 },
     period: null,
     description:
-      'Shopify/e-commerce integration into a delivery-orchestration layer that aggregates dispatch and fulfilment providers.',
-    stack: ['Shopify', 'E-commerce', 'Delivery orchestration'],
+      'Shopify Remix app and WooCommerce plugin that quotes Nigerian carriers and orchestrates dispatch and fulfilment.',
+    stack: ['Remix', 'Shopify', 'Prisma', 'WooCommerce'],
     metrics: [],
     originId: null,
   },
@@ -162,10 +231,10 @@ export const systems: SystemBuild[] = [
     date: { year: 2025, month: 6 },
     period: null,
     description:
-      'Social Rewards Protocol built with OpenAI APIs and Algorand, including the Aura Index — a staking mechanism tied to content value and engagement signals.',
-    stack: ['OpenAI APIs', 'Algorand', 'Staking'],
+      'X/Twitter content scored by OpenAI into an off-chain SAURA ledger, with an Algorand staking surface for engagement-weighted rewards.',
+    stack: ['OpenAI APIs', 'Twitter API', 'Algorand', 'Next.js'],
     metrics: [],
-    originId: null,
+    originId: 'hiitown-founding-engineer',
   },
   {
     id: 'creator-aje',
@@ -176,13 +245,41 @@ export const systems: SystemBuild[] = [
     date: { year: 2025, month: 2 },
     period: null,
     description:
-      'Creator-focused microsite with a custom blog, interactive media components and a full SEO implementation.',
-    stack: ['Custom blog', 'Interactive media', 'SEO'],
+      'A separate brand on Hiitown monorepo technology — Next.js, shared design / blog / SEO packages, Fastify tenant and Cloudinary. Not the Hiitown marketplace.',
+    stack: ['Next.js', 'Fastify', 'Cloudinary'],
     metrics: [],
     originId: null,
   },
+  {
+    id: 'wealthview-web',
+    name: 'Wealthview',
+    category: 'PROPTECH + LISTINGS',
+    tier: 'selected',
+    status: 'shipped',
+    date: { year: 2025, month: 1 },
+    period: null,
+    description:
+      'Dubai real-estate marketing and listings — off-plan and secondary, inquiries, referrals, Cloudinary media. Built in the Hiitown Fastify white-label factory.',
+    stack: ['Next.js', 'Cloudinary', 'Fastify'],
+    metrics: [],
+    originId: 'wealthview-cto-consultant',
+  },
 
   /* ── EARLIER BUILDS ───────────────────────────────────────────────────── */
+  {
+    id: 'tales-by-moonfire',
+    name: 'Tales by Moonfire',
+    category: 'GAME + NARRATIVE',
+    tier: 'earlier',
+    status: 'prototype',
+    date: { year: 2025 },
+    period: null,
+    description:
+      '2D post-apocalyptic African survival strategy prototype in Unity — character, resource and story systems, mobile-first UI.',
+    stack: ['Unity'],
+    metrics: [],
+    originId: null,
+  },
   {
     id: 'quickmed',
     name: 'QuickMed',

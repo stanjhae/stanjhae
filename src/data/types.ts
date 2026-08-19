@@ -1,15 +1,14 @@
 /**
  * The data layer contract.
  *
- * Everything in `src/data` is a faithful transcription of the CV. Two rules
- * hold throughout and downstream code can rely on them:
+ * Career spine — roles, dates, headline figures — is a faithful transcription
+ * of the CV. Stacks and product topology may be completed from an owned source
+ * repo that implements the system. Two rules still hold:
  *
  * 1. No display strings. Dates are structured (`MonthStamp`), durations are
- *    derived by `src/lib/format`. Anything that reads like prose is quoted
- *    from the CV rather than composed here.
- * 2. No invented metrics. Every number traces to a line in the source
- *    document. Where a module wants a "health" readout and the CV supplies no
- *    figure, the field is qualitative or absent — never a fabricated uptime
+ *    derived by `src/lib/format`.
+ * 2. No invented metrics. Every number traces to the CV or is a countable
+ *    property of the source tree (surfaces, modes). Never a fabricated uptime
  *    percentage implying monitoring that does not exist.
  */
 
@@ -36,6 +35,8 @@ export interface ContactChannel {
   id: ContactChannelId;
   /** Console-facing field name, e.g. "UPLINK". */
   label: string;
+  /** Civilian field name, e.g. "Email". Shown first wherever a stranger has to act. */
+  plainLabel: string;
   /** The literal value as it should be displayed. */
   value: string;
   /** `mailto:` / `tel:` / `https:` target, or null for non-actionable fields. */
@@ -49,7 +50,7 @@ export interface ContactChannel {
  * A headline figure.
  *
  * `odometer` is null when the figure is not a quantity that can count up
- * (the "0→1" stat), in which case render `display` statically.
+ * (a role title), in which case render `display` statically.
  */
 export interface HeadlineStat {
   id: string;
@@ -60,6 +61,12 @@ export interface HeadlineStat {
   source: string;
 }
 
+/** The source CV as a static asset, served from `public/`. */
+export interface CvAsset {
+  href: string;
+  filename: string;
+}
+
 export interface Identity {
   name: string;
   shortName: string;
@@ -67,11 +74,16 @@ export interface Identity {
   discipline: string;
   title: string;
   titleParts: string[];
+  /** Current posting, for the first screen. */
+  currentAssignment: string;
   positioning: string;
+  /** One line on how to engage — not a claim about being "open to work" on a board. */
+  invitation: string;
   profile: string;
   location: OperatorLocation;
   contact: ContactChannel[];
   headlineStats: HeadlineStat[];
+  cv: CvAsset;
 }
 
 /* ── Deployments (career) ───────────────────────────────────────────────── */
@@ -108,7 +120,7 @@ export interface Deployment {
   summary: string | null;
   /** The CV bullets, in order. */
   highlights: string[];
-  /** Only technologies the CV names within this role. */
+  /** Technologies named in the CV or in an owned repo for this engagement. */
   stack: string[];
   /** Ids in `systems.ts` that were built during this engagement. */
   systemIds: string[];
@@ -118,9 +130,10 @@ export interface Deployment {
 
 /**
  * `flagship` — production platforms delivered inside a role, carrying the real
- *   scale numbers (TeachBuddy, Atlas, Hiitown Events).
- * `selected` — the CV's SELECTED BUILDS block.
- * `earlier`  — the CV's EARLIER BUILDS block.
+ *   scale numbers (TeachBuddy, Atlas, Hiitown, OXygean).
+ * `selected` — independent and venture builds, dated where the record or repo
+ *   gives a date.
+ * `earlier`  — prototypes and early production work.
  */
 export type SystemTier = 'flagship' | 'selected' | 'earlier';
 
@@ -232,8 +245,10 @@ export type ModuleHref = '/' | '/deployments' | '/systems' | '/arsenal' | '/comm
 export interface ModuleRoute {
   id: ModuleId;
   href: ModuleHref;
-  /** Full name, e.g. "DEPLOYMENTS". */
+  /** Full console name, e.g. "DEPLOYMENTS". */
   label: string;
+  /** Civilian name, e.g. "Career". Used in the rail, headings and metadata. */
+  plainLabel: string;
   /** Three-character rail abbreviation, e.g. "DPL". */
   code: string;
   /** Zero-padded channel number, e.g. "01". */

@@ -26,11 +26,13 @@ export const deployments: Deployment[] = [
       'Lead technology strategy and full-stack execution for a consumer platform serving approximately 400,000 monthly active users across mobile, web, core APIs and Web3 infrastructure.',
     highlights: [
       'Own system architecture across wallet flows, Safe treasury operations, blockchain integrations and upgradeable Solidity contracts.',
+      'Ship UUPS OXME contracts on Base through Safe multisig — token, bridge, vesting and payment upgrades.',
+      'Run the delivery path: NestJS API and Bull worker on EKS, Fastlane to TestFlight, Play and Huawei.',
       'Run engineering operations end-to-end: roadmap, delivery, technical reviews, engineer onboarding and outsourced development teams.',
       'Coordinate six active third-party partnerships across integrations, compliance and security.',
       'Partner with leadership on product strategy, GTM and growth while remaining hands-on in implementation and production delivery.',
     ],
-    stack: ['Solidity', 'Safe', 'Web3'],
+    stack: ['Solidity', 'Safe', 'Foundry', 'NestJS', 'React Native', 'Realm', 'Fastlane', 'AWS EKS', 'Privy'],
     systemIds: ['oxygean-platform'],
   },
   {
@@ -139,10 +141,35 @@ function startKey({ stamp }: { stamp: MonthStamp }): number {
   return stamp.year * 12 + ((stamp.month ?? 1) - 1);
 }
 
+function isActivePrimary({ deployment }: { deployment: Deployment }): boolean {
+  return deployment.kind === 'primary' && deployment.status === 'active';
+}
+
 /**
- * Primary roles plus ventures and advisory work, merged into one
- * reverse-chronological history. Use `kind` to style the concurrent entries
- * differently from the main release line.
+ * Recruiter scan order for the career ledger.
+ *
+ * Pin the active salaried role first (the homepage lead), then the rest by
+ * newest start date. Ventures stay in that remaining sequence so they read as
+ * concurrent branches, not as a replacement for the primary line.
+ */
+export function sortCareerLedger({
+  deployments: entries,
+}: {
+  deployments: readonly Deployment[];
+}): Deployment[] {
+  const pinned = entries
+    .filter((deployment) => isActivePrimary({ deployment }))
+    .sort((a, b) => startKey({ stamp: b.start }) - startKey({ stamp: a.start }));
+  const rest = entries
+    .filter((deployment) => !isActivePrimary({ deployment }))
+    .sort((a, b) => startKey({ stamp: b.start }) - startKey({ stamp: a.start }));
+  return [...pinned, ...rest];
+}
+
+/**
+ * Primary roles plus ventures and advisory work, merged by newest start date.
+ * The career ledger reorders this through `sortCareerLedger` so the active
+ * primary stays on top; the spine places primaries newest-first by start date.
  */
 export const allDeployments: Deployment[] = [...deployments, ...ventures].sort(
   (a, b) => startKey({ stamp: b.start }) - startKey({ stamp: a.start }),

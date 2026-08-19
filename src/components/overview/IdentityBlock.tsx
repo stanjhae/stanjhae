@@ -1,43 +1,32 @@
-import { mdiArrowTopRight, mdiCircleSmall } from '@mdi/js';
+import { mdiArrowTopRight, mdiCircleSmall, mdiHandshakeOutline } from '@mdi/js';
 
-import { Box, Chip, HStack, Icon, StatusPill, Text, VStack } from '@/components/primitives';
-import type { ContactChannel, Identity, ModuleRoute } from '@/data/types';
+import { CvActions } from '@/components/cv/CvActions';
+import { Chip, HStack, Icon, Text, VStack } from '@/components/primitives';
+import { getModule } from '@/data/modules';
+import type { Identity } from '@/data/types';
 import { cn } from '@/lib/cn';
 
 export interface IdentityBlockProps {
   identity: Identity;
-  module: ModuleRoute;
-  /** Primary reply-to channel, surfaced as the one affordance in the block. */
-  channel: ContactChannel | undefined;
   className?: string;
 }
 
 /**
  * The title card.
  *
- * Not a hero section: no centred stack, no call-to-action pair, no gradient.
- * The typography carries it — a mono chrome line for the channel designation, a
- * condensed Archivo slab for the name at a size that only works *because* the
- * width axis is real, and the three-part title set as a slash-delimited chrome
- * row so it reads as a spec rather than a job description.
- *
- * The vertical hairline down the left is the one piece of decoration, and it is
- * there to make the block read as a labelled field on an instrument.
+ * Not a hero section: no centred stack, no gradient. The name, the
+ * slash-delimited title and the hiring invitation carry it. Channel codes
+ * stay off the first line so a stranger reads the CV, not the console.
  */
-export function IdentityBlock({ identity, module, channel, className }: IdentityBlockProps) {
+export function IdentityBlock({ identity, className }: IdentityBlockProps) {
+  const email = identity.contact.find((channel) => channel.id === 'email');
+  const phone = identity.contact.find((channel) => channel.id === 'phone');
+  const linkedin = identity.contact.find((channel) => channel.id === 'linkedin');
+  const github = identity.contact.find((channel) => channel.id === 'github');
+  const comms = getModule({ id: 'comms' });
+
   return (
     <VStack as="header" gap="xl" className={cn('relative min-w-0', className)}>
-      <HStack gap="md" align="center" wrap>
-        <Text variant="label" tone="signal">
-          CH {module.channel} / {module.label}
-        </Text>
-        <Box aria-hidden className="h-px w-8 bg-line-strong sm:w-16" />
-        <Text variant="label" tone="faint">
-          {identity.callSign}
-        </Text>
-        <StatusPill label="CHANNEL OPEN" tone="ok" pulse />
-      </HStack>
-
       <VStack gap="lg" className="min-w-0 border-l border-line-strong pl-4 sm:pl-6">
         <VStack gap="md" className="min-w-0">
           <Text variant="label" tone="muted">
@@ -47,7 +36,7 @@ export function IdentityBlock({ identity, module, channel, className }: Identity
             variant="display"
             as="h1"
             balance
-            className="font-stretch-condensed text-5xl leading-[0.86] sm:text-6xl lg:text-7xl"
+            className="font-stretch-condensed text-5xl leading-[0.95] sm:text-6xl lg:text-7xl"
           >
             {identity.name}
           </Text>
@@ -59,7 +48,7 @@ export function IdentityBlock({ identity, module, channel, className }: Identity
               {index === 0 ? null : (
                 <Icon path={mdiCircleSmall} className="text-base text-signal" />
               )}
-              <Text variant="heading" as="span" tone="ink">
+              <Text variant="name" as="span" tone="ink">
                 {part}
               </Text>
             </HStack>
@@ -70,30 +59,126 @@ export function IdentityBlock({ identity, module, channel, className }: Identity
           {identity.positioning}
         </Text>
 
+        <Text variant="body" tone="ink" balance className="max-w-[62ch]">
+          {identity.invitation}
+        </Text>
+
         <HStack gap="sm" align="center" wrap>
-          <Chip label={identity.location.display} tone="signal" uppercase />
-          <Chip label={identity.location.utcOffset} uppercase />
-          {channel === undefined ? null : (
+          <Chip label={identity.currentAssignment} tone="signal" />
+          <Chip label={identity.location.display} />
+          <Chip label={identity.location.utcOffset} />
+        </HStack>
+
+        <VStack gap="sm" className="min-w-0">
+          <HStack gap="sm" align="center" wrap>
+            {email === undefined || email.href === null ? null : (
+              <Chip
+                as="a"
+                href={email.href}
+                tone="signal"
+                variant="solid"
+                size="md"
+                iconPath={email.iconPath}
+                className="group focus-visible:outline-signal gap-2 focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <Text variant="body" as="span" tone="inherit" className="sm:hidden">
+                  {email.plainLabel}
+                </Text>
+                <Text variant="body" as="span" tone="inherit" className="hidden sm:inline">
+                  {email.plainLabel} / {email.value}
+                </Text>
+                <Icon
+                  path={mdiArrowTopRight}
+                  className="ml-2 text-sm motion-safe:transition-transform motion-safe:group-hover:-translate-y-px"
+                />
+              </Chip>
+            )}
+          </HStack>
+
+          <HStack gap="sm" align="center" wrap>
+            {phone === undefined || phone.href === null ? null : (
+              <ContactChip
+                href={phone.href}
+                iconPath={phone.iconPath}
+                label={phone.plainLabel}
+              />
+            )}
+
+            {github === undefined || github.href === null ? null : (
+              <ContactChip
+                href={github.href}
+                iconPath={github.iconPath}
+                label={github.plainLabel}
+                external
+              />
+            )}
+
+            {linkedin === undefined || linkedin.href === null ? null : (
+              <ContactChip
+                href={linkedin.href}
+                iconPath={linkedin.iconPath}
+                label={linkedin.plainLabel}
+                external
+              />
+            )}
+
             <Chip
               as="a"
-              href={channel.href ?? '#'}
+              href={comms.href}
               tone="signal"
-              variant="solid"
+              variant="outline"
               size="md"
-              iconPath={channel.iconPath}
+              iconPath={mdiHandshakeOutline}
+              uppercase
               className="group focus-visible:outline-signal gap-2 focus-visible:outline-2 focus-visible:outline-offset-2"
             >
-              <Text variant="label" as="span" tone="inherit">
-                {channel.label} / {channel.value}
+              <Text variant="body" as="span" tone="inherit">
+                Work with me
               </Text>
               <Icon
                 path={mdiArrowTopRight}
                 className="ml-2 text-sm motion-safe:transition-transform motion-safe:group-hover:-translate-y-px"
               />
             </Chip>
-          )}
-        </HStack>
+
+            <CvActions cv={identity.cv} />
+          </HStack>
+        </VStack>
       </VStack>
     </VStack>
+  );
+}
+
+function ContactChip({
+  href,
+  iconPath,
+  label,
+  external = false,
+}: {
+  href: string;
+  iconPath: string;
+  label: string;
+  external?: boolean;
+}) {
+  return (
+    <Chip
+      as="a"
+      href={href}
+      tone="signal"
+      variant="outline"
+      size="md"
+      iconPath={iconPath}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noreferrer noopener' : undefined}
+      className="group focus-visible:outline-signal gap-2 focus-visible:outline-2 focus-visible:outline-offset-2"
+    >
+      <Text variant="body" as="span" tone="inherit">
+        {label}
+      </Text>
+      <Icon
+        path={mdiArrowTopRight}
+        className="ml-2 text-sm motion-safe:transition-transform motion-safe:group-hover:-translate-y-px"
+      />
+    </Chip>
   );
 }

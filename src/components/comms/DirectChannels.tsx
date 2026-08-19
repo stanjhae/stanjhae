@@ -1,7 +1,8 @@
 import { mdiOpenInNew } from '@mdi/js';
 
+import { CvActions } from '@/components/cv/CvActions';
 import { Box, HStack, Icon, Panel, StatusPill, Text, VStack } from '@/components/primitives';
-import type { ContactChannel } from '@/data';
+import type { ContactChannel, CvAsset } from '@/data';
 
 import { ConsoleLink } from './fields';
 
@@ -16,12 +17,14 @@ export interface ChannelRowProps {
 
 export function ChannelRow({ channel }: ChannelRowProps) {
   const body = (
-    <HStack gap="md" className="w-full px-4 py-3">
+    <HStack gap="md" className="w-full px-5 py-5">
       <Icon path={channel.iconPath} className="text-ink-faint text-xl" />
-      <VStack gap="xs" className="min-w-0 grow">
-        <Text variant="label" as="span" tone="faint">
-          {channel.label}
-        </Text>
+      <VStack gap="sm" className="min-w-0 grow">
+        <HStack gap="sm" align="center">
+          <Text variant="body" as="span" weight="semibold" tone="ink">
+            {channel.plainLabel}
+          </Text>
+        </HStack>
         <Text variant="body" as="span" tone="ink" truncate>
           {channel.value}
         </Text>
@@ -54,6 +57,7 @@ export function ChannelRow({ channel }: ChannelRowProps) {
 
 export interface DirectChannelsProps {
   channels: ContactChannel[];
+  cv: CvAsset;
 }
 
 /**
@@ -62,13 +66,21 @@ export interface DirectChannelsProps {
  * Listed first and given the reliable framing on purpose — the composer is the
  * styled surface, these are the guarantees.
  */
-export function DirectChannels({ channels }: DirectChannelsProps) {
+export function DirectChannels({ channels, cv }: DirectChannelsProps) {
   return (
     <Panel
       code="CH-01"
       title="Direct channels"
       padding="none"
       status={{ label: 'Always open', tone: 'ok', dot: true }}
+      footer={
+        <HStack gap="md" justify="between" align="center" wrap full>
+          <Text variant="body" as="span" tone="muted">
+            Curriculum vitae
+          </Text>
+          <CvActions cv={cv} />
+        </HStack>
+      }
     >
       <Box as="ul" className="divide-line divide-y">
         {channels.map((channel) => (

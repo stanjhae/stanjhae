@@ -54,7 +54,7 @@ export interface HudShellProps {
  * Offsets, all declared in `globals.css`:
  *
  *   --hud-status  3rem      status bar, top edge, full width
- *   --hud-rail    4.5rem    module rail, left edge, ≥48rem only
+ *   --hud-rail    5.25rem   module rail, left edge, ≥48rem only
  *   --hud-ticker  1.875rem  telemetry ticker
  *   --hud-dock    4rem      module dock, bottom edge, <48rem only (+ safe area)
  *   --hud-bottom  ticker + dock, collapsing to just the ticker at ≥48rem

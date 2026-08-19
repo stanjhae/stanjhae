@@ -37,7 +37,7 @@ export function HeadlineStats({ stats, className }: HeadlineStatsProps) {
             code={`FIG-${String(index + 1).padStart(2, '0')}`}
             className="min-h-8 py-1.5"
           />
-          <VStack gap="md" className="px-4 pt-4 pb-3">
+          <VStack gap="lg" className="px-5 pt-5 pb-4">
             <StatReadout stat={stat} />
             <HStack gap="sm" align="start" className="border-t border-line/70 pt-2.5">
               <Text variant="caption" tone="faint" className="shrink-0">

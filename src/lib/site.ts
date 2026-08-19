@@ -4,29 +4,76 @@
  * Separate from `src/data`, which is the CV. Nothing here is a claim about the
  * operator; it is where the console is served from.
  *
- * `metadataBase` has to be absolute for Open Graph and Twitter cards to resolve
- * image URLs, and it has to be correct per environment or previews advertise the
- * production domain. Vercel supplies `VERCEL_PROJECT_PRODUCTION_URL` for the
- * canonical domain and `VERCEL_URL` for a preview deployment.
+ * Canonicals, sitemap, robots host and JSON-LD always point at production
+ * (`NEXT_PUBLIC_SITE_URL` or `stanjhae.com`). `metadataBase` may follow the
+ * preview host so Open Graph image URLs resolve on a Vercel preview.
  */
 
-const FALLBACK_ORIGIN = 'https://stanjhae.com';
+export const PRODUCTION_ORIGIN = 'https://stanjhae.com';
 
-function resolveOrigin(): string {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit !== undefined && explicit !== '') return explicit.replace(/\/$/, '');
-
-  const production = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (production !== undefined && production !== '') return `https://${production}`;
-
-  const preview = process.env.VERCEL_URL;
-  if (preview !== undefined && preview !== '') return `https://${preview}`;
-
-  return FALLBACK_ORIGIN;
+export interface OriginEnv {
+  siteUrl?: string;
+  vercelEnv?: string;
+  vercelUrl?: string;
+  productionUrl?: string;
 }
 
-export const SITE_ORIGIN = resolveOrigin();
+function trimOrigin({ value }: { value: string }): string {
+  return value.replace(/\/$/, '');
+}
+
+function nonempty({ value }: { value: string | undefined }): string | undefined {
+  if (value === undefined || value === '') return undefined;
+  return value;
+}
+
+/**
+ * Indexed origin. Never `VERCEL_URL` and never the Vercel production host
+ * unless that host was explicitly set as `NEXT_PUBLIC_SITE_URL`.
+ */
+export function resolveCanonicalOrigin({
+  siteUrl = process.env.NEXT_PUBLIC_SITE_URL,
+}: Pick<OriginEnv, 'siteUrl'> = {}): string {
+  const explicit = nonempty({ value: siteUrl });
+  if (explicit !== undefined) return trimOrigin({ value: explicit });
+  return PRODUCTION_ORIGIN;
+}
+
+/**
+ * `metadataBase` — preview-aware so card art resolves on a preview host.
+ * Production still prefers the explicit site URL, then the Vercel production
+ * host, then `stanjhae.com`.
+ */
+export function resolveMetadataOrigin({
+  siteUrl = process.env.NEXT_PUBLIC_SITE_URL,
+  vercelEnv = process.env.VERCEL_ENV,
+  vercelUrl = process.env.VERCEL_URL,
+  productionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL,
+}: OriginEnv = {}): string {
+  const explicit = nonempty({ value: siteUrl });
+  if (explicit !== undefined) return trimOrigin({ value: explicit });
+
+  if (vercelEnv === 'preview') {
+    const preview = nonempty({ value: vercelUrl });
+    if (preview !== undefined) return `https://${preview}`;
+  }
+
+  const production = nonempty({ value: productionUrl });
+  if (production !== undefined) return `https://${production}`;
+
+  return PRODUCTION_ORIGIN;
+}
+
+export const CANONICAL_ORIGIN = resolveCanonicalOrigin();
+export const SITE_ORIGIN = resolveMetadataOrigin();
 export const SITE_URL = new URL(SITE_ORIGIN);
+
+/** Absolute URL on the indexed origin. */
+export function canonicalUrl({ path }: { path: string }): string {
+  return new URL(path, CANONICAL_ORIGIN).toString();
+}
 
 /** The console's own name, as distinct from the operator's. */
 export const SITE_NAME = 'MISSION CONTROL';
+
+export const IS_PREVIEW = process.env.VERCEL_ENV === 'preview';

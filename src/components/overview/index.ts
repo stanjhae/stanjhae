@@ -5,3 +5,4 @@ export { TrajectoryPanel, type TrajectoryPanelProps } from './TrajectoryPanel';
 export { HeadlineStats, type HeadlineStatsProps } from './HeadlineStats';
 export { StatReadout, type StatReadoutProps } from './StatReadout';
 export { ProfileConsole, type ProfileConsoleProps } from './ProfileConsole';
+export { ContinueOn } from './ContinueOn';

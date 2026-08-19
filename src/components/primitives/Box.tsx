@@ -1,6 +1,8 @@
-import type { ElementType, HTMLAttributes, ReactNode, Ref } from 'react';
+import type { ElementType } from 'react';
 
 import { cn } from '@/lib/cn';
+
+import { withButtonType, type PolymorphicAsProps } from './as-props';
 
 /**
  * Semantic elements a layout primitive may render as.
@@ -30,15 +32,14 @@ export type BoxElement =
   | 'p'
   | 'figure'
   | 'figcaption'
-  | 'address';
+  | 'address'
+  // Interactive: feature code still cannot write raw <button> / <a>; it picks these.
+  | 'button'
+  | 'a'
+  | 'details'
+  | 'summary';
 
-export interface BoxProps extends HTMLAttributes<HTMLElement> {
-  /** Semantic element to render. Defaults to `div` — pass the real one. */
-  as?: BoxElement;
-  className?: string;
-  children?: ReactNode;
-  ref?: Ref<HTMLElement>;
-}
+export type BoxProps = PolymorphicAsProps<BoxElement>;
 
 /**
  * The base layout element.
@@ -50,7 +51,7 @@ export function Box({ as = 'div', className, children, ref, ...rest }: BoxProps)
   const Component = as as ElementType;
 
   return (
-    <Component className={cn(className)} ref={ref} {...rest}>
+    <Component className={cn(className)} ref={ref} {...withButtonType({ as, props: rest })}>
       {children}
     </Component>
   );

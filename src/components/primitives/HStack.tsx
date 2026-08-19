@@ -1,16 +1,12 @@
-import type { ElementType, HTMLAttributes, ReactNode, Ref } from 'react';
+import type { ElementType } from 'react';
 
 import { cn } from '@/lib/cn';
 
+import { withButtonType, type PolymorphicAsProps } from './as-props';
 import type { BoxElement } from './Box';
 import { stackVariants, type StackVariantProps } from './stack-variants';
 
-export interface HStackProps extends HTMLAttributes<HTMLElement>, StackVariantProps {
-  as?: BoxElement;
-  className?: string;
-  children?: ReactNode;
-  ref?: Ref<HTMLElement>;
-}
+export type HStackProps = PolymorphicAsProps<BoxElement, StackVariantProps>;
 
 /** Horizontal flex row. Defaults to vertically centred, which is what console chrome wants. */
 export function HStack({
@@ -35,7 +31,7 @@ export function HStack({
         className,
       )}
       ref={ref}
-      {...rest}
+      {...withButtonType({ as, props: rest })}
     >
       {children}
     </Component>

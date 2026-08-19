@@ -1,6 +1,12 @@
-export { ChangelogStream, type ChangelogStreamProps } from './ChangelogStream';
+export { CareerSpine, type CareerSpineProps } from './CareerSpine';
+export {
+  buildCareerSpine,
+  placeSpineNodes,
+  type CareerSpine as CareerSpineModel,
+  type PlacedSpineNode,
+  type SpineNode,
+} from './career-spine';
 export { buildDeploymentContext, type DeploymentContext } from './chronology';
-export { DeploymentGantt, type DeploymentGanttProps } from './DeploymentGantt';
 export {
   DeploymentHistory,
   type DeploymentHistoryProps,
@@ -9,7 +15,9 @@ export {
 export { DeploymentRecord, type DeploymentRecordProps } from './DeploymentRecord';
 export {
   DeploymentSummary,
+  buildDeploymentSummary,
   formatCount,
+  formatYearsFigure,
   type DeploymentSummaryProps,
   type DeploymentSummaryStat,
 } from './DeploymentSummary';

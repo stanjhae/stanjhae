@@ -27,6 +27,7 @@ export function RouteErrorPanel({ title, detail, digest, onRetry }: RouteErrorPa
           )}
           <Chip
             as="button"
+            type="button"
             label="Retry channel"
             tone="signal"
             variant="solid"

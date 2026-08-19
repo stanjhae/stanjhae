@@ -79,7 +79,7 @@ export function PacketComposer() {
     handleSubmit,
     setError,
     control,
-    formState: { errors, isSubmitted },
+    formState: { errors },
   } = useForm<TransmissionInput>({
     resolver,
     defaultValues: EMPTY_PACKET,
@@ -88,7 +88,6 @@ export function PacketComposer() {
   });
 
   const callsign = useWatch({ control, name: 'callsign' });
-  const channel = useWatch({ control, name: 'channel' });
   const message = useWatch({ control, name: 'message' });
 
   useEffect(() => {
@@ -111,72 +110,35 @@ export function PacketComposer() {
         }
 
         setReceipt(next);
+
+        if (next.outcome === 'validated' && next.mailtoHref !== null) {
+          window.location.assign(next.mailtoHref);
+        }
       } catch {
         setReceipt(failedTransmission());
       }
     });
   });
 
-  const state = pending
-    ? 'Validating'
-    : receipt === null
-      ? isSubmitted
-        ? 'Held'
-        : 'Draft'
-      : receipt.outcome === 'validated'
-        ? 'Validated'
-        : receipt.outcome === 'failed'
-          ? 'Failed'
-          : 'Rejected';
-
-  const headers: { label: string; value: string }[] = [
-    { label: 'From', value: callsign.trim() === '' ? '—' : callsign.trim() },
-    { label: 'Reply-to', value: channel.trim() === '' ? '—' : channel.trim() },
-    { label: 'Length', value: `${message.length}` },
-    { label: 'State', value: state },
-  ];
-
   return (
     <Panel
       code="TX-01"
-      title="Packet composer"
+      title="Message"
       padding="none"
       ticks
       status={{
-        label: 'Relay: none',
-        tone: 'warn',
+        label: 'Opens your mail app',
+        tone: 'ok',
         dot: true,
       }}
     >
-      <Box
-        as="ul"
-        className="border-line bg-line grid grid-cols-2 gap-px border-b lg:grid-cols-4"
-      >
-        {headers.map((header) => (
-          <VStack as="li" key={header.label} gap="xs" className="bg-surface-sunken px-3 py-2">
-            <Text variant="label" as="span" tone="faint">
-              {header.label}
-            </Text>
-            <Text
-              variant="caption"
-              as="span"
-              tone={header.label === 'State' ? 'ink' : 'muted'}
-              truncate
-              numeric
-            >
-              {header.value}
-            </Text>
-          </VStack>
-        ))}
-      </Box>
-
       <Panel.Body padding="lg">
         <ConsoleForm onSubmit={onSubmit}>
           <VStack gap="xl">
             <Field
               name="callsign"
-              label="Callsign"
-              hint="Your name, however you want it to arrive."
+              label="Your name"
+              hint="How the reply should address you."
               error={errors.callsign?.message}
               meter={
                 <Text variant="label" as="span" tone="faint" numeric>
@@ -199,7 +161,7 @@ export function PacketComposer() {
 
             <Field
               name="channel"
-              label="Return channel"
+              label="Your email"
               hint="Where the reply goes."
               error={errors.channel?.message}
             >
@@ -219,8 +181,8 @@ export function PacketComposer() {
 
             <Field
               name="message"
-              label="Payload"
-              hint={`Minimum ${MESSAGE_MIN} characters.`}
+              label="Message"
+              hint={`What you are building, hiring for, or want to talk about. Minimum ${MESSAGE_MIN} characters.`}
               error={errors.message?.message}
               meter={
                 <Text
@@ -250,15 +212,14 @@ export function PacketComposer() {
             <HStack gap="sm" align="start">
               <Icon path={mdiShieldAlertOutline} className="text-warn mt-0.5 text-base" />
               <Text variant="caption" as="p" tone="muted">
-                This console has no mail provider behind it. Submitting validates your packet on the
-                server, stores nothing, and hands the composed message to your own mail client —
-                which is the step that actually delivers it.
+                Compose opens a draft in your mail app addressed to me. Nothing is sent or stored
+                by this site — your mail client is what delivers it.
               </Text>
             </HStack>
 
             <HStack gap="md" wrap>
               <ConsoleAction
-                label={pending ? 'Validating…' : 'Validate packet'}
+                label={pending ? 'Composing…' : 'Compose email'}
                 type="submit"
                 tone="neutral"
                 disabled={pending}

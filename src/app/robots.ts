@@ -1,17 +1,22 @@
 import type { MetadataRoute } from 'next';
 
-import { SITE_ORIGIN } from '@/lib/site';
+import { CANONICAL_ORIGIN, IS_PREVIEW } from '@/lib/site';
 
 /**
- * Everything is public and indexable — it is a portfolio.
- *
- * `/actions/` is not a crawlable route, but the server action endpoint shares
- * the origin and there is nothing for a crawler to gain by probing it.
+ * Production is public and indexable. Preview deployments must not compete
+ * with stanjhae.com, so they tell crawlers to stay out.
  */
 export default function robots(): MetadataRoute.Robots {
+  if (IS_PREVIEW) {
+    return {
+      rules: [{ userAgent: '*', disallow: '/' }],
+      host: CANONICAL_ORIGIN,
+    };
+  }
+
   return {
     rules: [{ userAgent: '*', allow: '/' }],
-    sitemap: new URL('/sitemap.xml', SITE_ORIGIN).toString(),
-    host: SITE_ORIGIN,
+    sitemap: new URL('/sitemap.xml', CANONICAL_ORIGIN).toString(),
+    host: CANONICAL_ORIGIN,
   };
 }

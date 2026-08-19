@@ -7,8 +7,14 @@
 
 export * from './types';
 
-export { identity, getContactChannel, UPTIME_ORIGIN, UPTIME_ORIGIN_ISO } from './identity';
-export { deployments, allDeployments, getDeployment, DEPLOYMENT_COUNT } from './deployments';
+export { identity, cv, getContactChannel, UPTIME_ORIGIN, UPTIME_ORIGIN_ISO } from './identity';
+export {
+  deployments,
+  allDeployments,
+  getDeployment,
+  sortCareerLedger,
+  DEPLOYMENT_COUNT,
+} from './deployments';
 export { ventures } from './ventures';
 export {
   systems,

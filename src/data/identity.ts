@@ -6,7 +6,7 @@ import {
   mdiPhoneOutline,
 } from '@mdi/js';
 
-import type { ContactChannel, HeadlineStat, Identity } from './types';
+import type { ContactChannel, CvAsset, HeadlineStat, Identity } from './types';
 
 /**
  * UPTIME ORIGIN — the epoch the live counter runs from.
@@ -39,6 +39,7 @@ const contact: ContactChannel[] = [
   {
     id: 'email',
     label: 'UPLINK',
+    plainLabel: 'Email',
     value: 'stanjhae.orji@gmail.com',
     href: 'mailto:stanjhae.orji@gmail.com',
     iconPath: mdiEmailOutline,
@@ -47,6 +48,7 @@ const contact: ContactChannel[] = [
   {
     id: 'phone',
     label: 'VOICE',
+    plainLabel: 'Phone',
     value: '+971 58 552 6324',
     href: 'tel:+971585526324',
     iconPath: mdiPhoneOutline,
@@ -55,6 +57,7 @@ const contact: ContactChannel[] = [
   {
     id: 'linkedin',
     label: 'NETWORK',
+    plainLabel: 'LinkedIn',
     value: 'linkedin.com/in/stanjhae',
     href: 'https://linkedin.com/in/stanjhae',
     iconPath: mdiLinkedin,
@@ -63,6 +66,7 @@ const contact: ContactChannel[] = [
   {
     id: 'github',
     label: 'REPOSITORY',
+    plainLabel: 'GitHub',
     value: `github.com/${GITHUB_HANDLE}`,
     href: `https://github.com/${GITHUB_HANDLE}`,
     iconPath: mdiGithub,
@@ -71,6 +75,7 @@ const contact: ContactChannel[] = [
   {
     id: 'location',
     label: 'STATION',
+    plainLabel: 'Location',
     value: 'Dubai, UAE',
     href: null,
     iconPath: mdiMapMarkerOutline,
@@ -78,10 +83,26 @@ const contact: ContactChannel[] = [
   },
 ];
 
+/**
+ * Source CV. Served from `public/` at this exact filename — view and download
+ * both point here, nowhere else.
+ */
+export const cv: CvAsset = {
+  href: '/Chijindu_Stanley_Orji_CV.pdf',
+  filename: 'Chijindu_Stanley_Orji_CV.pdf',
+};
+
 const headlineStats: HeadlineStat[] = [
   {
+    id: 'current',
+    label: 'CURRENT ROLE',
+    display: 'CTO',
+    odometer: null,
+    source: 'OXygean, Dubai — consumer platform at ~400K monthly users',
+  },
+  {
     id: 'mau',
-    label: 'MAU PLATFORM',
+    label: 'MONTHLY USERS',
     display: '~400K',
     odometer: { value: 400, prefix: '~', suffix: 'K' },
     source: 'OXygean consumer platform, monthly active users',
@@ -100,13 +121,6 @@ const headlineStats: HeadlineStat[] = [
     odometer: { value: 12, prefix: '', suffix: '+ YRS' },
     source: 'Continuous since 2014, Covenant University onward',
   },
-  {
-    id: 'zero-to-one',
-    label: 'PRODUCTS & PLATFORMS',
-    display: '0→1',
-    odometer: null,
-    source: 'Ambiguity to production, consumer and business products',
-  },
 ];
 
 export const identity: Identity = {
@@ -116,10 +130,13 @@ export const identity: Identity = {
   discipline: 'Technology Leader',
   title: 'CTO / Principal Engineer / 0→1 Product Builder',
   titleParts: ['CTO', 'Principal Engineer', '0→1 Product Builder'],
+  currentAssignment: 'CTO at OXygean',
   positioning:
-    'I build and scale digital products from architecture through production — across mobile, web, backend, AI and emerging technology.',
+    'CTO at OXygean — a consumer platform at ~400,000 monthly users. I still write the code.',
+  invitation:
+    'Hiring a CTO or principal engineer, or need a product taken from zero to production? Write to me.',
   profile:
-    'Technology leader and hands-on engineer with 12+ years building and scaling web, mobile and platform products across fintech, media, EdTech, PropTech and consumer technology. Experienced across technical strategy, system architecture, engineering leadership and 0→1 product development — from first architecture decisions through production systems serving hundreds of thousands of users. AI-augmented engineering is embedded in day-to-day delivery, without compromising code ownership, review standards or operational rigor.',
+    'CTO at OXygean, a consumer platform at ~400,000 monthly users. 12+ years building products across fintech, media, EdTech and consumer — architecture through production.',
   location: {
     city: 'Dubai',
     country: 'UAE',
@@ -131,6 +148,7 @@ export const identity: Identity = {
   },
   contact,
   headlineStats,
+  cv,
 };
 
 export function getContactChannel({ id }: { id: ContactChannel['id'] }): ContactChannel | undefined {

@@ -1,8 +1,9 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { ElementType, HTMLAttributes, ReactNode, Ref } from 'react';
+import type { ElementType } from 'react';
 
 import { cn } from '@/lib/cn';
 
+import { withButtonType, type PolymorphicAsProps } from './as-props';
 import { Icon } from './Icon';
 import type { Tone } from './tone';
 
@@ -56,21 +57,15 @@ const chipVariants = cva(
 
 export type ChipElement = 'span' | 'li' | 'a' | 'button';
 
-export interface ChipProps
-  extends Omit<HTMLAttributes<HTMLElement>, 'children'>,
-    VariantProps<typeof chipVariants> {
-  as?: ChipElement;
+type ChipExtras = VariantProps<typeof chipVariants> & {
   /** Chip text. Use `children` instead when you need mixed content. */
   label?: string;
-  children?: ReactNode;
   tone?: Tone;
   /** Optional leading MDI path. Sized by the chip's own font size. */
   iconPath?: string;
-  /** Required when `as="a"`. */
-  href?: string;
-  className?: string;
-  ref?: Ref<HTMLElement>;
-}
+};
+
+export type ChipProps = PolymorphicAsProps<ChipElement, ChipExtras>;
 
 /** Compact tag — tech stack items, category markers, metadata. */
 export function Chip({
@@ -92,7 +87,7 @@ export function Chip({
     <Component
       className={cn(chipVariants({ tone, variant, size, uppercase }), className)}
       ref={ref}
-      {...rest}
+      {...withButtonType({ as, props: rest })}
     >
       {iconPath === undefined ? null : <Icon path={iconPath} />}
       <span className="min-w-0 truncate">{children ?? label}</span>

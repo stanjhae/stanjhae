@@ -15,8 +15,8 @@ import { monthsFor } from './timeline-scale';
 export interface DeploymentContext {
   /** The earlier release at the same company, when the dates are contiguous. */
   continuesFrom: { release: string; role: string } | null;
-  /** Releases this engagement overlapped, for concurrent entries only. */
-  concurrentReleases: string[];
+  /** Companies this engagement overlapped, for concurrent entries only. */
+  concurrentCompanies: string[];
   /** Resolved names of the systems built here. */
   systemNames: string[];
 }
@@ -51,7 +51,7 @@ export function buildDeploymentContext({
           .sort((a, b) => b.range[0] - a.range[0])
           .map(({ other }) => ({ release: other.release, role: other.role }))[0] ?? null);
 
-  const concurrentReleases =
+  const concurrentCompanies =
     deployment.kind === 'primary'
       ? []
       : primaryDeployments
@@ -59,12 +59,12 @@ export function buildDeploymentContext({
             const [otherStart, otherEnd] = rangeOf({ deployment: other, now });
             return start <= otherEnd && otherStart <= end;
           })
-          .map((other) => other.release)
+          .map((other) => other.company)
           .sort();
 
   const systemNames = deployment.systemIds
     .map((id) => getSystem({ id })?.name)
     .filter((name): name is string => name !== undefined);
 
-  return { continuesFrom, concurrentReleases, systemNames };
+  return { continuesFrom, concurrentCompanies, systemNames };
 }

@@ -82,8 +82,8 @@ export const telemetryFacts: TelemetryFact[] = [
   },
   {
     id: 'hiitown',
-    label: 'HIITOWN USERS',
-    value: metricValue({ systemId: 'hiitown-events', metricId: 'users' }),
+    label: 'HIITOWN TICKETS',
+    value: metricValue({ systemId: 'hiitown-events', metricId: 'tickets' }),
   },
   {
     id: 'cursor',

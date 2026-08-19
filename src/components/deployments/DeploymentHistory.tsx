@@ -1,9 +1,10 @@
-import { Box } from '@/components/primitives';
+import { Box, Panel, VStack } from '@/components/primitives';
 import type { Deployment } from '@/data';
-import { cn } from '@/lib/cn';
 
 import type { DeploymentContext } from './chronology';
 import { DeploymentRecord } from './DeploymentRecord';
+import { ReleaseBay, ReleaseLine, ReleaseLineLog, ReleaseLineTrigger } from './ReleaseBay';
+import { ReleaseGlance } from './ReleaseGlance';
 import type { DeploymentSpan } from './timeline-scale';
 
 export interface DeploymentHistoryEntry {
@@ -13,51 +14,45 @@ export interface DeploymentHistoryEntry {
 }
 
 export interface DeploymentHistoryProps {
-  /** Reverse-chronological, newest release first. */
+  /** Active primary first, then newest start date. */
   entries: DeploymentHistoryEntry[];
 }
 
 /**
- * The release history as a commit graph.
+ * The role ledger as cards on a commit graph.
  *
  * Primary experience sits on the trunk. Ventures and advisory work hang off it
- * on a dashed branch stub and step in from the left edge, so a glance
- * distinguishes what was salaried from what ran alongside it.
+ * on a dashed branch stub, so a scan distinguishes what was salaried from what
+ * ran alongside it. Bringing a line up unfolds the rest of the record in place.
  */
 export function DeploymentHistory({ entries }: DeploymentHistoryProps) {
   return (
-    <Box as="ol" className="relative flex list-none flex-col gap-6">
-      <Box as="span" aria-hidden className="absolute inset-y-4 left-[0.3125rem] w-px bg-line" />
-
-      {entries.map(({ deployment, span, context }) => (
-        <Box
-          as="li"
-          key={deployment.id}
-          className={cn('relative pl-6 sm:pl-10', { 'sm:pl-16': span.concurrent })}
-        >
+    <Panel code="DPL-02" title="Roles" padding="none" ticks>
+      <ReleaseBay knownIds={entries.map((entry) => entry.deployment.id)}>
+        <VStack as="ol" gap="xl" className="relative list-none px-4 py-8 sm:gap-10">
           <Box
             as="span"
             aria-hidden
-            className={cn('absolute top-3.5 h-2.5 w-2.5 rounded-pill border', {
-              'left-0': !span.concurrent,
-              'left-0 sm:left-8': span.concurrent,
-              'border-signal bg-signal': deployment.status === 'active',
-              'border-line-strong bg-surface': deployment.status === 'shipped',
-              'border-dashed bg-surface': span.concurrent,
-            })}
+            className="bg-line absolute inset-y-6 left-[0.4375rem] w-px"
           />
 
-          {span.concurrent ? (
-            <Box
-              as="span"
-              aria-hidden
-              className="absolute top-[1.1875rem] left-1.5 hidden w-6.5 border-t border-dashed border-line sm:block"
-            />
-          ) : null}
-
-          <DeploymentRecord deployment={deployment} span={span} context={context} />
-        </Box>
-      ))}
-    </Box>
+          {entries.map(({ deployment, span, context }) => (
+            <ReleaseLine
+              key={deployment.id}
+              id={deployment.id}
+              concurrent={span.concurrent}
+              status={deployment.status}
+            >
+              <ReleaseLineTrigger>
+                <ReleaseGlance deployment={deployment} span={span} />
+              </ReleaseLineTrigger>
+              <ReleaseLineLog>
+                <DeploymentRecord deployment={deployment} span={span} context={context} />
+              </ReleaseLineLog>
+            </ReleaseLine>
+          ))}
+        </VStack>
+      </ReleaseBay>
+    </Panel>
   );
 }

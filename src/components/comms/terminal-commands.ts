@@ -64,6 +64,7 @@ const COMMANDS: CommandSpec[] = [
         output({ text: `${identity.callSign} — ${identity.name}` }),
         output({ text: identity.title }),
         note({ text: identity.positioning }),
+        note({ text: identity.invitation }),
       ],
     }),
   },
@@ -97,7 +98,7 @@ const COMMANDS: CommandSpec[] = [
     run: () => ({
       href: null,
       lines: identity.contact.map((channel) =>
-        output({ text: `${channel.label.padEnd(11, ' ')} ${channel.value}` }),
+        output({ text: `${channel.plainLabel.padEnd(11, ' ')} ${channel.value}` }),
       ),
     }),
   },
@@ -114,7 +115,7 @@ const COMMANDS: CommandSpec[] = [
       lines: [
         output({ text: 'Password: ················' }),
         output({ text: 'PRIVILEGE ESCALATED. Operator is listening.' }),
-        note({ text: 'No approval workflow, no recruiter in the middle. Use the uplink below.' }),
+        note({ text: 'No approval workflow. Use the email below.' }),
       ],
     }),
   },

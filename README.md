@@ -14,7 +14,7 @@ Five modules, all statically prerendered, plus the generated metadata routes.
 
 | Channel | Route          | Module                                                                     |
 | ------- | -------------- | -------------------------------------------------------------------------- |
-| CH 00   | `/`            | Overview — identity block, trajectory globe, headline figures, profile      |
+| CH 00   | `/`            | Overview — identity, headline figures, profile, then the rest of the console |
 | CH 01   | `/deployments` | Roles as a release ledger, an overlap chart and a per-release changelog     |
 | CH 02   | `/systems`     | Products as a service registry, with an architecture diagram per system     |
 | CH 03   | `/arsenal`     | Capability matrix, core strengths, leadership, AI augmentation, education   |
@@ -80,6 +80,14 @@ npm run lint       # eslint (flat config)
 npm run typecheck  # tsc --noEmit
 npm test           # vitest (unit)
 ```
+
+## Origin
+
+Canonicals, `/sitemap.xml`, robots `host` and JSON-LD always resolve to
+`https://stanjhae.com`, or to `NEXT_PUBLIC_SITE_URL` when that is set. Set that
+variable on the Vercel production project to `https://stanjhae.com`. Preview
+deployments (`VERCEL_ENV=preview`) stay `noindex` so `stanjhae-two.vercel.app`
+cannot become the indexed source of truth.
 
 ## Conventions
 
@@ -152,9 +160,14 @@ grey; and cyan-on-black is pastiche at this point.
 
 ### Typography
 
-- **Geist Mono** (`font-mono`) — all console chrome, and the body default.
-- **Archivo** (`font-display`) — display headlines. Loaded with its `wdth` axis,
-  so `font-stretch-condensed` genuinely condenses rather than faking it.
+- **Geist Mono** (`font-mono`) — HUD chrome (`label`, `heading`) and reading
+  copy (`lead`, `body`, `meta`, `caption`).
+- **Archivo** (`font-display`) — page titles (`display`, `title`) and the names
+  a stranger reads (`name`). Loaded with its `wdth` axis, so
+  `font-stretch-condensed` genuinely condenses rather than faking it.
+
+`label` stays 11px tracked-out caps. Anything a recruiter must understand uses
+`name` / `body` / `meta`, sentence case, with real leading.
 
 Both are loaded via `next/font/google` and exposed as `--font-console-mono` and
 `--font-console-display`.
@@ -200,17 +213,18 @@ compose `Panel.Header`, `Panel.Body` and `Panel.Footer` yourself.
 1. **No display strings.** Dates are `MonthStamp` (`{ year, month? }`, month
    optional where the CV gives year precision only). `src/lib/format` derives
    the text.
-2. **No invented metrics.** Every figure traces to the CV. Where the CV gives a
-   capability rather than a number, the metric is a qualitative string and its
-   `numeric` is `null`. Do not add uptime percentages — nothing here is
+2. **No invented metrics.** Headline figures trace to the CV. Stacks and
+   topology may be completed from an owned source repo. Where the record gives
+   a capability rather than a number, the metric is a qualitative string and
+   its `numeric` is `null`. Do not add uptime percentages — nothing here is
    actually being monitored.
 
 | Module          | Exports                                                                             |
 | --------------- | ----------------------------------------------------------------------------------- |
 | `identity.ts`   | `identity`, `getContactChannel`, `UPTIME_ORIGIN`, `UPTIME_ORIGIN_ISO`                 |
-| `deployments.ts`| `deployments` (6 primary), `allDeployments` (all 8, merged), `getDeployment`, `DEPLOYMENT_COUNT` |
-| `ventures.ts`   | `ventures` (2 concurrent entries, same `Deployment` shape, distinguished by `kind`)   |
-| `systems.ts`    | `systems` (13), `systemsByTier`, `getSystem`, `getSystemsByTier`, `SYSTEM_COUNT`      |
+| `deployments.ts`| `deployments` (6 primary), `allDeployments` (all 9, merged), `getDeployment`, `DEPLOYMENT_COUNT` |
+| `ventures.ts`   | `ventures` (3 concurrent entries, same `Deployment` shape, distinguished by `kind`)   |
+| `systems.ts`    | `systems` (17), `systemsByTier`, `getSystem`, `getSystemsByTier`, `SYSTEM_COUNT`      |
 | `arsenal.ts`    | `arsenalCategories`, `coreStrengths`, `leadershipAndDelivery`, `aiAugmentedEngineering` |
 | `education.ts`  | `education`                                                                           |
 | `waypoints.ts`  | `waypoints`, `trajectoryArcs`, `currentWaypoint`, `getWaypoint`                       |
@@ -276,6 +290,8 @@ This is a real CV and the console conceit is not allowed to inflate it.
 
 - No uptime percentages, no latency figures, no request rates. Service status
   says whether something is still running; it is not an SLA.
+- Stacks and product topology may be completed from an owned source repo.
+  Headline figures still trace to the CV.
 - The arsenal cites how many times each technology appears in the record. There
   are no invented proficiency levels.
 - The comms form validates locally and hands off to `mailto:`. It reports
