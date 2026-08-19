@@ -24,4 +24,8 @@ export {
   type TimelineTick,
   type TimelineWindow,
 } from './timeline-scale';
+export {
+  isSequentialItemVisible,
+  shouldArmSequentialReveal,
+} from './sequential-reveal';
 export { useSequentialReveal, type SequentialReveal } from './use-sequential-reveal';

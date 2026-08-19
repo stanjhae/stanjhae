@@ -2,6 +2,7 @@
 
 import { mdiConsoleLine } from '@mdi/js';
 
+import { captureCommandReturnFocus } from '@/components/command/return-focus';
 import { Text } from '@/components/primitives';
 
 import { HudButton } from './controls/HudButton';
@@ -26,6 +27,7 @@ export function CommandTrigger() {
       iconPath={mdiConsoleLine}
       aria-keyshortcuts={isApple ? 'Meta+K' : 'Control+K'}
       onClick={() => {
+        captureCommandReturnFocus({ target: document.activeElement });
         blip({ kind: 'open' });
         setCommandOpen({ open: true });
       }}

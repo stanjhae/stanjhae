@@ -22,6 +22,16 @@ const moduleRoute = getModule({ id: 'deployments' });
 
 export const metadata: Metadata = moduleMetadata({ id: 'deployments' });
 
+/**
+ * Open-ended roles (OXygean, Hiitown) measure duration against `now`. This
+ * route is statically prerendered, so without a revalidate window those
+ * strings freeze at last deploy. Daily ISR keeps them as server-computed
+ * strings — no client `now` that would disagree with hydration.
+ *
+ * Cache Components is off; the previous-model segment config still applies.
+ */
+export const revalidate = 86400;
+
 const LEGEND: { id: string; label: string; className: string }[] = [
   { id: 'active', label: 'ACTIVE', className: 'bg-signal' },
   { id: 'shipped', label: 'SHIPPED', className: 'bg-ink-faint' },

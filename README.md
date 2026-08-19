@@ -78,6 +78,7 @@ npm run build      # production build
 npm run start      # serve the production build
 npm run lint       # eslint (flat config)
 npm run typecheck  # tsc --noEmit
+npm test           # vitest (unit)
 ```
 
 ## Conventions
@@ -220,7 +221,7 @@ compose `Panel.Header`, `Panel.Body` and `Panel.Footer` yourself.
 rail, the command bar and per-route metadata. Adding a module means adding a
 route file and an entry there.
 
-The uptime counter runs from **1 September 2012**, the start of the Covenant
+The uptime counter runs from **1 July 2014**, the completion of the Covenant
 University Computer Engineering programme — the reasoning is commented in
 `identity.ts`.
 

@@ -4,6 +4,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { useReducedMotion } from '@/lib/use-reduced-motion';
 
+import { isSequentialItemVisible, shouldArmSequentialReveal } from './sequential-reveal';
+
 /**
  * `useLayoutEffect` on the client, `useEffect` on the server, so arming the
  * hidden state does not trip React's server warning.
@@ -42,7 +44,7 @@ export function useSequentialReveal({
   const [revealed, setRevealed] = useState(0);
 
   useIsomorphicLayoutEffect(() => {
-    if (reducedMotion) return;
+    if (!shouldArmSequentialReveal({ reducedMotion })) return;
     setArmed(true);
   }, [reducedMotion]);
 
@@ -82,7 +84,8 @@ export function useSequentialReveal({
 
   return {
     ref,
-    isRevealed: ({ index }: { index: number }) => !armed || index < revealed,
+    isRevealed: ({ index }: { index: number }) =>
+      isSequentialItemVisible({ armed, index, revealed }),
     pending: armed && revealed < count,
   };
 }

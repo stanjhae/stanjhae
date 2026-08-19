@@ -22,6 +22,7 @@ import {
   CALLSIGN_MAX,
   MESSAGE_MAX,
   MESSAGE_MIN,
+  failedTransmission,
   toFieldErrors,
   transmissionSchema,
   type TransmissionField,
@@ -98,17 +99,21 @@ export function PacketComposer() {
   const onSubmit = handleSubmit((values) => {
     setReceipt(null);
     startTransition(async () => {
-      const next = await transmit({ payload: values });
+      try {
+        const next = await transmit({ payload: values });
 
-      if (next.outcome === 'rejected') {
-        (Object.keys(next.fieldErrors) as TransmissionField[]).forEach((field) => {
-          const serverMessage = next.fieldErrors[field];
-          if (serverMessage === undefined) return;
-          setError(field, { type: 'server', message: serverMessage });
-        });
+        if (next.outcome === 'rejected') {
+          (Object.keys(next.fieldErrors) as TransmissionField[]).forEach((field) => {
+            const serverMessage = next.fieldErrors[field];
+            if (serverMessage === undefined) return;
+            setError(field, { type: 'server', message: serverMessage });
+          });
+        }
+
+        setReceipt(next);
+      } catch {
+        setReceipt(failedTransmission());
       }
-
-      setReceipt(next);
     });
   });
 
@@ -120,7 +125,9 @@ export function PacketComposer() {
         : 'Draft'
       : receipt.outcome === 'validated'
         ? 'Validated'
-        : 'Rejected';
+        : receipt.outcome === 'failed'
+          ? 'Failed'
+          : 'Rejected';
 
   const headers: { label: string; value: string }[] = [
     { label: 'From', value: callsign.trim() === '' ? '—' : callsign.trim() },
@@ -281,7 +288,13 @@ export function PacketComposer() {
               <VStack gap="md">
                 <HStack gap="sm" wrap>
                   <StatusPill
-                    label={receipt.outcome === 'validated' ? 'Validated' : 'Rejected'}
+                    label={
+                      receipt.outcome === 'validated'
+                        ? 'Validated'
+                        : receipt.outcome === 'failed'
+                          ? 'Failed'
+                          : 'Rejected'
+                    }
                     tone={receipt.outcome === 'validated' ? 'ok' : 'alert'}
                     size="md"
                   />
@@ -317,7 +330,10 @@ export function PacketComposer() {
                   </>
                 ) : (
                   <Text variant="body" as="p" tone="muted">
-                    The server rejected the packet. The fields above carry the specifics.
+                    {receipt.outcome === 'failed'
+                      ? (receipt.notice ??
+                        'The relay threw before a receipt could be written. Nothing was sent or stored.')
+                      : 'The server rejected the packet. The fields above carry the specifics.'}
                   </Text>
                 )}
               </VStack>

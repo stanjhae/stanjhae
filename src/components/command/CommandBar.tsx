@@ -17,6 +17,7 @@ import { useTheme } from 'next-themes';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { forgetCommandReturnFocus, restoreCommandReturnFocus } from '@/components/command/return-focus';
 import { useHud } from '@/components/hud/hud-context';
 import { moduleRoute } from '@/components/hud/module-route';
 import { Box, Divider, HStack, Icon, Text, VStack } from '@/components/primitives';
@@ -128,36 +129,24 @@ export function CommandBar({ bootStorageKey }: CommandBarProps) {
   const [search, setSearch] = useState('');
   const [transcript, setTranscript] = useState<TranscriptLine[]>([]);
   const transcriptRef = useRef<HTMLElement>(null);
-  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   /**
    * Return focus to wherever it came from when the bar closes.
    *
-   * The dialog's own focus scope is supposed to do this and does not: the bar
-   * is opened from a global ⌘K handler rather than from a trigger the library
-   * owns, and closing it drops focus onto `<body>`. For a keyboard visitor that
-   * is the end of the tab order — one ⌘K and Escape and they are back at the
-   * top of the document.
+   * cmdk's Radix dialog does not forward `onCloseAutoFocus` to `Dialog.Content`,
+   * and a `useEffect` that snapshots `document.activeElement` *after* open
+   * records the dialog input — already focused — so restore no-ops
+   * (`!target.isConnected`) and focus lands on `<body>`.
    *
-   * Recorded on open, restored on close, and only when nothing else has claimed
-   * focus in the meantime and the recorded element is still in the document.
-   * Commands that route elsewhere clear the target themselves — see `navigate`.
+   * The snapshot is taken in the ⌘K handler and `CommandTrigger` *before*
+   * `setCommandOpen`. This effect only restores, and never overwrites that
+   * snapshot. Commands that route elsewhere clear it themselves — see `navigate`.
    */
   useEffect(() => {
-    if (commandOpen) {
-      const active = document.activeElement;
-      returnFocusRef.current = active instanceof HTMLElement ? active : null;
-      return;
-    }
-
-    const target = returnFocusRef.current;
-    returnFocusRef.current = null;
-    if (target === null) return;
+    if (commandOpen) return;
 
     const frame = requestAnimationFrame(() => {
-      if (!target.isConnected) return;
-      const active = document.activeElement;
-      if (active === null || active === document.body) target.focus();
+      restoreCommandReturnFocus();
     });
     return () => cancelAnimationFrame(frame);
   }, [commandOpen]);
@@ -193,7 +182,7 @@ export function CommandBar({ bootStorageKey }: CommandBarProps) {
          taken somewhere; putting them back on whichever chrome control they
          happened to be sitting on would undo that. Checking the pathname at
          restore time is not enough — `router.push` has not committed yet. */
-      returnFocusRef.current = null;
+      forgetCommandReturnFocus();
       router.push(moduleRoute({ href }));
       close();
     },

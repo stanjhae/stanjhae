@@ -83,6 +83,7 @@ export function BootSequence({ timings, totalDurationMs, storageKey }: BootSeque
     }
 
     document.documentElement.dataset.boot = 'complete';
+    focusMissionMain();
     setVisible(false);
     setBooting({ booting: false });
   }, [setBooting, storageKey]);
@@ -96,6 +97,7 @@ export function BootSequence({ timings, totalDurationMs, storageKey }: BootSeque
       // and this runs before paint, so nothing of the overlay is ever seen.
       if (document.documentElement.dataset.boot !== 'pending') {
         handedOverRef.current = true;
+        focusMissionMain();
         setVisible(false);
         setBooting({ booting: false });
         return;
@@ -365,6 +367,13 @@ export function BootSequence({ timings, totalDurationMs, storageKey }: BootSeque
  * would turn it into a containing block for fixed-position descendants and
  * quietly break any page that used one.
  */
+function focusMissionMain(): void {
+  const main = document.getElementById('mission-main');
+  if (main instanceof HTMLElement) {
+    main.focus({ preventScroll: true });
+  }
+}
+
 function assembleChrome(): void {
   const wide = window.matchMedia('(min-width: 48rem)').matches;
 

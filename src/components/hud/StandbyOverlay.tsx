@@ -1,21 +1,37 @@
 'use client';
 
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent,
+  type TouchEvent,
+} from 'react';
+
 import { Box, Divider, HStack, Text, VStack } from '@/components/primitives';
 import { identity } from '@/data/identity';
 import { cn } from '@/lib/cn';
 
 import { useHudClock } from './clock-store';
 import { useHud } from './hud-context';
+import {
+  STANDBY_CLICK_GUARD_MS,
+  consumeStandbyEvent,
+  isStandbyOverlayMounted,
+  nextStandbyGesture,
+  type StandbyGesture,
+} from './standby-wake';
 import { formatStationTime, formatStationUptime } from './station-clock';
 
 /**
  * STANDBY.
  *
- * After ninety idle seconds the console dims into a telemetry sweep. Any
- * input at all brings it back — the window-level activity listeners in
- * `hud-context` already do that, so this layer carries no handlers of its own;
- * it only needs to absorb the click that wakes it rather than passing it
- * through to whatever link happens to be underneath.
+ * After ninety idle seconds the console dims into a telemetry sweep. The first
+ * pointer is handled here: `preventDefault` + `stopPropagation`, then wake,
+ * then stay mounted until the trailing `click` is consumed. Window-level
+ * `pointerdown` / `touchstart` must not unmount this layer or the tap activates
+ * the dock underneath.
  *
  * It is never entered under `prefers-reduced-motion`, never during the boot,
  * and never while the command bar is open — all decided upstream.
@@ -25,15 +41,56 @@ import { formatStationTime, formatStationUptime } from './station-clock';
  * keyboard visitor: the first Tab both wakes the console and moves focus.
  */
 export function StandbyOverlay() {
-  const { standby } = useHud();
+  const { standby, noteActivity } = useHud();
   const now = useHudClock();
+  const [gesture, setGesture] = useState<StandbyGesture>('idle');
+  const releaseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  if (!standby) return null;
+  useEffect(() => {
+    return () => {
+      if (releaseTimerRef.current !== null) clearTimeout(releaseTimerRef.current);
+    };
+  }, []);
+
+  const mounted = isStandbyOverlayMounted({ standby, gesture });
+
+  if (!mounted) return null;
+
+  const clearReleaseTimer = () => {
+    if (releaseTimerRef.current === null) return;
+    clearTimeout(releaseTimerRef.current);
+    releaseTimerRef.current = null;
+  };
+
+  const absorbPointer = ({ event }: { event: PointerEvent<HTMLElement> | TouchEvent<HTMLElement> }) => {
+    consumeStandbyEvent({ event });
+    setGesture(nextStandbyGesture({ phase: 'pointerdown' }));
+    noteActivity();
+  };
+
+  const consumeClick = ({ event }: { event: MouseEvent<HTMLElement> }) => {
+    consumeStandbyEvent({ event });
+    clearReleaseTimer();
+    setGesture(nextStandbyGesture({ phase: 'click' }));
+  };
+
+  const armClickGuard = ({ event }: { event: PointerEvent<HTMLElement> }) => {
+    consumeStandbyEvent({ event });
+    clearReleaseTimer();
+    releaseTimerRef.current = setTimeout(() => {
+      setGesture(nextStandbyGesture({ phase: 'timeout' }));
+      releaseTimerRef.current = null;
+    }, STANDBY_CLICK_GUARD_MS);
+  };
 
   return (
     <Box
       aria-hidden
-      className="fixed inset-0 z-50 overflow-hidden bg-surface/88 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 touch-none overflow-hidden bg-surface/88 backdrop-blur-[2px]"
+      onPointerDown={(event) => absorbPointer({ event })}
+      onTouchStart={(event) => absorbPointer({ event })}
+      onPointerUp={(event) => armClickGuard({ event })}
+      onClick={(event) => consumeClick({ event })}
     >
       {/* The sweep itself. Frozen by the `motion-safe:` gate, though standby
           cannot be reached under reduced motion in the first place. */}

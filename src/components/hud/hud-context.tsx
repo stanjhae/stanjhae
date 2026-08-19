@@ -7,11 +7,13 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
 
+import { captureCommandReturnFocus } from '@/components/command/return-focus';
 import { modules } from '@/data/modules';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
 
@@ -25,6 +27,7 @@ import {
   type BlipKind,
 } from './audio';
 import { moduleRoute } from './module-route';
+import { STANDBY_WINDOW_ACTIVITY_EVENTS } from './standby-wake';
 
 /**
  * Shared state for the persistent chrome.
@@ -55,6 +58,8 @@ export interface HudContextValue {
 
   /** The idle telemetry sweep. Never entered under reduced motion. */
   standby: boolean;
+  /** Reset idle and re-arm the standby timer. Overlay-owned pointer wakes use this. */
+  noteActivity: () => void;
 }
 
 const HudContext = createContext<HudContextValue | null>(null);
@@ -110,6 +115,14 @@ export function HudProvider({ children }: HudProviderProps) {
     setBootingState(next);
   }, []);
 
+  const noteActivityRef = useRef<() => void>(() => {
+    setIdle(false);
+  });
+
+  const noteActivity = useCallback(() => {
+    noteActivityRef.current();
+  }, []);
+
   /* ── Standby ──────────────────────────────────────────────────────────────
      Suspended entirely while the boot is running, while the command bar is
      open, and under reduced motion — a screensaver that fades in unprompted is
@@ -135,22 +148,21 @@ export function HudProvider({ children }: HudProviderProps) {
       arm();
     };
 
-    const events: (keyof WindowEventMap)[] = [
-      'pointerdown',
-      'pointermove',
-      'keydown',
-      'wheel',
-      'touchstart',
-      'focusin',
-    ];
-    for (const name of events) {
+    noteActivityRef.current = onActivity;
+
+    for (const name of STANDBY_WINDOW_ACTIVITY_EVENTS) {
       window.addEventListener(name, onActivity, { passive: true });
     }
     arm();
 
     return () => {
       if (timeout !== null) clearTimeout(timeout);
-      for (const name of events) window.removeEventListener(name, onActivity);
+      noteActivityRef.current = () => {
+        setIdle(false);
+      };
+      for (const name of STANDBY_WINDOW_ACTIVITY_EVENTS) {
+        window.removeEventListener(name, onActivity);
+      }
     };
   }, [standbySuspended]);
 
@@ -165,6 +177,9 @@ export function HudProvider({ children }: HudProviderProps) {
       if (isCommandKey) {
         event.preventDefault();
         setCommandOpenState((open) => {
+          if (!open) {
+            captureCommandReturnFocus({ target: document.activeElement });
+          }
           playBlip({ kind: open ? 'close' : 'open', enabled: getAudioEnabled() });
           return !open;
         });
@@ -203,6 +218,7 @@ export function HudProvider({ children }: HudProviderProps) {
       booting,
       setBooting,
       standby,
+      noteActivity,
     }),
     [
       audioEnabled,
@@ -214,6 +230,7 @@ export function HudProvider({ children }: HudProviderProps) {
       booting,
       setBooting,
       standby,
+      noteActivity,
     ],
   );
 
