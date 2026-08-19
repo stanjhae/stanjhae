@@ -1,5 +1,16 @@
+import { education } from '@/data/education';
 import { identity } from '@/data/identity';
 import { CANONICAL_ORIGIN, SITE_NAME } from '@/lib/site';
+
+export interface JsonLdOrganization {
+  '@type': 'Organization';
+  name: string;
+}
+
+export interface JsonLdEducationalOrganization {
+  '@type': 'EducationalOrganization';
+  name: string;
+}
 
 export interface JsonLdGraph {
   '@context': 'https://schema.org';
@@ -11,7 +22,9 @@ export interface JsonLdPerson {
   '@id': string;
   name: string;
   jobTitle: string;
+  description: string;
   url: string;
+  image: string;
   email: string;
   telephone: string;
   address: {
@@ -20,6 +33,8 @@ export interface JsonLdPerson {
     addressCountry: string;
   };
   sameAs: string[];
+  worksFor: JsonLdOrganization;
+  alumniOf: JsonLdEducationalOrganization[];
 }
 
 export interface JsonLdWebSite {
@@ -57,7 +72,9 @@ export function buildJsonLd(): JsonLdGraph {
         '@id': personId,
         name: identity.name,
         jobTitle: identity.title,
+        description: identity.positioning,
         url: CANONICAL_ORIGIN,
+        image: new URL('/opengraph-image', CANONICAL_ORIGIN).toString(),
         email,
         telephone,
         address: {
@@ -66,6 +83,14 @@ export function buildJsonLd(): JsonLdGraph {
           addressCountry: identity.location.country,
         },
         sameAs,
+        worksFor: {
+          '@type': 'Organization',
+          name: identity.employer,
+        },
+        alumniOf: education.map((entry) => ({
+          '@type': 'EducationalOrganization',
+          name: entry.institution,
+        })),
       },
       {
         '@type': 'WebSite',
@@ -76,4 +101,12 @@ export function buildJsonLd(): JsonLdGraph {
       },
     ],
   };
+}
+
+/**
+ * Inline-script safe JSON-LD. A raw `<` inside a string would close the
+ * `<script>` tag; `\u003c` is what JSON parsers already accept.
+ */
+export function serializeJsonLd({ graph }: { graph: JsonLdGraph }): string {
+  return JSON.stringify(graph).replace(/</g, '\\u003c');
 }

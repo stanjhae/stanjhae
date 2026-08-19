@@ -131,6 +131,7 @@ export const identity: Identity = {
   title: 'CTO / Principal Engineer / 0→1 Product Builder',
   titleParts: ['CTO', 'Principal Engineer', '0→1 Product Builder'],
   currentAssignment: 'CTO at OXygean',
+  employer: 'OXygean',
   positioning:
     'CTO at OXygean — a consumer platform at ~400,000 monthly users. I still write the code.',
   invitation:

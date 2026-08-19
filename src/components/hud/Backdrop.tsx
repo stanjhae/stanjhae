@@ -53,60 +53,83 @@ export function Backdrop() {
     const canvas = canvasRef.current;
     if (canvas === null) return;
 
-    const renderer = createBackdropRenderer({ canvas });
-    if (renderer === null) return;
+    let cancelled = false;
+    let teardown: (() => void) | null = null;
 
-    rendererRef.current = renderer;
-    renderer.refreshPalette({ gain: GAIN_BY_THEME[resolvedTheme ?? 'dark'] ?? 1 });
-    setFieldActive(true);
+    const mountField = () => {
+      if (cancelled) return;
+      const target = canvasRef.current;
+      if (target === null) return;
 
-    let frame = 0;
-    let lastPaint = 0;
+      const renderer = createBackdropRenderer({ canvas: target });
+      if (renderer === null) return;
 
-    const loop = (timeMs: number) => {
-      frame = window.requestAnimationFrame(loop);
-      if (timeMs - lastPaint < FRAME_BUDGET_MS) return;
-      lastPaint = timeMs;
-      renderer.render({ timeMs });
+      rendererRef.current = renderer;
+      renderer.refreshPalette({ gain: GAIN_BY_THEME[resolvedTheme ?? 'dark'] ?? 1 });
+      setFieldActive(true);
+
+      let frame = 0;
+      let lastPaint = 0;
+
+      const loop = (timeMs: number) => {
+        frame = window.requestAnimationFrame(loop);
+        if (timeMs - lastPaint < FRAME_BUDGET_MS) return;
+        lastPaint = timeMs;
+        renderer.render({ timeMs });
+      };
+
+      const start = () => {
+        if (frame === 0) frame = window.requestAnimationFrame(loop);
+      };
+
+      const stop = () => {
+        if (frame !== 0) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+      };
+
+      const onVisibility = () => {
+        if (document.hidden) stop();
+        else start();
+      };
+
+      const onResize = () => renderer.resize();
+
+      const onContextLost = (event: Event) => {
+        event.preventDefault();
+        stop();
+        setFieldActive(false);
+      };
+
+      window.addEventListener('resize', onResize, { passive: true });
+      document.addEventListener('visibilitychange', onVisibility);
+      target.addEventListener('webglcontextlost', onContextLost);
+      start();
+
+      teardown = () => {
+        stop();
+        window.removeEventListener('resize', onResize);
+        document.removeEventListener('visibilitychange', onVisibility);
+        target.removeEventListener('webglcontextlost', onContextLost);
+        renderer.dispose();
+        rendererRef.current = null;
+        setFieldActive(false);
+      };
     };
 
-    const start = () => {
-      if (frame === 0) frame = window.requestAnimationFrame(loop);
-    };
-
-    const stop = () => {
-      if (frame !== 0) {
-        window.cancelAnimationFrame(frame);
-        frame = 0;
-      }
-    };
-
-    const onVisibility = () => {
-      if (document.hidden) stop();
-      else start();
-    };
-
-    const onResize = () => renderer.resize();
-
-    const onContextLost = (event: Event) => {
-      event.preventDefault();
-      stop();
-      setFieldActive(false);
-    };
-
-    window.addEventListener('resize', onResize, { passive: true });
-    document.addEventListener('visibilitychange', onVisibility);
-    canvas.addEventListener('webglcontextlost', onContextLost);
-    start();
+    // Shader compile is the expensive part. Wait for a quiet frame so first
+    // paint and the boot overlay are not competing with GL setup.
+    const canIdle = typeof window.requestIdleCallback === 'function';
+    const idleHandle = canIdle
+      ? window.requestIdleCallback(mountField, { timeout: 1200 })
+      : window.setTimeout(mountField, 200);
 
     return () => {
-      stop();
-      window.removeEventListener('resize', onResize);
-      document.removeEventListener('visibilitychange', onVisibility);
-      canvas.removeEventListener('webglcontextlost', onContextLost);
-      renderer.dispose();
-      rendererRef.current = null;
-      setFieldActive(false);
+      cancelled = true;
+      if (canIdle) window.cancelIdleCallback(idleHandle);
+      else window.clearTimeout(idleHandle);
+      teardown?.();
     };
     // `resolvedTheme` is read once for the initial gain; subsequent changes go
     // through the palette effect below rather than rebuilding the GL context.

@@ -8,7 +8,7 @@ import { HudShell } from '@/components/hud/HudShell';
 import { identity } from '@/data';
 import { tokenHex } from '@/lib/build-tokens';
 import { cn } from '@/lib/cn';
-import { buildJsonLd } from '@/lib/json-ld';
+import { buildJsonLd, serializeJsonLd } from '@/lib/json-ld';
 import { canonicalUrl, IS_PREVIEW, SITE_NAME, SITE_URL } from '@/lib/site';
 
 import './globals.css';
@@ -92,9 +92,31 @@ export const metadata: Metadata = {
     description: identity.positioning,
     images: ['/opengraph-image'],
   },
+  referrer: 'strict-origin-when-cross-origin',
+  formatDetection: {
+    email: false,
+    telephone: false,
+    address: false,
+  },
+  category: 'technology',
   robots: IS_PREVIEW
-    ? { index: false, follow: false }
-    : { index: true, follow: true },
+    ? {
+        index: false,
+        follow: false,
+        nocache: true,
+        googleBot: { index: false, follow: false, noimageindex: true },
+      }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+          'max-video-preview': -1,
+        },
+      },
 };
 
 /**
@@ -130,7 +152,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body className="bg-surface text-ink font-mono antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd({ graph: buildJsonLd() }) }}
         />
         <Providers>
           {/* ─────────────────────────────────────────────────────────────

@@ -9,10 +9,11 @@ import {
 
 describe('resolveCanonicalOrigin', () => {
   it('uses an explicit site URL when set', () => {
-    expect(resolveCanonicalOrigin({ siteUrl: 'https://stanjhae.com/' })).toBe(PRODUCTION_ORIGIN);
+    expect(resolveCanonicalOrigin({ siteUrl: 'https://stanjhae.com/' })).toBe('https://stanjhae.com');
+    expect(resolveCanonicalOrigin({ siteUrl: 'https://www.stanjhae.com/' })).toBe(PRODUCTION_ORIGIN);
   });
 
-  it('falls back to stanjhae.com, never a Vercel host', () => {
+  it('falls back to www.stanjhae.com, never a Vercel host', () => {
     expect(resolveCanonicalOrigin({ siteUrl: '' })).toBe(PRODUCTION_ORIGIN);
   });
 });
@@ -21,7 +22,7 @@ describe('resolveMetadataOrigin', () => {
   it('keeps the canonical host when NEXT_PUBLIC_SITE_URL is set', () => {
     expect(
       resolveMetadataOrigin({
-        siteUrl: 'https://stanjhae.com',
+        siteUrl: 'https://www.stanjhae.com',
         vercelEnv: 'production',
         productionUrl: 'stanjhae-two.vercel.app',
       }),

@@ -76,6 +76,8 @@ export interface Identity {
   titleParts: string[];
   /** Current posting, for the first screen. */
   currentAssignment: string;
+  /** Current employer, as printed on the CV. */
+  employer: string;
   positioning: string;
   /** One line on how to engage — not a claim about being "open to work" on a board. */
   invitation: string;

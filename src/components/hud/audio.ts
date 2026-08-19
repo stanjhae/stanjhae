@@ -1,16 +1,16 @@
 'use client';
 
 /**
- * OPT-IN CONSOLE AUDIO.
+ * CONSOLE AUDIO.
  *
  * Short synthesised blips, never samples — a few oscillator envelopes cost
- * nothing to ship and stay in tune with the aesthetic. Muted by default and
+ * nothing to ship and stay in tune with the aesthetic. On by default and
  * remembered per visitor; the toggle lives in the status bar and the `mute`
  * command in the command bar drives the same switch.
  *
- * The `AudioContext` is created lazily on the first blip, which is always
- * downstream of a user gesture (the unmute click), so autoplay policy is
- * satisfied without a resume dance.
+ * The `AudioContext` is created lazily. Autoplay policy still applies: a
+ * first-visit blip before any gesture lands on a suspended context and is
+ * silent. `unlockAudio` runs on the first pointer or key so later blips play.
  */
 
 export const AUDIO_STORAGE_KEY = 'stanjhae:audio';
@@ -82,8 +82,31 @@ function ensureContext(): AudioContext | null {
 }
 
 /**
+ * Resume the context after a user gesture. Safe to call often; a no-op when
+ * audio is unavailable or already running.
+ */
+export function unlockAudio(): void {
+  const audio = ensureContext();
+  if (audio === null) return;
+  if (audio.state === 'suspended') void audio.resume();
+}
+
+/** Oscillators scheduled while `suspended` all fire at once on resume. */
+export function canScheduleBlip({
+  state,
+}: {
+  state: AudioContext['state'];
+}): boolean {
+  return state === 'running';
+}
+
+/**
  * Fire one blip. Silent and free when audio is off — callers pass their own
  * enabled flag rather than this module reading state it does not own.
+ *
+ * A suspended context is asked to resume and this blip is dropped. Scheduling
+ * against a frozen `currentTime` is how a chord of boot ticks used to play
+ * on the first click.
  */
 export function playBlip({ kind, enabled }: { kind: BlipKind; enabled: boolean }): void {
   if (!enabled) return;
@@ -91,7 +114,10 @@ export function playBlip({ kind, enabled }: { kind: BlipKind; enabled: boolean }
   const audio = ensureContext();
   if (audio === null || master === null) return;
 
-  if (audio.state === 'suspended') void audio.resume();
+  if (!canScheduleBlip({ state: audio.state })) {
+    void audio.resume();
+    return;
+  }
 
   const spec = BLIPS[kind];
   const now = audio.currentTime;
@@ -122,16 +148,16 @@ export function playBlip({ kind, enabled }: { kind: BlipKind; enabled: boolean }
 }
 
 /* ── The mute switch, as an external store ────────────────────────────────
-   Not React state, for three reasons: the server cannot read `localStorage`
-   and must render "muted"; `blip` is called from effects and event handlers
-   all over the chrome and wants a stable identity that never goes stale; and
-   modelling it as a store gets cross-tab sync for free.
+   Not React state, for three reasons: the server cannot read `localStorage`;
+   `blip` is called from effects and event handlers all over the chrome and
+   wants a stable identity that never goes stale; and modelling it as a store
+   gets cross-tab sync for free.
 
-   The snapshot starts `false` — matching the server — and is replaced with the
-   stored preference on the first subscription, which happens after hydration.
-   So the first client render agrees with the server by construction. */
+   The snapshot starts `true` — matching the server and the first-visit
+   default — and is replaced with the stored preference on the first
+   subscription, which happens after hydration. */
 
-let enabled = false;
+let enabled = true;
 let loaded = false;
 const listeners = new Set<() => void>();
 
@@ -139,12 +165,20 @@ function emit(): void {
   for (const listener of listeners) listener();
 }
 
-/** Persisted preference. Defaults to muted, and any storage failure stays muted. */
+/**
+ * Only an explicit `off` is mute. Missing, `on`, or anything unrecognised
+ * is the first-visit default: on.
+ */
+export function resolveAudioPreference({ stored }: { stored: string | null }): boolean {
+  if (stored === 'off') return false;
+  return true;
+}
+
 function readAudioPreference(): boolean {
   try {
-    return window.localStorage.getItem(AUDIO_STORAGE_KEY) === 'on';
+    return resolveAudioPreference({ stored: window.localStorage.getItem(AUDIO_STORAGE_KEY) });
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -158,7 +192,7 @@ function writeAudioPreference({ enabled: value }: { enabled: boolean }): void {
 
 function onStorage(event: StorageEvent): void {
   if (event.key !== AUDIO_STORAGE_KEY) return;
-  enabled = event.newValue === 'on';
+  enabled = resolveAudioPreference({ stored: event.newValue });
   emit();
 }
 
@@ -182,8 +216,17 @@ export function getAudioEnabled(): boolean {
   return enabled;
 }
 
-/** The server is always muted, so there is nothing for hydration to disagree on. */
+export function getAudioHydrated(): boolean {
+  return loaded;
+}
+
+/** The server is unmuted, matching the first-visit default. */
 export function getServerAudioEnabled(): boolean {
+  return true;
+}
+
+/** Preference is unknown until `localStorage` is read after hydration. */
+export function getServerAudioHydrated(): boolean {
   return false;
 }
 

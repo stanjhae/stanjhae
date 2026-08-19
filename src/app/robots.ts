@@ -4,7 +4,7 @@ import { CANONICAL_ORIGIN, IS_PREVIEW } from '@/lib/site';
 
 /**
  * Production is public and indexable. Preview deployments must not compete
- * with stanjhae.com, so they tell crawlers to stay out.
+ * with www.stanjhae.com, so they tell crawlers to stay out.
  */
 export default function robots(): MetadataRoute.Robots {
   if (IS_PREVIEW) {

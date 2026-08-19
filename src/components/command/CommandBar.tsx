@@ -369,7 +369,7 @@ export function CommandBar({ bootStorageKey }: CommandBarProps) {
             keywords={['audio', 'sound', 'unmute', 'volume', 'blips']}
             iconPath={audioEnabled ? mdiVolumeHigh : mdiVolumeOff}
             name={audioEnabled ? 'mute' : 'unmute'}
-            hint="Console audio, off by default"
+            hint="Console audio, on by default"
             trailing={audioEnabled ? 'ON' : 'MUTED'}
             onSelect={() => {
               const enabled = !audioEnabled;

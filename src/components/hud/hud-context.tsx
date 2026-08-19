@@ -19,11 +19,14 @@ import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 import {
   getAudioEnabled,
+  getAudioHydrated,
   getServerAudioEnabled,
+  getServerAudioHydrated,
   playBlip,
   setAudioEnabled as writeAudioEnabled,
   subscribeAudio,
   toggleAudio as flipAudio,
+  unlockAudio,
   type BlipKind,
 } from './audio';
 import { moduleRoute } from './module-route';
@@ -42,8 +45,10 @@ import { STANDBY_WINDOW_ACTIVITY_EVENTS } from './standby-wake';
  * so that a ticking clock re-renders the clock, and nothing else.
  */
 export interface HudContextValue {
-  /** Console audio. Off until the visitor turns it on, then remembered. */
+  /** Console audio. On until the visitor mutes it, then remembered. */
   audioEnabled: boolean;
+  /** `false` until the stored mute preference has been read. */
+  audioHydrated: boolean;
   setAudioEnabled: ({ enabled }: { enabled: boolean }) => void;
   toggleAudio: () => void;
   /** Fire a blip. A no-op while muted, so callers never branch on the flag. */
@@ -118,6 +123,11 @@ export function HudProvider({ children }: HudProviderProps) {
     getAudioEnabled,
     getServerAudioEnabled,
   );
+  const audioHydrated = useSyncExternalStore(
+    subscribeAudio,
+    getAudioHydrated,
+    getServerAudioHydrated,
+  );
 
   const [commandOpen, setCommandOpenState] = useState(false);
   const [booting, setBootingState] = useState(true);
@@ -136,6 +146,22 @@ export function HudProvider({ children }: HudProviderProps) {
   const blip = useCallback(({ kind }: { kind: BlipKind }) => {
     playBlip({ kind, enabled: getAudioEnabled() });
   }, []);
+
+  useEffect(() => {
+    if (!audioEnabled) return;
+
+    const unlock = () => {
+      unlockAudio();
+    };
+
+    window.addEventListener('pointerdown', unlock, { once: true });
+    window.addEventListener('keydown', unlock, { once: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, [audioEnabled]);
 
   const setCommandOpen = useCallback(({ open }: { open: boolean }) => {
     setCommandOpenState(open);
@@ -242,6 +268,7 @@ export function HudProvider({ children }: HudProviderProps) {
   const value = useMemo<HudContextValue>(
     () => ({
       audioEnabled,
+      audioHydrated,
       setAudioEnabled,
       toggleAudio,
       blip,
@@ -254,6 +281,7 @@ export function HudProvider({ children }: HudProviderProps) {
     }),
     [
       audioEnabled,
+      audioHydrated,
       setAudioEnabled,
       toggleAudio,
       blip,

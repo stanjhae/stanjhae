@@ -5,11 +5,11 @@
  * operator; it is where the console is served from.
  *
  * Canonicals, sitemap, robots host and JSON-LD always point at production
- * (`NEXT_PUBLIC_SITE_URL` or `stanjhae.com`). `metadataBase` may follow the
- * preview host so Open Graph image URLs resolve on a Vercel preview.
+ * (`NEXT_PUBLIC_SITE_URL` or `www.stanjhae.com`). `metadataBase` may follow
+ * the preview host so Open Graph image URLs resolve on a Vercel preview.
  */
 
-export const PRODUCTION_ORIGIN = 'https://stanjhae.com';
+export const PRODUCTION_ORIGIN = 'https://www.stanjhae.com';
 
 export interface OriginEnv {
   siteUrl?: string;
@@ -42,7 +42,7 @@ export function resolveCanonicalOrigin({
 /**
  * `metadataBase` — preview-aware so card art resolves on a preview host.
  * Production still prefers the explicit site URL, then the Vercel production
- * host, then `stanjhae.com`.
+ * host, then `www.stanjhae.com`.
  */
 export function resolveMetadataOrigin({
   siteUrl = process.env.NEXT_PUBLIC_SITE_URL,

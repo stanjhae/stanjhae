@@ -4,6 +4,9 @@ import { getModule } from '@/data/modules';
 /**
  * In-console 404. A bad URL should say so and offer a way back — not a
  * blank Next default.
+ *
+ * Next injects `noindex` for the 404 status. `metadata` is not part of the
+ * `not-found.js` contract and would be ignored here.
  */
 export default function NotFound() {
   const overview = getModule({ id: 'overview' });

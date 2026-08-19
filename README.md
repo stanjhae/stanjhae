@@ -1,4 +1,4 @@
-# MISSION CONTROL — stanjhae.com
+# MISSION CONTROL — www.stanjhae.com
 
 A portfolio built as an operations console. Chijindu Stanley Orji's career is the
 system under observation: uptime counted live, roles rendered as deploy
@@ -84,8 +84,9 @@ npm test           # vitest (unit)
 ## Origin
 
 Canonicals, `/sitemap.xml`, robots `host` and JSON-LD always resolve to
-`https://stanjhae.com`, or to `NEXT_PUBLIC_SITE_URL` when that is set. Set that
-variable on the Vercel production project to `https://stanjhae.com`. Preview
+`https://www.stanjhae.com`, or to `NEXT_PUBLIC_SITE_URL` when that is set. Set
+that variable on the Vercel production project to `https://www.stanjhae.com`.
+Preview
 deployments (`VERCEL_ENV=preview`) stay `noindex` so `stanjhae-two.vercel.app`
 cannot become the indexed source of truth.
 
