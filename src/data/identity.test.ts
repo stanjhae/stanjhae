@@ -15,4 +15,12 @@ describe('identity', () => {
   it('keeps positioning short enough for the social card', () => {
     expect(identity.positioning.length).toBeLessThanOrEqual(160);
   });
+
+  it('splits the About copy into paragraphs a stranger can scan', () => {
+    expect(identity.profile).toHaveLength(3);
+    identity.profile.forEach((paragraph) => {
+      expect(paragraph.length).toBeGreaterThan(0);
+      expect(paragraph.includes('\n')).toBe(false);
+    });
+  });
 });

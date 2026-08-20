@@ -1,7 +1,9 @@
 import { mdiTrophyVariantOutline } from '@mdi/js';
 
 import { Chip, Divider, HStack, Icon, Panel, Text, VStack } from '@/components/primitives';
+import { Prose } from '@/components/prose/Prose';
 import type { AiAugmentationBlock } from '@/data';
+import { splitProse } from '@/lib/prose';
 
 export interface AiAugmentationPanelProps {
   block: AiAugmentationBlock;
@@ -41,9 +43,7 @@ export function AiAugmentationPanel({ block }: AiAugmentationPanelProps) {
 
         <Divider tone="signal" />
 
-        <Text variant="lead" as="p" tone="ink" balance>
-          {block.summary}
-        </Text>
+        <Prose paragraphs={splitProse({ text: block.summary })} leadTone="ink" />
 
         <HStack as="ul" gap="sm" wrap>
           {block.tools.map((tool) => (

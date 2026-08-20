@@ -26,7 +26,7 @@ export const ventures: Deployment[] = [
     end: null,
     status: 'active',
     summary:
-      'Building a verified-human dating product across mobile, web and admin: Expo + Next.js clients into a Fastify API on Cloud Run, with tRPC, Drizzle/Postgres via Supabase, Stream Chat and Stripe.',
+      'Building a verified-human dating product across mobile, web and admin.\n\nExpo + Next.js clients into a Fastify API on Cloud Run, with tRPC, Drizzle/Postgres via Supabase, Stream Chat and Stripe.',
     highlights: [
       'Shipping web, mobile and admin on Expo, Next.js and a Fastify API on Cloud Run.',
       'Postgres via Supabase with Drizzle and tRPC; Stream Chat and Stripe on the product surface.',
@@ -46,7 +46,7 @@ export const ventures: Deployment[] = [
     end: { year: 2025, month: 1 },
     status: 'shipped',
     summary:
-      'Directed architecture for a scalable CRM and property-listings platform; established CI/CD, testing and security standards and translated business milestones into an executable technical delivery plan.',
+      'Directed architecture for a scalable CRM and property-listings platform.\n\nEstablished CI/CD, testing and security standards and translated business milestones into an executable technical delivery plan.',
     highlights: [
       'Directed architecture for a scalable CRM and property-listings platform serving agencies and end clients.',
       'Established CI/CD, testing and security standards, and aligned engineering delivery with business milestones.',

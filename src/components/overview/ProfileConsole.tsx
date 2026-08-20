@@ -1,25 +1,23 @@
-import { Panel, Text } from '@/components/primitives';
+import { Panel } from '@/components/primitives';
+import { Prose } from '@/components/prose/Prose';
 import { cn } from '@/lib/cn';
 
 export interface ProfileConsoleProps {
-  /** Profile paragraph: current role first, then the CV summary. */
-  profile: string;
+  /** Profile paragraphs: who, craft, current work. */
+  profile: string[];
   className?: string;
 }
 
 /**
- * The profile as a short prose block.
+ * The profile as reading copy.
  *
- * Hex offsets and stream chrome used to sit around the same sentence the
- * hero already said. A stranger should be able to read this without
- * decoding a transcript.
+ * Three short paragraphs on a column grid so a stranger can scan the About
+ * panel instead of decoding a single block on the left of an empty frame.
  */
 export function ProfileConsole({ profile, className }: ProfileConsoleProps) {
   return (
     <Panel code="MOD-00.2" title="About" padding="lg" className={cn('min-w-0', className)}>
-      <Text variant="body" as="p" tone="muted" className="max-w-[62ch]">
-        {profile}
-      </Text>
+      <Prose paragraphs={profile} leadTone="ink" />
     </Panel>
   );
 }

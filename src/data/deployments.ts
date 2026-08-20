@@ -23,7 +23,7 @@ export const deployments: Deployment[] = [
     end: null,
     status: 'active',
     summary:
-      'Lead technology strategy and hands-on execution for a consumer platform serving approximately 400,000 monthly active users across mobile, backend APIs, platform infrastructure and Web3.',
+      'Lead technology strategy and hands-on execution for a consumer platform serving approximately 400,000 monthly active users.\n\nCoverage across mobile, backend APIs, platform infrastructure and Web3.',
     highlights: [
       'Own architecture across React Native + encrypted Realm, NestJS APIs, Bull workers, MongoDB/Redis, wallet flows and upgradeable Solidity contracts.',
       'Run the production delivery path across AWS EKS backend workloads and Fastlane releases to TestFlight, Google Play and Huawei.',

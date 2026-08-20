@@ -81,7 +81,8 @@ export interface Identity {
   positioning: string;
   /** One line on how to engage — not a claim about being "open to work" on a board. */
   invitation: string;
-  profile: string;
+  /** Reading copy for the About panel, one paragraph per entry. */
+  profile: string[];
   location: OperatorLocation;
   contact: ContactChannel[];
   headlineStats: HeadlineStat[];

@@ -136,8 +136,11 @@ export const identity: Identity = {
     'I turn ambiguous customer and product problems into production systems — across backend, AI, integrations, mobile and web.',
   invitation:
     'Hiring a founding or forward-deployed engineer, or need a product taken from discovery to production? Write to me.',
-  profile:
-    'Founding engineer, hands-on CTO and principal-level builder with 12+ years taking ambiguous business and customer problems from discovery to production. Strong across TypeScript backend systems, APIs, third-party integrations, AI-enabled product flows, ML prototyping, mobile/web delivery and cloud infrastructure. Currently CTO at OXygean, a consumer platform at ~400,000 monthly users; recent work also includes 500,000+ active Android TV devices and founder-led products spanning events, logistics, payments and identity.',
+  profile: [
+    'Founding engineer, hands-on CTO and principal-level builder with 12+ years taking ambiguous business and customer problems from discovery to production.',
+    'Strong across TypeScript backend systems, APIs, third-party integrations, AI-enabled product flows, ML prototyping, mobile/web delivery and cloud infrastructure.',
+    'Currently CTO at OXygean, a consumer platform at ~400,000 monthly users. Recent work also includes 500,000+ active Android TV devices and founder-led products spanning events, logistics, payments and identity.',
+  ],
   location: {
     city: 'Dubai',
     country: 'UAE',

@@ -161,7 +161,7 @@ export const aiAugmentedEngineering: AiAugmentationBlock = {
   id: 'ai-augmented-engineering',
   label: 'AI-AUGMENTED ENGINEERING',
   summary:
-    'OpenAI API delivery, Python/PyTorch + Hugging Face model prototyping, and daily use of Cursor, ChatGPT and Claude across prototyping, implementation, debugging, review and documentation.',
+    'OpenAI API delivery, Python/PyTorch + Hugging Face model prototyping.\n\nDaily use of Cursor, ChatGPT and Claude across prototyping, implementation, debugging, review and documentation.',
   tools: ['Cursor', 'ChatGPT', 'Claude', 'OpenAI APIs', 'PyTorch', 'Hugging Face'],
   distinction: 'Cursor top 2% globally in 2025.',
 };

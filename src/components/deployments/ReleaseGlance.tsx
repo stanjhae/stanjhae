@@ -1,5 +1,6 @@
 import { Chip, HStack, StatusPill, Text, VStack } from '@/components/primitives';
 import type { Deployment } from '@/data';
+import { splitProse } from '@/lib/prose';
 
 import { KIND_LABEL, STATUS_LABEL, STATUS_TONE } from './release';
 import type { DeploymentSpan } from './timeline-scale';
@@ -19,7 +20,9 @@ export interface ReleaseGlanceProps {
 export function ReleaseGlance({ deployment, span }: ReleaseGlanceProps) {
   const isActive = deployment.status === 'active';
   const metaTone = isActive ? 'muted' : 'faint';
-  const line = deployment.summary ?? deployment.highlights[0] ?? null;
+  const summaryLine =
+    deployment.summary === null ? null : (splitProse({ text: deployment.summary })[0] ?? null);
+  const line = summaryLine ?? deployment.highlights[0] ?? null;
 
   return (
     <HStack gap="xl" align="start" justify="between" wrap full className="min-w-0 grow">

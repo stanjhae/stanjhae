@@ -8,8 +8,10 @@ import {
 } from '@mdi/js';
 
 import { Box, Chip, Divider, HStack, Icon, Scanline, Text, VStack } from '@/components/primitives';
+import { Prose } from '@/components/prose/Prose';
 import type { Deployment } from '@/data';
 import { cn } from '@/lib/cn';
+import { splitProse } from '@/lib/prose';
 
 import type { DeploymentContext } from './chronology';
 import type { DeploymentSpan } from './timeline-scale';
@@ -108,9 +110,7 @@ export function DeploymentRecord({ deployment, span, context }: DeploymentRecord
         )}
 
         {deployment.summary === null ? null : (
-          <Text variant="body" as="p" tone="ink" balance>
-            {deployment.summary}
-          </Text>
+          <Prose paragraphs={splitProse({ text: deployment.summary })} leadTone="ink" />
         )}
 
         <Divider />

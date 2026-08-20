@@ -30,7 +30,7 @@ export const systems: SystemBuild[] = [
     date: null,
     period: { start: { year: 2025, month: 12 }, end: null },
     description:
-      'The earn network I run as CTO — ~400,000 monthly active users. Participants complete short jobs and referrals for OXIT, then activate OXME on-chain after KYC; businesses pay those participants through the same rail. React Native with encrypted Realm, NestJS API and Bull worker, admin console, OXME Factory checkout (Privy / MoonPay), and UUPS Solidity on Base with Safe treasury ops.',
+      'The earn network I run as CTO — ~400,000 monthly active users.\n\nParticipants complete short jobs and referrals for OXIT, then activate OXME on-chain after KYC; businesses pay those participants through the same rail.\n\nReact Native with encrypted Realm, NestJS API and Bull worker, admin console, OXME Factory checkout (Privy / MoonPay), and UUPS Solidity on Base with Safe treasury ops.',
     stack: [
       'React Native',
       'Realm',
@@ -61,7 +61,7 @@ export const systems: SystemBuild[] = [
     date: null,
     period: { start: { year: 2022 }, end: null },
     description:
-      'Events and ticketing for 15,000+ tickets and 100+ events. React Native and Next.js clients, QR check-in, Apple Wallet passes, WhatsApp ticket delivery, and checkout in Stripe, Paystack and ModemPay.',
+      'Events and ticketing for 15,000+ tickets and 100+ events.\n\nReact Native and Next.js clients, QR check-in, Apple Wallet passes, WhatsApp ticket delivery, and checkout in Stripe, Paystack and ModemPay.',
     stack: [
       'React Native',
       'Next.js',
@@ -107,7 +107,7 @@ export const systems: SystemBuild[] = [
     date: null,
     period: { start: { year: 2022 }, end: null },
     description:
-      'One monorepo: shared design and domain packages, Express for the Hiitown marketplace, Fastify tenants on Cloud Run for Wealthview, Creator Aje and partner brands, media on Cloudflare / Cloudinary.',
+      'One monorepo: shared design and domain packages.\n\nExpress for the Hiitown marketplace, Fastify tenants on Cloud Run for Wealthview, Creator Aje and partner brands, media on Cloudflare / Cloudinary.',
     stack: [
       'Turborepo',
       'pnpm',
@@ -149,7 +149,7 @@ export const systems: SystemBuild[] = [
     date: null,
     period: { start: { year: 2024, month: 3 }, end: { year: 2025, month: 11 } },
     description:
-      'News and OTT products built in a unified Next.js + React Native monorepo spanning mobile, TV and web, with scalable video hosting and live-streaming infrastructure for high-traffic broadcast events.',
+      'News and OTT products built in a unified Next.js + React Native monorepo spanning mobile, TV and web.\n\nScalable video hosting and live-streaming infrastructure for high-traffic broadcast events.',
     stack: ['Next.js', 'React Native', 'Monorepo', 'Video hosting', 'Live streaming'],
     metrics: [
       { id: 'surfaces', label: 'SURFACES', value: 'Mobile · TV · Web', numeric: 3 },
@@ -182,7 +182,7 @@ export const systems: SystemBuild[] = [
     date: null,
     period: { start: { year: 2021, month: 3 }, end: { year: 2023, month: 1 } },
     description:
-      'Mission-critical security and asset-tracking platform. Built interactive geospatial features with Mapbox for real-time asset visualization and situational awareness, then led frontend delivery for Atlas V1.',
+      'Mission-critical security and asset-tracking platform.\n\nBuilt interactive geospatial features with Mapbox for real-time asset visualization and situational awareness, then led frontend delivery for Atlas V1.',
     stack: ['Mapbox', 'Geospatial'],
     metrics: [
       { id: 'criticality', label: 'CRITICALITY', value: 'Mission-critical', numeric: null },
@@ -201,7 +201,7 @@ export const systems: SystemBuild[] = [
     date: null,
     period: { start: { year: 2026, month: 7 }, end: null },
     description:
-      'Verified-humans dating platform — three curated matches, no endless swiping. Expo, Next.js and a Fastify API on Cloud Run, Drizzle on Supabase, Stream Chat and Stripe.',
+      'Verified-humans dating platform — three curated matches, no endless swiping.\n\nExpo, Next.js and a Fastify API on Cloud Run, Drizzle on Supabase, Stream Chat and Stripe.',
     stack: ['Expo', 'Next.js', 'Fastify', 'tRPC', 'Drizzle', 'Supabase', 'Stream Chat', 'Stripe'],
     metrics: [
       { id: 'surfaces', label: 'SURFACES', value: 'Mobile · Web · Admin', numeric: 3 },
@@ -217,7 +217,7 @@ export const systems: SystemBuild[] = [
     date: { year: 2025, month: 11 },
     period: null,
     description:
-      'Fine-tuned stanjhae/oxygen-local-brain-v1, a private DistilBERT multi-task model in Python/PyTorch with Hugging Face Transformers for 3-way sentiment, 6-class intent and 16 response templates. Built as an on-device Digital Self prototype; not part of the production OXygean API or earn-network stack.',
+      'Fine-tuned stanjhae/oxygen-local-brain-v1, a private DistilBERT multi-task model in Python/PyTorch with Hugging Face Transformers for 3-way sentiment, 6-class intent and 16 response templates.\n\nBuilt as an on-device Digital Self prototype; not part of the production OXygean API or earn-network stack.',
     stack: ['Python', 'PyTorch', 'Hugging Face Transformers', 'DistilBERT'],
     metrics: [
       { id: 'heads', label: 'TASK HEADS', value: 'Sentiment · intent · templates', numeric: 3 },
@@ -261,7 +261,7 @@ export const systems: SystemBuild[] = [
     date: { year: 2025, month: 2 },
     period: null,
     description:
-      'A separate brand on Hiitown monorepo technology — Next.js, shared design / blog / SEO packages, Fastify tenant and Cloudinary. Not the Hiitown marketplace.',
+      'A separate brand on Hiitown monorepo technology — Next.js, shared design / blog / SEO packages, Fastify tenant and Cloudinary.\n\nNot the Hiitown marketplace.',
     stack: ['Next.js', 'Fastify', 'Cloudinary'],
     metrics: [],
     originId: null,

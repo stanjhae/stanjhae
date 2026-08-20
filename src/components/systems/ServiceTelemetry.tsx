@@ -10,7 +10,9 @@ import {
   Text,
   VStack,
 } from '@/components/primitives';
+import { Prose } from '@/components/prose/Prose';
 import type { SystemBuild } from '@/data';
+import { splitProse } from '@/lib/prose';
 
 import { ArchitectureDiagram } from './ArchitectureDiagram';
 import { getArchitecture } from './architecture';
@@ -66,9 +68,7 @@ export function ServiceTelemetry({ system, originLabel }: ServiceTelemetryProps)
           </HStack>
         </HStack>
 
-        <Text variant="body" as="p" tone="muted">
-          {system.description}
-        </Text>
+        <Prose paragraphs={splitProse({ text: system.description })} />
 
         {system.metrics.length === 0 ? null : (
           <Box
