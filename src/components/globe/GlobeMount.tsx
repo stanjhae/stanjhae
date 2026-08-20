@@ -1,46 +1,86 @@
 'use client';
 
-import dynamic from 'next/dynamic';
+import { useEffect, useRef, useState, type ComponentType } from 'react';
 
 import { Box } from '@/components/primitives';
+import type { Waypoint, WaypointArc } from '@/data/types';
 import { cn } from '@/lib/cn';
 
 import { GlobeSkeleton } from './GlobeSkeleton';
-import type { TrajectoryGlobeProps } from './TrajectoryGlobe';
+
+export interface GlobeMountProps {
+  waypoints: Waypoint[];
+  arcs: WaypointArc[];
+  currentWaypointId: string;
+  className?: string;
+}
 
 /**
  * Client-side entry point for the globe.
  *
- * `ssr: false` is only legal inside a client module, so this thin wrapper exists
- * to hold it: it keeps the canvas, the animation loop and the 108 KB atlas out of
- * the server render and out of the initial JavaScript payload.
- *
- * The sizing box lives here rather than inside either child, so the skeleton and
- * the canvas occupy an identical, already-reserved area and the swap costs no
- * layout shift.
+ * The atlas chunk is requested only after the reserved box intersects the
+ * viewport, so homepage LCP does not compete with it. A module-level
+ * `next/dynamic` still prefetches on hydrate, which is why the import lives
+ * inside the observer callback.
  */
-const TrajectoryGlobe = dynamic(
-  () => import('./TrajectoryGlobe').then((module) => module.TrajectoryGlobe),
-  {
-    ssr: false,
-    loading: () => <GlobeSkeleton className="absolute inset-0" />,
-  },
-);
-
 export function GlobeMount({
   waypoints,
   arcs,
   currentWaypointId,
   className,
-}: TrajectoryGlobeProps) {
+}: GlobeMountProps) {
+  const rootRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+  const [TrajectoryGlobe, setTrajectoryGlobe] = useState<ComponentType<{
+    waypoints: Waypoint[];
+    arcs: WaypointArc[];
+    currentWaypointId: string;
+    className?: string;
+  }> | null>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (root === null) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry === undefined || !entry.isIntersecting) return;
+        setInView(true);
+        observer.disconnect();
+      },
+      { rootMargin: '160px' },
+    );
+
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
+
+    let cancelled = false;
+    void import(/* webpackPrefetch: false */ './TrajectoryGlobe').then((module) => {
+      if (!cancelled) setTrajectoryGlobe(() => module.TrajectoryGlobe);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [inView]);
+
   return (
-    <Box className={cn('relative w-full', className)}>
-      <TrajectoryGlobe
-        waypoints={waypoints}
-        arcs={arcs}
-        currentWaypointId={currentWaypointId}
-        className="absolute inset-0"
-      />
+    <Box ref={rootRef} className={cn('relative w-full', className)}>
+      {TrajectoryGlobe === null ? (
+        <GlobeSkeleton className="absolute inset-0" />
+      ) : (
+        <TrajectoryGlobe
+          waypoints={waypoints}
+          arcs={arcs}
+          currentWaypointId={currentWaypointId}
+          className="absolute inset-0"
+        />
+      )}
     </Box>
   );
 }

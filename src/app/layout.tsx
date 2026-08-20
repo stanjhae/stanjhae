@@ -21,11 +21,12 @@ const googleVerification = googleSiteVerification();
 
 import './globals.css';
 
-/** All console chrome. Variable weights so the type scale can breathe. */
+/** All console chrome. Not preloaded — Archivo is the LCP face. */
 const consoleMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-console-mono',
   display: 'swap',
+  preload: false,
 });
 
 /**

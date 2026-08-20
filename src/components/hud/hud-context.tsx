@@ -13,6 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 
+import { isCommandBarReady } from '@/components/command/command-bar-ready';
 import { captureCommandReturnFocus } from '@/components/command/return-focus';
 import { modules } from '@/data/modules';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
@@ -236,9 +237,12 @@ export function HudProvider({ children }: HudProviderProps) {
         setCommandOpenState((open) => {
           if (!open) {
             captureCommandReturnFocus({ target: document.activeElement });
+            playBlip({ kind: 'open', enabled: getAudioEnabled() });
+            return true;
           }
-          playBlip({ kind: open ? 'close' : 'open', enabled: getAudioEnabled() });
-          return !open;
+          if (!isCommandBarReady()) return true;
+          playBlip({ kind: 'close', enabled: getAudioEnabled() });
+          return false;
         });
         return;
       }

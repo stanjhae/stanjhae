@@ -8,7 +8,7 @@ import { cn } from '@/lib/cn';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 import { HudCanvas } from './controls/HudCanvas';
-import { createBackdropRenderer, type BackdropRenderer } from './backdrop-gl';
+import type { BackdropRenderer } from './backdrop-gl';
 
 /** Frames per second the field is allowed. It drifts; it does not need 60. */
 const TARGET_FPS = 30;
@@ -57,65 +57,72 @@ export function Backdrop() {
     let teardown: (() => void) | null = null;
 
     const mountField = () => {
-      if (cancelled) return;
-      const target = canvasRef.current;
-      if (target === null) return;
+      void import(/* webpackPrefetch: false */ './backdrop-gl').then(({ createBackdropRenderer }) => {
+        if (cancelled) return;
+        const target = canvasRef.current;
+        if (target === null) return;
 
-      const renderer = createBackdropRenderer({ canvas: target });
-      if (renderer === null) return;
+        const renderer = createBackdropRenderer({ canvas: target });
+        if (renderer === null) return;
 
-      rendererRef.current = renderer;
-      renderer.refreshPalette({ gain: GAIN_BY_THEME[resolvedTheme ?? 'dark'] ?? 1 });
-      setFieldActive(true);
+        rendererRef.current = renderer;
+        renderer.refreshPalette({ gain: GAIN_BY_THEME[resolvedTheme ?? 'dark'] ?? 1 });
+        setFieldActive(true);
 
-      let frame = 0;
-      let lastPaint = 0;
+        let frame = 0;
+        let lastPaint = 0;
 
-      const loop = (timeMs: number) => {
-        frame = window.requestAnimationFrame(loop);
-        if (timeMs - lastPaint < FRAME_BUDGET_MS) return;
-        lastPaint = timeMs;
-        renderer.render({ timeMs });
-      };
+        const loop = (timeMs: number) => {
+          frame = window.requestAnimationFrame(loop);
+          if (timeMs - lastPaint < FRAME_BUDGET_MS) return;
+          lastPaint = timeMs;
+          renderer.render({ timeMs });
+        };
 
-      const start = () => {
-        if (frame === 0) frame = window.requestAnimationFrame(loop);
-      };
+        const start = () => {
+          if (frame === 0) frame = window.requestAnimationFrame(loop);
+        };
 
-      const stop = () => {
-        if (frame !== 0) {
-          window.cancelAnimationFrame(frame);
-          frame = 0;
+        const stop = () => {
+          if (frame !== 0) {
+            window.cancelAnimationFrame(frame);
+            frame = 0;
+          }
+        };
+
+        const onVisibility = () => {
+          if (document.hidden) stop();
+          else start();
+        };
+
+        const onResize = () => renderer.resize();
+
+        const onContextLost = (event: Event) => {
+          event.preventDefault();
+          stop();
+          setFieldActive(false);
+        };
+
+        window.addEventListener('resize', onResize, { passive: true });
+        document.addEventListener('visibilitychange', onVisibility);
+        target.addEventListener('webglcontextlost', onContextLost);
+        start();
+
+        teardown = () => {
+          stop();
+          window.removeEventListener('resize', onResize);
+          document.removeEventListener('visibilitychange', onVisibility);
+          target.removeEventListener('webglcontextlost', onContextLost);
+          renderer.dispose();
+          rendererRef.current = null;
+          setFieldActive(false);
+        };
+
+        if (cancelled) {
+          teardown();
+          teardown = null;
         }
-      };
-
-      const onVisibility = () => {
-        if (document.hidden) stop();
-        else start();
-      };
-
-      const onResize = () => renderer.resize();
-
-      const onContextLost = (event: Event) => {
-        event.preventDefault();
-        stop();
-        setFieldActive(false);
-      };
-
-      window.addEventListener('resize', onResize, { passive: true });
-      document.addEventListener('visibilitychange', onVisibility);
-      target.addEventListener('webglcontextlost', onContextLost);
-      start();
-
-      teardown = () => {
-        stop();
-        window.removeEventListener('resize', onResize);
-        document.removeEventListener('visibilitychange', onVisibility);
-        target.removeEventListener('webglcontextlost', onContextLost);
-        renderer.dispose();
-        rendererRef.current = null;
-        setFieldActive(false);
-      };
+      });
     };
 
     // Shader compile is the expensive part. Wait for a quiet frame so first

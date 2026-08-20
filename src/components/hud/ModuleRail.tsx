@@ -76,6 +76,7 @@ function RailItem({ module, active }: RailItemProps) {
     <Box as="li" className="relative min-w-0 flex-1 md:flex-none">
       <Link
         href={moduleRoute({ href: module.href })}
+        prefetch={module.id !== 'comms'}
         aria-current={active ? 'page' : undefined}
         onClick={() => blip({ kind: 'nav' })}
         className={cn(

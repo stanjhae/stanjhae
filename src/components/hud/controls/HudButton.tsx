@@ -104,7 +104,6 @@ export function HudButton({
   return (
     <button
       type="button"
-      aria-label={iconOnly ? label : undefined}
       className={cn(
         buttonVariants({ variant, tone, size, uppercase, full }),
         {
@@ -115,6 +114,7 @@ export function HudButton({
       )}
       ref={ref}
       {...rest}
+      aria-label={rest['aria-label'] ?? label}
     >
       {iconPath === undefined ? null : <Icon path={iconPath} className="text-sm" />}
       {iconOnly ? null : (children ?? <span className="min-w-0 truncate">{label}</span>)}

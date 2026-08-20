@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react';
 
-import { BootSequence } from '@/components/boot/BootSequence';
-import { CommandBar } from '@/components/command/CommandBar';
+import { BootHydrator } from '@/components/boot/BootHydrator';
+import { BootOverlay } from '@/components/boot/BootOverlay';
+import { CommandBarMount } from '@/components/command/CommandBarMount';
 import { Box } from '@/components/primitives';
 import { BOOT_STORAGE_KEY, BOOT_TARGET_DURATION_MS, computeBootTimings } from '@/data/boot';
 import { cn } from '@/lib/cn';
 
 import { Backdrop } from './Backdrop';
 import { ModuleRail } from './ModuleRail';
-import { Reticle } from './Reticle';
+import { ReticleMount } from './ReticleMount';
 import { StandbyOverlay } from './StandbyOverlay';
 import { StatusBar } from './StatusBar';
 import { TelemetryTicker } from './TelemetryTicker';
@@ -91,11 +92,12 @@ export function HudShell({ children }: HudShellProps) {
       </Box>
 
       <TelemetryTicker facts={telemetryFacts} />
-      <Reticle />
+      <ReticleMount />
       <StandbyOverlay />
-      <CommandBar bootStorageKey={BOOT_STORAGE_KEY} />
+      <CommandBarMount bootStorageKey={BOOT_STORAGE_KEY} />
 
-      <BootSequence
+      <BootOverlay timings={bootTimings} />
+      <BootHydrator
         timings={bootTimings}
         totalDurationMs={BOOT_TARGET_DURATION_MS}
         storageKey={BOOT_STORAGE_KEY}
