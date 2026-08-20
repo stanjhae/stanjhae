@@ -182,7 +182,7 @@ export function padNumber({ value, length = 2 }: { value: number; length?: numbe
   return Math.abs(Math.trunc(value)).toString().padStart(length, '0');
 }
 
-/** "v6.0.0" -> "6.0.0"; leaves already-bare tags untouched. */
+/** "v5.0.0" -> "5.0.0"; leaves already-bare tags untouched. */
 export function stripReleasePrefix({ release }: { release: string }): string {
   return release.startsWith('v') ? release.slice(1) : release;
 }

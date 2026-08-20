@@ -73,6 +73,24 @@ export function canonicalUrl({ path }: { path: string }): string {
   return new URL(path, CANONICAL_ORIGIN).toString();
 }
 
+/** Search Console / robots sitemap. Always the production origin. */
+export const SITEMAP_URL = canonicalUrl({ path: '/sitemap.xml' });
+
+/**
+ * HTML-tag verification for Google Search Console.
+ *
+ * DNS verification (Vercel domain TXT) does not need this. Set
+ * `GOOGLE_SITE_VERIFICATION` on the production project only if GSC asked
+ * for a `<meta name="google-site-verification">` tag.
+ */
+export function googleSiteVerification({
+  token = process.env.GOOGLE_SITE_VERIFICATION,
+}: {
+  token?: string;
+} = {}): string | undefined {
+  return nonempty({ value: token });
+}
+
 /** The console's own name, as distinct from the operator's. */
 export const SITE_NAME = 'MISSION CONTROL';
 

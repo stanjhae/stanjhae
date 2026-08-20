@@ -83,7 +83,7 @@ export function formatGlanceLine({ system }: { system: SystemBuild }): string {
   return `${formatCategory({ category: system.category })} · ${formatSystemWindow({ system })}`;
 }
 
-/** "v5.0.0 — Voizzit IndiaFirst", or null where the build stands alone. */
+/** "v4.0.0 — Voizzit IndiaFirst", or null where the build stands alone. */
 export function resolveOriginLabel({ originId }: { originId: string | null }): string | null {
   if (originId === null) return null;
   const deployment = getDeployment({ id: originId });

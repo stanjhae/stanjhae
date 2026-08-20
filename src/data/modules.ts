@@ -27,7 +27,7 @@ export const modules: ModuleRoute[] = [
     index: 0,
     iconPath: mdiRadar,
     description:
-      'CTO in Dubai. 12+ years. Products at ~400K monthly users and 500K devices.',
+      'Founding engineer in Dubai. 12+ years. Products at ~400K monthly users and 500K devices.',
   },
   {
     id: 'deployments',
@@ -38,7 +38,8 @@ export const modules: ModuleRoute[] = [
     channel: '01',
     index: 1,
     iconPath: mdiRocketLaunchOutline,
-    description: 'CTO at OXygean. Before that: Voizzit, Cashew, Track24. Hiitown since 2022.',
+    description:
+      'Founding engineer, CTO at OXygean. Before that: Voizzit, Cashew, Track24. Hiitown since 2022.',
   },
   {
     id: 'systems',

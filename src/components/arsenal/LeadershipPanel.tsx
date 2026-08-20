@@ -15,7 +15,7 @@ export interface LeadershipPanelProps {
  */
 export function LeadershipPanel({ block }: LeadershipPanelProps) {
   return (
-    <Panel code="LD" title={block.label} padding="none" className="h-full">
+    <Panel code="FD" title={block.label} padding="none" className="h-full">
       <Box as="ul" className="divide-line divide-y">
         {block.items.map((item) => (
           <HStack as="li" key={item} gap="sm" className="px-4 py-3">

@@ -20,21 +20,21 @@ export const SCOPE_SNAP_DISTANCE = 28;
 
 /** Inner → outer, matching the CV's category order. */
 export const RING_RADIUS: Record<ArsenalCategoryId, number> = {
-  product: 78,
+  languages: 78,
   backend: 124,
-  platform: 170,
-  emerging: 216,
+  ai: 170,
+  platform: 216,
 };
 
 /** Compass bearings for the ring codes, so the labels do not sit on the nodes. */
 export const RING_LABEL_ANGLE: Record<ArsenalCategoryId, number> = {
-  product: 180,
+  languages: 180,
   backend: -90,
-  platform: 0,
-  emerging: 90,
+  ai: 0,
+  platform: 90,
 };
 
-const RING_ORDER: ArsenalCategoryId[] = ['product', 'backend', 'platform', 'emerging'];
+const RING_ORDER: ArsenalCategoryId[] = ['languages', 'backend', 'ai', 'platform'];
 
 const UNCITED_MARKER = 2.75;
 const CITED_MARKER_MIN = 4;
@@ -289,11 +289,12 @@ export function formatCorroboration({ count }: { count: number }): string {
   return `Named in ${count} places in the record`;
 }
 
-/** "PRODUCT" → "Product" for ring badges a stranger can read. */
+/** "AI + ML" stays "AI + ML"; "LANGUAGES + CLIENT" → "Languages + Client". */
 export function formatRingLabel({ label }: { label: string }): string {
-  return label
-    .toLowerCase()
-    .replace(/\b\w/g, (character) => character.toUpperCase());
+  return label.replace(/[A-Za-z0-9]+/g, (word) => {
+    if (word.length <= 2) return word.toUpperCase();
+    return `${word.charAt(0).toUpperCase()}${word.slice(1).toLowerCase()}`;
+  });
 }
 
 export function ringLabelPoint({

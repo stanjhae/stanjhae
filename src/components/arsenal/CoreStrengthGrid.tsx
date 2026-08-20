@@ -5,7 +5,7 @@ export interface CoreStrengthGridProps {
   strengths: CoreStrength[];
 }
 
-/** The CV's four core strengths, label and description verbatim. */
+/** The four FDE themes, taken from the CV's forward-deployed delivery line. */
 export function CoreStrengthGrid({ strengths }: CoreStrengthGridProps) {
   return (
     <Box as="ul" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { allDeployments, sortCareerLedger } from './deployments';
+import { allDeployments, DEPLOYMENT_COUNT, deployments, sortCareerLedger } from './deployments';
 
 describe('sortCareerLedger', () => {
   const ledger = sortCareerLedger({ deployments: allDeployments });
@@ -19,10 +19,18 @@ describe('sortCareerLedger', () => {
       'wealthview-cto-consultant',
       'voizzit-technical-lead',
       'cashew-senior-frontend',
-      'track24-frontend-lead',
       'hiitown-founding-engineer',
-      'track24-developer',
+      'track24-frontend-lead',
       'the-it-solutions-developer',
     ]);
+  });
+});
+
+describe('CV spine contract', () => {
+  it('keeps five salaried primaries and eight merged releases', () => {
+    expect(deployments.filter((entry) => entry.kind === 'primary')).toHaveLength(5);
+    expect(allDeployments).toHaveLength(8);
+    expect(DEPLOYMENT_COUNT).toBe(8);
+    expect(allDeployments.some((entry) => entry.id === 'track24-developer')).toBe(false);
   });
 });

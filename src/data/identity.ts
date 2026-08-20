@@ -94,13 +94,6 @@ export const cv: CvAsset = {
 
 const headlineStats: HeadlineStat[] = [
   {
-    id: 'current',
-    label: 'CURRENT ROLE',
-    display: 'CTO',
-    odometer: null,
-    source: 'OXygean, Dubai — consumer platform at ~400K monthly users',
-  },
-  {
     id: 'mau',
     label: 'MONTHLY USERS',
     display: '~400K',
@@ -115,6 +108,13 @@ const headlineStats: HeadlineStat[] = [
     source: 'TeachBuddy on Android TV, at Voizzit IndiaFirst',
   },
   {
+    id: 'tickets',
+    label: 'HIITOWN TICKETS',
+    display: '15K+',
+    odometer: { value: 15, prefix: '', suffix: 'K+' },
+    source: 'Hiitown events and ticketing — 15,000+ tickets across 100+ events',
+  },
+  {
     id: 'years',
     label: 'BUILDING SOFTWARE',
     display: '12+ YRS',
@@ -127,17 +127,17 @@ export const identity: Identity = {
   name: 'Chijindu Stanley Orji',
   shortName: 'Stanley Orji',
   callSign: 'STANJHAE',
-  discipline: 'Technology Leader',
-  title: 'CTO / Principal Engineer / 0→1 Product Builder',
-  titleParts: ['CTO', 'Principal Engineer', '0→1 Product Builder'],
+  discipline: 'Founding Engineer',
+  title: 'Founding Engineer / Principal Engineer / CTO',
+  titleParts: ['Founding Engineer', 'Principal Engineer', 'CTO'],
   currentAssignment: 'CTO at OXygean',
   employer: 'OXygean',
   positioning:
-    'CTO at OXygean — a consumer platform at ~400,000 monthly users. I still write the code.',
+    'I turn ambiguous customer and product problems into production systems — across backend, AI, integrations, mobile and web.',
   invitation:
-    'Hiring a CTO or principal engineer, or need a product taken from zero to production? Write to me.',
+    'Hiring a founding or forward-deployed engineer, or need a product taken from discovery to production? Write to me.',
   profile:
-    'CTO at OXygean, a consumer platform at ~400,000 monthly users. 12+ years building products across fintech, media, EdTech and consumer — architecture through production.',
+    'Founding engineer, hands-on CTO and principal-level builder with 12+ years taking ambiguous business and customer problems from discovery to production. Strong across TypeScript backend systems, APIs, third-party integrations, AI-enabled product flows, ML prototyping, mobile/web delivery and cloud infrastructure. Currently CTO at OXygean, a consumer platform at ~400,000 monthly users; recent work also includes 500,000+ active Android TV devices and founder-led products spanning events, logistics, payments and identity.',
   location: {
     city: 'Dubai',
     country: 'UAE',

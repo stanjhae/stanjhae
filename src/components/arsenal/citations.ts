@@ -19,7 +19,7 @@ function normalise({ value }: { value: string }): string {
 }
 
 export interface Citation {
-  /** Where the technology is named, e.g. "v5.0.0 Voizzit IndiaFirst" or "TeachBuddy". */
+  /** Where the technology is named, e.g. "v4.0.0 Voizzit IndiaFirst" or "TeachBuddy". */
   label: string;
   kind: 'deployment' | 'system';
 }

@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import {
   PRODUCTION_ORIGIN,
+  SITEMAP_URL,
   canonicalUrl,
+  googleSiteVerification,
   resolveCanonicalOrigin,
   resolveMetadataOrigin,
 } from './site';
@@ -58,5 +60,21 @@ describe('canonicalUrl', () => {
   it('resolves module paths on the indexed origin', () => {
     expect(canonicalUrl({ path: '/' })).toBe(`${PRODUCTION_ORIGIN}/`);
     expect(canonicalUrl({ path: '/systems' })).toBe(`${PRODUCTION_ORIGIN}/systems`);
+  });
+});
+
+describe('SITEMAP_URL', () => {
+  it('is the Search Console sitemap on the indexed origin', () => {
+    expect(SITEMAP_URL).toBe(`${PRODUCTION_ORIGIN}/sitemap.xml`);
+  });
+});
+
+describe('googleSiteVerification', () => {
+  it('omits the meta tag when no token is set', () => {
+    expect(googleSiteVerification({ token: '' })).toBeUndefined();
+  });
+
+  it('returns a supplied token', () => {
+    expect(googleSiteVerification({ token: 'abc123' })).toBe('abc123');
   });
 });

@@ -9,7 +9,15 @@ import { identity } from '@/data';
 import { tokenHex } from '@/lib/build-tokens';
 import { cn } from '@/lib/cn';
 import { buildJsonLd, serializeJsonLd } from '@/lib/json-ld';
-import { canonicalUrl, IS_PREVIEW, SITE_NAME, SITE_URL } from '@/lib/site';
+import {
+  canonicalUrl,
+  googleSiteVerification,
+  IS_PREVIEW,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site';
+
+const googleVerification = googleSiteVerification();
 
 import './globals.css';
 
@@ -50,12 +58,14 @@ export const metadata: Metadata = {
   authors: [{ name: identity.name }],
   creator: identity.name,
   keywords: [
+    'Founding Engineer',
+    'Principal Engineer',
     'CTO',
+    'Forward-Deployed Engineer',
     'OXygean',
     'Hiitown',
-    'Principal Engineer',
-    'Engineering Leadership',
-    '0→1',
+    'Integrations',
+    'AI',
     'React Native',
     'Next.js',
     'TypeScript',
@@ -99,6 +109,9 @@ export const metadata: Metadata = {
     address: false,
   },
   category: 'technology',
+  ...(googleVerification === undefined
+    ? {}
+    : { verification: { google: googleVerification } }),
   robots: IS_PREVIEW
     ? {
         index: false,

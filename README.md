@@ -223,9 +223,9 @@ compose `Panel.Header`, `Panel.Body` and `Panel.Footer` yourself.
 | Module          | Exports                                                                             |
 | --------------- | ----------------------------------------------------------------------------------- |
 | `identity.ts`   | `identity`, `getContactChannel`, `UPTIME_ORIGIN`, `UPTIME_ORIGIN_ISO`                 |
-| `deployments.ts`| `deployments` (6 primary), `allDeployments` (all 9, merged), `getDeployment`, `DEPLOYMENT_COUNT` |
+| `deployments.ts`| `deployments` (5 primary), `allDeployments` (all 8, merged), `getDeployment`, `DEPLOYMENT_COUNT` |
 | `ventures.ts`   | `ventures` (3 concurrent entries, same `Deployment` shape, distinguished by `kind`)   |
-| `systems.ts`    | `systems` (17), `systemsByTier`, `getSystem`, `getSystemsByTier`, `SYSTEM_COUNT`      |
+| `systems.ts`    | `systems` (18), `systemsByTier`, `getSystem`, `getSystemsByTier`, `SYSTEM_COUNT`      |
 | `arsenal.ts`    | `arsenalCategories`, `coreStrengths`, `leadershipAndDelivery`, `aiAugmentedEngineering` |
 | `education.ts`  | `education`                                                                           |
 | `waypoints.ts`  | `waypoints`, `trajectoryArcs`, `currentWaypoint`, `getWaypoint`                       |

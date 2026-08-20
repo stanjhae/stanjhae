@@ -139,7 +139,8 @@ describe('formatCorroboration', () => {
 
 describe('formatRingLabel', () => {
   it('title-cases a stored ALL-CAPS ring name', () => {
-    expect(formatRingLabel({ label: 'PRODUCT' })).toBe('Product');
-    expect(formatRingLabel({ label: 'EMERGING' })).toBe('Emerging');
+    expect(formatRingLabel({ label: 'LANGUAGES + CLIENT' })).toBe('Languages + Client');
+    expect(formatRingLabel({ label: 'AI + ML' })).toBe('AI + ML');
+    expect(formatRingLabel({ label: 'AI + AUTOMATION' })).toBe('AI + Automation');
   });
 });

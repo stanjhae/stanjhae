@@ -7,7 +7,7 @@ import { buildDeploymentSpans, computeTimelineWindow } from './timeline-scale';
 const openRole: Deployment = {
   id: 'open-role',
   kind: 'venture',
-  release: 'v3.1.0-venture',
+  release: 'v2.1.0-venture',
   company: 'Hiitown',
   role: 'Founding Engineer',
   employmentType: null,

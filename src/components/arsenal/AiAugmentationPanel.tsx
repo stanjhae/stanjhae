@@ -18,7 +18,7 @@ export interface AiAugmentationPanelProps {
 export function AiAugmentationPanel({ block }: AiAugmentationPanelProps) {
   return (
     <Panel
-      code="AI"
+      code="AE"
       title={block.label}
       tone="signal"
       padding="lg"

@@ -106,7 +106,7 @@ export interface Deployment {
   /**
    * Release-tag identifier. Primary roles take the major line in chronological
    * order (v1.0.0 = earliest). Concurrent ventures and advisory work branch off
-   * the primary release they overlap with, e.g. `v3.1.0-venture`.
+   * the primary release they overlap with, e.g. `v2.1.0-venture`.
    */
   release: string;
   company: string;
@@ -170,7 +170,7 @@ export interface SystemBuild {
 
 /* ── Arsenal ────────────────────────────────────────────────────────────── */
 
-export type ArsenalCategoryId = 'product' | 'backend' | 'platform' | 'emerging';
+export type ArsenalCategoryId = 'languages' | 'backend' | 'ai' | 'platform';
 
 export interface ArsenalCategory {
   id: ArsenalCategoryId;

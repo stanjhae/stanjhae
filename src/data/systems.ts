@@ -24,13 +24,13 @@ export const systems: SystemBuild[] = [
   {
     id: 'oxygean-platform',
     name: 'OXygean',
-    category: 'CONSUMER PLATFORM + WEB3',
+    category: 'CONSUMER + WEB3',
     tier: 'flagship',
     status: 'operational',
     date: null,
     period: { start: { year: 2025, month: 12 }, end: null },
     description:
-      'The consumer app I run as CTO — ~400,000 monthly active users. React Native with encrypted Realm, NestJS API and Bull worker, admin console, OXME Factory checkout (Privy / MoonPay), and UUPS Solidity on Base with Safe treasury ops.',
+      'The earn network I run as CTO — ~400,000 monthly active users. Participants complete short jobs and referrals for OXIT, then activate OXME on-chain after KYC; businesses pay those participants through the same rail. React Native with encrypted Realm, NestJS API and Bull worker, admin console, OXME Factory checkout (Privy / MoonPay), and UUPS Solidity on Base with Safe treasury ops.',
     stack: [
       'React Native',
       'Realm',
@@ -43,6 +43,7 @@ export const systems: SystemBuild[] = [
       'Foundry',
       'Safe',
       'Privy',
+      'MoonPay',
       'Solidity',
     ],
     metrics: [
@@ -78,7 +79,6 @@ export const systems: SystemBuild[] = [
     metrics: [
       { id: 'tickets', label: 'TICKETS', value: '15,000+', numeric: 15000 },
       { id: 'events', label: 'EVENTS', value: '100+', numeric: 100 },
-      { id: 'providers', label: 'SERVICE PROVIDERS', value: '10', numeric: 10 },
     ],
     originId: 'hiitown-founding-engineer',
   },
@@ -209,6 +209,22 @@ export const systems: SystemBuild[] = [
     originId: 'ohms-founding',
   },
   {
+    id: 'oxygen-local-brain',
+    name: 'Oxygen Local Brain V1',
+    category: 'ML PROTOTYPE',
+    tier: 'selected',
+    status: 'prototype',
+    date: { year: 2025, month: 11 },
+    period: null,
+    description:
+      'Fine-tuned stanjhae/oxygen-local-brain-v1, a private DistilBERT multi-task model in Python/PyTorch with Hugging Face Transformers for 3-way sentiment, 6-class intent and 16 response templates. Built as an on-device Digital Self prototype; not part of the production OXygean API or earn-network stack.',
+    stack: ['Python', 'PyTorch', 'Hugging Face Transformers', 'DistilBERT'],
+    metrics: [
+      { id: 'heads', label: 'TASK HEADS', value: 'Sentiment · intent · templates', numeric: 3 },
+    ],
+    originId: null,
+  },
+  {
     id: 'trippa',
     name: 'Trippa',
     category: 'COMMERCE + LOGISTICS',
@@ -289,7 +305,7 @@ export const systems: SystemBuild[] = [
     date: { year: 2020, month: 4 },
     period: null,
     description:
-      'Led a five-person team to deliver a functional healthcare web prototype in Budapest.',
+      'Led a five-person team from healthcare concept to functional web prototype in Budapest, coordinating technical execution and delivery.',
     stack: [],
     metrics: [{ id: 'team', label: 'TEAM SIZE', value: '5', numeric: 5 }],
     originId: null,

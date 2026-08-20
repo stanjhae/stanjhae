@@ -45,7 +45,7 @@ function edge({ from, to }: DiagramEdge): DiagramEdge {
 
 const architectures: Record<string, SystemArchitecture> = {
   'oxygean-platform': {
-    caption: 'Two planes — platform vs token factory; the marketing site bridges both.',
+    caption: 'Two planes — earn app vs token factory; the marketing site bridges both.',
     layerLabels: ['CLIENTS', 'APIS', 'DATA', 'CONTRACTS', 'CHAIN'],
     nodes: [
       node({ id: 'mobile', label: 'MOBILE', layer: 0, kind: 'client' }),
@@ -276,6 +276,24 @@ const architectures: Record<string, SystemArchitecture> = {
       edge({ from: 'web', to: 'fastify' }),
       edge({ from: 'fastify', to: 'mongo' }),
       edge({ from: 'fastify', to: 'media' }),
+    ],
+  },
+
+  'oxygen-local-brain': {
+    caption:
+      'On-device DistilBERT with three heads — not on the production OXygean API.',
+    nodes: [
+      node({ id: 'train', label: 'PYTORCH + HF', layer: 0 }),
+      node({ id: 'model', label: 'DISTILBERT', layer: 1 }),
+      node({ id: 'sentiment', label: 'SENTIMENT', layer: 2 }),
+      node({ id: 'intent', label: 'INTENT', layer: 2 }),
+      node({ id: 'templates', label: 'TEMPLATES', layer: 2 }),
+    ],
+    edges: [
+      edge({ from: 'train', to: 'model' }),
+      edge({ from: 'model', to: 'sentiment' }),
+      edge({ from: 'model', to: 'intent' }),
+      edge({ from: 'model', to: 'templates' }),
     ],
   },
 

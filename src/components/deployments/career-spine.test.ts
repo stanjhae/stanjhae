@@ -60,7 +60,9 @@ describe('resolveHostId', () => {
     expect(resolveHostId({ concurrent: wealthview, primaries, now: NOW })).toBe(
       'voizzit-technical-lead',
     );
-    expect(resolveHostId({ concurrent: hiitown, primaries, now: NOW })).toBe('track24-developer');
+    expect(resolveHostId({ concurrent: hiitown, primaries, now: NOW })).toBe(
+      'track24-frontend-lead',
+    );
   });
 });
 

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { CANONICAL_ORIGIN, IS_PREVIEW } from '@/lib/site';
+import { CANONICAL_ORIGIN, IS_PREVIEW, SITEMAP_URL } from '@/lib/site';
 
 /**
  * Production is public and indexable. Preview deployments must not compete
@@ -16,7 +16,7 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [{ userAgent: '*', allow: '/' }],
-    sitemap: new URL('/sitemap.xml', CANONICAL_ORIGIN).toString(),
+    sitemap: SITEMAP_URL,
     host: CANONICAL_ORIGIN,
   };
 }

@@ -6,9 +6,8 @@ import type { Deployment } from './types';
  * Same `Deployment` shape as primary experience so the deployments module can
  * render one merged timeline, distinguished by `kind`. These run concurrently
  * with salaried roles, so their release tags branch off the primary release
- * they overlap: Hiitown began during v3 (Track24 Frontend Team Lead), the
- * Wealthview engagement sat inside v5 (Voizzit IndiaFirst), OHMS sits inside
- * v6 (OXygean CTO).
+ * they overlap: Hiitown began during v2 (Track24), the Wealthview engagement
+ * sat inside v4 (Voizzit IndiaFirst), OHMS sits inside v5 (OXygean CTO).
  *
  * Hiitown is dated "2022 - Present" on the CV with no month, so its start
  * stamp carries year precision only. OHMS starts from the first commit on
@@ -18,7 +17,7 @@ export const ventures: Deployment[] = [
   {
     id: 'ohms-founding',
     kind: 'venture',
-    release: 'v6.1.0-venture',
+    release: 'v5.1.0-venture',
     company: 'OHMS',
     role: 'Founding Engineer',
     employmentType: null,
@@ -27,7 +26,7 @@ export const ventures: Deployment[] = [
     end: null,
     status: 'active',
     summary:
-      'Building a verified-humans dating platform — three curated matches, no endless swiping.',
+      'Building a verified-human dating product across mobile, web and admin: Expo + Next.js clients into a Fastify API on Cloud Run, with tRPC, Drizzle/Postgres via Supabase, Stream Chat and Stripe.',
     highlights: [
       'Shipping web, mobile and admin on Expo, Next.js and a Fastify API on Cloud Run.',
       'Postgres via Supabase with Drizzle and tRPC; Stream Chat and Stripe on the product surface.',
@@ -38,7 +37,7 @@ export const ventures: Deployment[] = [
   {
     id: 'wealthview-cto-consultant',
     kind: 'advisory',
-    release: 'v5.1.0-advisory',
+    release: 'v4.1.0-advisory',
     company: 'Wealthview Real Estate',
     role: 'CTO Consultant',
     employmentType: null,
@@ -47,7 +46,7 @@ export const ventures: Deployment[] = [
     end: { year: 2025, month: 1 },
     status: 'shipped',
     summary:
-      'Directed architecture for a scalable CRM and property-listings platform serving agencies and end clients.',
+      'Directed architecture for a scalable CRM and property-listings platform; established CI/CD, testing and security standards and translated business milestones into an executable technical delivery plan.',
     highlights: [
       'Directed architecture for a scalable CRM and property-listings platform serving agencies and end clients.',
       'Established CI/CD, testing and security standards, and aligned engineering delivery with business milestones.',
@@ -58,19 +57,19 @@ export const ventures: Deployment[] = [
   {
     id: 'hiitown-founding-engineer',
     kind: 'venture',
-    release: 'v3.1.0-venture',
+    release: 'v2.1.0-venture',
     company: 'Hiitown',
     role: 'Founding Engineer',
     employmentType: null,
-    location: 'Dubai, UAE',
+    location: 'Remote / UAE & The Gambia',
     start: { year: 2022 },
     end: null,
     status: 'active',
-    summary: 'Founded and built a digital-first events, logistics and white-label platform.',
+    summary:
+      'Founded and built Hiitown from 0→1 across events, logistics and white-label products; shipped 15,000+ tickets across 100+ events.',
     highlights: [
-      'Launched Hiitown with React Native, Next.js and Supabase; grew early traction to 15,000+ tickets, 100+ events and 10 service providers.',
-      'Ran last-mile logistics — rides, parcels and errands — with courier dispatch on Cloud Tasks and a multi-gateway wallet (Stripe, Paystack, ModemPay).',
-      'Operated WhatsApp Cloud API for tickets and ops, and a multi-tenant Fastify factory for branded partner apps.',
+      'Built ticketing and commerce flows across React Native, Next.js, Express/MongoDB and Cloud Run, including QR check-in, Apple Wallet passes, WhatsApp ticket delivery and Stripe/Paystack/ModemPay checkout.',
+      'Built last-mile dispatch with Cloud Tasks and a multi-tenant Fastify platform on Cloud Run for independently branded partner apps, sharing auth, payments, content and backend services.',
     ],
     stack: [
       'React Native',

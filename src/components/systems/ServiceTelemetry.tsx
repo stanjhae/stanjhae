@@ -18,7 +18,7 @@ import { formatSystemWindow } from './service';
 
 export interface ServiceTelemetryProps {
   system: SystemBuild;
-  /** "v5.0.0 — Voizzit IndiaFirst", where the build has a parent engagement. */
+  /** "v4.0.0 — Voizzit IndiaFirst", where the build has a parent engagement. */
   originLabel: string | null;
 }
 

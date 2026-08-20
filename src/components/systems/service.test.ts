@@ -58,9 +58,7 @@ describe('nextServiceSearch', () => {
 
 describe('formatCategory', () => {
   it('title-cases an ALL-CAPS category without changing the words', () => {
-    expect(formatCategory({ category: 'CONSUMER PLATFORM + WEB3' })).toBe(
-      'Consumer Platform + Web3',
-    );
+    expect(formatCategory({ category: 'CONSUMER + WEB3' })).toBe('Consumer + Web3');
     expect(formatCategory({ category: 'EDTECH + ANDROID TV' })).toBe('Edtech + Android TV');
   });
 });
@@ -72,7 +70,7 @@ describe('formatGlanceLine', () => {
         system: {
           id: 'oxygean-platform',
           name: 'OXygean',
-          category: 'CONSUMER PLATFORM + WEB3',
+          category: 'CONSUMER + WEB3',
           tier: 'flagship',
           status: 'operational',
           date: null,
@@ -83,7 +81,7 @@ describe('formatGlanceLine', () => {
           originId: null,
         },
       }),
-    ).toBe('Consumer Platform + Web3 · Dec 2025 — Present');
+    ).toBe('Consumer + Web3 · Dec 2025 — Present');
   });
 });
 
