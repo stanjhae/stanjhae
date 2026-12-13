@@ -1,0 +1,9 @@
+export const navigation = [
+  { href: '/', title: 'Index' },
+  { href: '/ventures', title: 'Things I Make' },
+  { href: '/words', title: 'Things I Think' },
+  { href: '/sound', title: 'Things I Hear' },
+  { href: '/now', title: 'Things I’m Doing' },
+  { href: '/about', title: 'Who I Am' },
+] as const;
+export const pages = [...navigation, { href: '/cv', title: 'Professional history' }] as const;

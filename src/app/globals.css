@@ -1,430 +1,1210 @@
 @import 'tailwindcss';
 
-/* Tailwind v4 auto-detects sources from the stylesheet location; declared
-   explicitly so the scan root never depends on where the build is invoked. */
-@source '../../src';
-
-/* next-themes writes `class="dark"` / `class="light"` on <html>. */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* DARK OPS is the default, so a `light:` variant is the only way to express
-   "this rule belongs to DAYLIGHT OPS" without inverting every declaration.
-   Needed by the backdrop, whose blend mode has to flip between themes. */
-@custom-variant light (&:where(.light, .light *));
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   SIGNAL COLOUR — why xenon violet (oklch hue 312)
-
-   The default console-aesthetic move is cyan or phosphor-green on black, which
-   now reads as pastiche rather than instrumentation. Three constraints pushed
-   the choice elsewhere:
-
-   1. The status hues are spoken for. `ok` is green, `warn` is amber, `alert` is
-      red — the universal instrument vocabulary, and not worth being clever
-      about. The accent therefore has to sit far from 150°, 90° and 25° in hue
-      so that "this is emphasis" never gets misread as "this is a state".
-      Hue 312 is roughly opposite the status arc on the hue wheel.
-   2. It must survive both themes. Violet holds saturation at very low
-      lightness (dark, L 0.74) and at high chroma when darkened for a light
-      background (L 0.47), so DAYLIGHT OPS keeps the same identity instead of
-      washing into lilac. Cyan cannot do this — it collapses on white.
-   3. It should feel like emitted light, not paint. 312° at high chroma is the
-      colour of xenon and UV-excited phosphor: instrument glow rather than
-      brand fill.
-
-   Used sparingly and only where it carries meaning: active module, live
-   status, focus ring, selection, the single figure worth reading first.
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* ── DARK OPS (default) ─────────────────────────────────────────────────── */
 :root,
-.dark {
-  color-scheme: dark;
-
-  --surface: oklch(0.145 0.012 292);
-  --surface-raised: oklch(0.205 0.014 292);
-  --surface-sunken: oklch(0.108 0.011 292);
-
-  --line: oklch(0.315 0.017 292);
-  --line-strong: oklch(0.49 0.02 292);
-
-  --ink: oklch(0.955 0.006 292);
-  --ink-muted: oklch(0.735 0.014 292);
-  --ink-faint: oklch(0.6 0.016 292);
-
-  --signal: oklch(0.74 0.17 312);
-  --signal-muted: oklch(0.52 0.13 312);
-  --on-signal: oklch(0.145 0.012 292);
-
-  --ok: oklch(0.8 0.17 158);
-  --warn: oklch(0.845 0.16 88);
-  --alert: oklch(0.68 0.2 22);
-
-  --overlay: oklch(0.05 0.01 292 / 0.76);
-}
-
-/* ── DAYLIGHT OPS ───────────────────────────────────────────────────────────
-   Not an inversion. A bright control room: warm paper-grey surfaces, ink that
-   stays cool against them, and the signal darkened rather than tinted so it
-   keeps its identity at AA contrast on a light field. */
 .light {
-  color-scheme: light;
-
-  --surface: oklch(0.958 0.004 92);
-  --surface-raised: oklch(0.995 0.002 92);
-  --surface-sunken: oklch(0.918 0.006 92);
-
-  --line: oklch(0.8 0.01 92);
-  --line-strong: oklch(0.62 0.014 92);
-
-  --ink: oklch(0.24 0.014 292);
-  --ink-muted: oklch(0.455 0.016 292);
-  /* 0.505 rather than 0.53: faint text also appears on `surface-sunken`, the
-     darkest of the three light surfaces, where 0.53 lands at 4.18:1 — under AA
-     for body-sized text. 0.505 clears it at 4.64:1 and costs nothing anywhere
-     else, since faint on the lighter surfaces was already comfortable. */
-  --ink-faint: oklch(0.505 0.014 292);
-
-  --signal: oklch(0.47 0.215 312);
-  --signal-muted: oklch(0.66 0.15 312);
-  --on-signal: oklch(0.99 0.002 92);
-
-  --ok: oklch(0.5 0.105 158);
-  --warn: oklch(0.52 0.1 78);
-  --alert: oklch(0.52 0.2 25);
-
-  --overlay: oklch(0.3 0.01 92 / 0.32);
+  --paper: #efece4;
+  --obsidian: #101010;
+  --crimson: #a71d24;
+  --ash: #888781;
+  --surface: var(--paper);
+  --ink: var(--obsidian);
+  --muted: #595854;
+  --signal: var(--crimson);
+  --rule: color-mix(in srgb, currentColor 26%, transparent);
+  --ticket: #fb6735;
+  --studio: #ffd542;
+  --clock: #bcc8fe;
+  --book: #75212a;
+  --art-blend: multiply;
+  --measure: min(90vw, 1720px);
+  --mast: clamp(82px, 6.8vw, 116px);
 }
-
-/* ── HUD GEOMETRY ───────────────────────────────────────────────────────────
-   The chrome offsets, declared once so the fixed chrome and the scrollable
-   content region can never disagree about how much room the chrome takes.
-
-   The shell is the only consumer: route pages receive a <main> that already
-   has these offsets and the page gutters applied, and must not re-apply them.
-
-   Desktop is a left vertical rail with the ticker across the full bottom edge.
-   Below 48rem the rail becomes a bottom dock sitting under the ticker, where
-   the thumb is, and absorbs the iOS home-indicator inset. `--hud-bottom` is
-   the single number the content region needs in either arrangement. */
-:root {
-  --hud-status: 3rem;
-  --hud-rail: 5.25rem;
-  --hud-ticker: 1.875rem;
-  --hud-dock: calc(4rem + env(safe-area-inset-bottom, 0px));
-  --hud-bottom: calc(var(--hud-ticker) + var(--hud-dock));
+.dark,
+.night {
+  --surface: var(--obsidian);
+  --ink: var(--paper);
+  --muted: #bcbab4;
+  --signal: #fc7978;
+  --art-blend: screen;
 }
-
-@media (width >= 48rem) {
-  :root {
-    --hud-dock: 0px;
-    --hud-bottom: var(--hud-ticker);
-  }
-}
-
-/* ── Token → utility mapping ────────────────────────────────────────────────
-   `inline` keeps the var() reference in the generated utility so that swapping
-   the theme class re-resolves every utility at runtime. */
 @theme inline {
   --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  --color-surface-sunken: var(--surface-sunken);
-
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-
   --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-faint: var(--ink-faint);
-
   --color-signal: var(--signal);
-  --color-signal-muted: var(--signal-muted);
-  --color-on-signal: var(--on-signal);
-
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-alert: var(--alert);
-
-  --color-overlay: var(--overlay);
-
-  --font-mono: var(--font-console-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-display: var(--font-console-display), ui-sans-serif, system-ui, sans-serif;
-
-  --radius-panel: 0.125rem;
-  --radius-pill: 9999px;
-
-  --tracking-label: 0.18em;
-  --tracking-chrome: 0.08em;
+  --color-line: var(--rule);
 }
-
-/* ── Base ───────────────────────────────────────────────────────────────── */
-@layer base {
-  html {
-    -webkit-text-size-adjust: 100%;
-    overscroll-behavior-y: none;
-    scrollbar-color: var(--color-line-strong) transparent;
-    height: 100%;
-  }
-
-  /* The document itself never scrolls. The HUD chrome is fixed and the shell's
-     <main> is the one scroll container, which is what stops the chrome from
-     drifting on iOS and keeps the instrument feeling bolted down. */
-  body {
-    background-color: var(--color-surface);
-    color: var(--color-ink);
-    font-family: var(--font-mono);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    height: 100%;
-    overflow: hidden;
-  }
-
-  ::selection {
-    background-color: var(--color-signal);
-    color: var(--color-on-signal);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-signal);
-    outline-offset: 2px;
-    border-radius: var(--radius-panel);
-  }
-
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background-color: var(--color-surface-sunken);
-  }
-  ::-webkit-scrollbar-thumb {
-    background-color: var(--color-line-strong);
-    border: 3px solid var(--color-surface-sunken);
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-signal-muted);
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
 }
-
-/* ── Decorative console textures ────────────────────────────────────────────
-   Consumed by the Scanline primitive; exposed as utilities so route-level
-   backdrops can reuse them without redefining the geometry. */
-@utility console-scanlines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--color-ink) 8%, transparent) 0 1px,
-    transparent 1px 3px
-  );
+body,
+.night {
+  background: var(--surface);
+  color: var(--ink);
 }
-
-@utility console-grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
-  mix-blend-mode: overlay;
+body {
+  font:
+    450 clamp(16px, 1.23vw, 22px)/1.5 var(--sans),
+    sans-serif;
+  letter-spacing: -0.028em;
 }
-
-@utility console-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
+body:after,
+.poster:after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.065;
+  background-image: url(/grain.svg);
 }
-
-/**
- * Static stand-in for the WebGL field: used under `prefers-reduced-motion`,
- * when the tab has no WebGL context, and as the paint before the canvas
- * uploads its first frame.
- */
-@utility console-field {
-  background-image:
-    radial-gradient(
-      ellipse 60% 50% at 22% 18%,
-      color-mix(in oklab, var(--color-signal) 9%, transparent) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 45% at 82% 88%,
-      color-mix(in oklab, var(--color-signal) 6%, transparent) 0%,
-      transparent 70%
-    );
+::selection {
+  background: var(--crimson);
+  color: var(--paper);
 }
-
-/** Fade the marquee into the chrome at both ends instead of hard-cutting it. */
-@utility hud-edge-fade-x {
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    black 3rem,
-    black calc(100% - 3rem),
-    transparent 100%
-  );
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 5px;
 }
-
-/* ── HUD textures ───────────────────────────────────────────────────────────
-   Companions to the three console textures above, added for the shell
-   backdrop. Both resolve their colour through `--surface`, so they follow the
-   theme without either theme naming a colour. */
-
-/* Falls off towards the edges so the backdrop never competes with the chrome
-   sitting on top of it. */
-@utility console-vignette {
-  background-image: radial-gradient(
-    ellipse 118% 88% at 50% 42%,
-    transparent 28%,
-    color-mix(in oklab, var(--surface) 62%, transparent) 72%,
-    color-mix(in oklab, var(--surface) 94%, transparent) 100%
-  );
+button,
+summary {
+  cursor: pointer;
 }
-
-/* Horizon glow under the field. Deliberately signal-tinted at very low alpha:
-   the one place the accent is allowed to appear without carrying meaning,
-   because it reads as instrument bloom rather than emphasis. */
-@utility console-bloom {
-  background-image: radial-gradient(
-    ellipse 70% 46% at 50% 108%,
-    color-mix(in oklab, var(--signal) 22%, transparent) 0%,
-    transparent 70%
-  );
+button,
+a {
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
 }
-
-/* ── HUD motion ─────────────────────────────────────────────────────────────
-   Every animation here is applied through the `motion-safe:` variant at the
-   call site, so `prefers-reduced-motion` freezes them rather than speeding
-   them up. */
-
-/* The track holds two identical copies of the ticker content, so translating
-   by exactly half its width loops seamlessly. */
-@keyframes hud-marquee {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+button:hover,
+a:hover,
+.accent {
+  color: var(--signal);
 }
-
-/* One grid cell per cycle, which makes the loop point invisible. */
-@keyframes hud-grid-drift {
-  to {
-    background-position: 32px 32px;
-  }
+.skip {
+  position: absolute;
+  z-index: 10;
+  left: 1rem;
+  top: -10rem;
+  padding: 1rem;
+  background: var(--ink);
+  color: var(--surface);
 }
-
-@keyframes hud-sweep {
-  0% {
-    transform: translate3d(0, -30%, 0);
-    opacity: 0;
-  }
-  12%,
-  88% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(0, 130%, 0);
-    opacity: 0;
-  }
+.skip:focus {
+  top: 1rem;
 }
-
-@keyframes hud-blink {
-  0%,
-  48% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
+.wrap {
+  width: var(--measure);
+  margin-inline: auto;
 }
-
-/* Citation scope sweep — origin is the SVG group's local (0,0), which the
-   instrument translates to the disc centre before this rotation applies. */
-@keyframes scope-sweep {
-  to {
-    transform: rotate(360deg);
-  }
+.pad {
+  padding-block: clamp(4rem, 7.3vw, 9rem);
 }
-
-@utility hud-marquee-track {
-  animation: hud-marquee var(--hud-marquee-duration, 96s) linear infinite;
-  will-change: transform;
+.label {
+  font:
+    500 clamp(11px, 0.84vw, 15px)/1.4 var(--sans),
+    sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
 }
-
-@utility hud-grid-drift {
-  animation: hud-grid-drift 14s linear infinite;
+.mast,
+.mast nav,
+.rabbit,
+.brand,
+.menu,
+.caption,
+.cover-foot,
+.scroll,
+.action,
+.actions,
+.section-heading,
+.filters,
+.credit,
+.sign,
+footer nav {
+  display: flex;
+  align-items: center;
 }
-
-@utility hud-sweep {
-  animation: hud-sweep var(--hud-sweep-duration, 5.5s) cubic-bezier(0.4, 0, 0.6, 1) infinite;
+.mast {
+  height: var(--mast);
+  border-bottom: 1px solid;
+  justify-content: space-between;
+  position: relative;
+  z-index: 6;
+  font-size: clamp(13px, 1.02vw, 18px);
+  font-weight: 550;
+  letter-spacing: -0.028em;
 }
-
-@utility hud-caret {
-  animation: hud-blink 1.1s steps(1, end) infinite;
+.mark {
+  width: clamp(37px, 3.2vw, 60px);
+  transition: transform 0.45s;
 }
-
-@utility scope-sweep {
-  animation: scope-sweep 16s linear infinite;
-  transform-origin: 0 0;
-  will-change: transform;
+.brand:hover .mark {
+  transform: rotate(90deg);
 }
-
-/* A service coming onto the scope — one-shot, applied when a registry
-   drawer locks. Gated with `motion-safe:` at the call site. */
-@keyframes console-bringup {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -0.4rem, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+.mast nav {
+  gap: clamp(1.55rem, 2.6vw, 4rem);
 }
-
-@utility console-bringup {
-  animation: console-bringup 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.mast nav a,
+.rabbit {
+  padding-block: 0.8rem;
+  position: relative;
 }
-
-@keyframes scope-label-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 0.35rem, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+.mast nav a[aria-current]:before {
+  content: '';
+  position: absolute;
+  background: var(--signal);
+  border-radius: 50%;
+  width: 0.48em;
+  height: 0.48em;
+  left: -1em;
+  top: calc(50% - 0.24em);
 }
-
-@utility scope-label-in {
-  animation: scope-label-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.rabbit {
+  order: 2;
+  gap: 0.55em;
 }
-
-/* ── Cold boot gating ───────────────────────────────────────────────────────
-   `data-boot` is written to <html> by a blocking script in the document head
-   before first paint, so the decision "does this visitor get a cold boot"
-   never costs a frame of the assembled HUD flashing first.
-
-     pending  — first visit, motion allowed: overlay shows, chrome starts hidden
-     seen     — returning visitor or reduced motion: overlay never paints
-     complete — the boot finished this session
-
-   The attribute being absent (no JavaScript at all) resolves to "hidden",
-   which is what keeps the overlay from burying the content for a crawler. */
-html:not([data-boot='pending']) [data-boot-overlay] {
+.rabbit svg:last-child {
+  font-size: 1.22em;
+  margin-left: -0.25em;
+}
+.spiral {
+  width: 2.18em;
+  transition: transform 0.45s;
+}
+.rabbit:hover .spiral {
+  transform: rotate(-155deg);
+}
+.menu {
   display: none;
 }
-
-html[data-boot='pending'] [data-hud-piece] {
-  opacity: 0;
+.cover {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(50vw, calc(100svh - var(--mast)), 68vw);
+  background: var(--surface);
 }
-
-/* ── Reduced motion ─────────────────────────────────────────────────────────
-   Blanket kill-switch. Primitives additionally gate their own animation behind
-   the `motion-safe:` variant so nothing relies on this alone. */
+.intro {
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  padding-block: 3vw;
+}
+.intro h1 {
+  font-weight: 790;
+  font-size: min(11.28vw, 216px);
+  letter-spacing: -0.071em;
+  line-height: 1;
+  margin-left: -0.047em;
+}
+.intro h1 span {
+  color: var(--signal);
+  margin-left: 0.017em;
+}
+.statement,
+.title,
+.feed-line span:nth-child(2),
+.sign p,
+.reading,
+.standfirst,
+.section-heading em,
+.follow em,
+.burrow h2,
+.entry-row h2,
+.inner-head em {
+  font-family: var(--serif), serif;
+  font-weight: 430;
+}
+.statement {
+  font-size: min(4.12vw, 79px);
+  line-height: 1.025;
+  letter-spacing: -0.048em;
+  margin-top: min(3vw, 58px);
+}
+.statement em {
+  font-weight: 390;
+}
+.support {
+  line-height: 1.52;
+  margin-top: min(2.05vw, 40px);
+  letter-spacing: -0.025em;
+  font-size: clamp(15px, 1.31vw, 25px);
+}
+.plate {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  margin: 3.2vw -1.4vw 1vw -1.3vw;
+}
+.plate img {
+  width: min(100%, max(37vw, calc(100svh - var(--mast) - 11.5vw)));
+  animation: appear 0.5s ease-out;
+}
+.plate img,
+.burrow img,
+.sound-art {
+  mix-blend-mode: var(--art-blend);
+}
+.dark :is(.plate img, .burrow img, .sound-art) {
+  filter: invert(1) hue-rotate(180deg);
+}
+@keyframes appear {
+  from {
+    opacity: 0.35;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cover-foot {
+  grid-column: 1/-1;
+  justify-content: space-between;
+  padding: 1.4vw 0 2.65vw;
+}
+.scroll {
+  gap: 1em;
+}
+.scroll svg {
+  font-size: 1.9em;
+  transition: transform 0.25s;
+}
+.scroll:hover svg {
+  transform: translateY(0.22em);
+}
+.caption {
+  gap: 0.55rem;
+}
+.caption p {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-right: 1.3vw;
+}
+.caption p span {
+  height: 1px;
+  width: 2.85em;
+  background: currentColor;
+}
+.caption button {
+  font-size: 1.18em;
+  border: 1px solid;
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 3.12vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 100%;
+}
+.caption button:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+.section-heading,
+.credit {
+  justify-content: space-between;
+}
+.section-heading {
+  margin-bottom: 4.1vw;
+  gap: 1.2rem;
+}
+.section-heading h2,
+.follow h2,
+.inner-head h1,
+.large {
+  font-size: min(5.9vw, 112px);
+  line-height: 1.05;
+  font-weight: 610;
+  letter-spacing: -0.075em;
+}
+.section-heading em,
+.follow em,
+.inner-head em {
+  font-size: 1.08em;
+  letter-spacing: -0.055em;
+}
+.action {
+  gap: 0.62em;
+  padding: 0.38em 0;
+  border-bottom: 1px solid;
+  width: fit-content;
+  font-weight: 540;
+  font-size: 0.92em;
+  line-height: 1.55;
+}
+.action svg {
+  font-size: 1.25em;
+  flex-shrink: 0;
+}
+.actions {
+  gap: 1.6em;
+  flex-wrap: wrap;
+  margin-top: 1.8em;
+}
+.selection {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 3vw 5vw;
+  align-items: start;
+}
+.selection a:nth-child(2) {
+  margin-top: 9vw;
+}
+.selection a:nth-child(3) {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 56% 1fr;
+  grid-template-rows: 1fr 1fr;
+  column-gap: 4vw;
+}
+.selection a:nth-child(3) .poster {
+  grid-row: span 2;
+  aspect-ratio: 2.2;
+}
+.selection a:nth-child(3) .credit {
+  align-self: end;
+}
+.selection a:hover .poster > * {
+  scale: 1.05;
+}
+.selection .label {
+  color: var(--muted);
+}
+.credit {
+  font-size: clamp(28px, 2.9vw, 60px);
+  letter-spacing: -0.055em;
+  font-weight: 550;
+  margin: 0.4em 0 0.1em;
+}
+.credit svg {
+  font-size: 0.75em;
+}
+.poster {
+  position: relative;
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: var(--obsidian);
+  container-type: inline-size;
+  isolation: isolate;
+}
+.poster > * {
+  transition: scale 0.45s;
+}
+.poster:after {
+  position: absolute;
+  opacity: 0.19;
+}
+[data-poster='ticket'] {
+  background: var(--ticket);
+}
+.ripples {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ticket {
+  background: var(--paper);
+  transform: rotate(-12deg);
+  display: flex;
+  align-items: center;
+  box-shadow: 0 0.4cqw 0;
+  padding: 2cqw 0;
+  border: 1px solid;
+}
+.ticket span {
+  font-size: 13cqw;
+  font-weight: 840;
+  letter-spacing: -0.071em;
+  padding: 0 4cqw;
+}
+.ticket b {
+  writing-mode: vertical-rl;
+  font-size: 2cqw;
+  text-transform: uppercase;
+  border-left: 0.32cqw dashed;
+  letter-spacing: 0.09em;
+  padding: 0 2cqw;
+  height: 19cqw;
+  text-align: center;
+}
+[data-poster='oops'] {
+  aspect-ratio: 1;
+  background: var(--studio);
+}
+.oops {
+  transform: rotate(-10deg);
+  font-size: 26cqw;
+  letter-spacing: -0.076em;
+  font-weight: 900;
+  line-height: 0.7;
+  text-align: center;
+}
+.oops em {
+  font-size: 0.67em;
+  letter-spacing: -0.08em;
+}
+.eyes {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2cqw;
+}
+.eyes i {
+  width: 14cqw;
+  height: 20cqw;
+  border: 1.35cqw solid;
+  background: var(--paper);
+  border-radius: 100%;
+  transform: rotate(18deg);
+}
+.eyes i:after {
+  content: '';
+  display: block;
+  width: 6cqw;
+  height: 9cqw;
+  background: currentColor;
+  border-radius: 100%;
+  margin: 6cqw 0 0 0;
+}
+[data-poster='hour'] {
+  background: var(--clock);
+}
+.clock {
+  border-radius: 50%;
+  border: 1cqw solid;
+  width: 62cqw;
+  height: 62cqw;
+  position: absolute;
+  top: 6cqw;
+  font-size: 7cqw;
+  font-weight: 600;
+  line-height: 1;
+}
+.clock span,
+.clock i,
+.clock:after {
+  position: absolute;
+}
+.clock span:nth-child(1) {
+  left: 44%;
+  top: 3%;
+}
+.clock span:nth-child(2) {
+  top: 44%;
+  right: 3%;
+}
+.clock span:nth-child(3) {
+  bottom: 3%;
+  left: 47%;
+}
+.clock span:nth-child(4) {
+  left: 3%;
+  top: 44%;
+}
+.clock i,
+.clock:after {
+  content: '';
+  background: currentColor;
+  width: 1cqw;
+  bottom: 50%;
+  left: 49%;
+  height: 35%;
+  transform-origin: 50% 100%;
+  transform: rotate(50deg);
+}
+.clock:after {
+  height: 28%;
+  transform: rotate(-60deg);
+}
+[data-poster='book'] {
+  background: var(--book);
+  color: var(--paper);
+  aspect-ratio: 1;
+}
+.book,
+.last {
+  font: 450 19cqw/0.87 var(--serif);
+  letter-spacing: -0.06em;
+}
+.book span {
+  font: 680 4cqw/1 var(--sans);
+  display: block;
+  margin-top: 9cqw;
+  letter-spacing: -0.05em;
+}
+[data-poster='last'] {
+  background: var(--obsidian);
+  color: var(--paper);
+}
+.last span {
+  color: var(--crimson);
+}
+[data-poster='record'] {
+  background: var(--paper);
+}
+[data-poster='record'] img {
+  width: 64%;
+  mix-blend-mode: multiply;
+}
+.feature-image {
+  width: 100%;
+  height: auto;
+}
+.filters {
+  gap: 1.65em;
+  font-size: 0.9em;
+  flex-wrap: wrap;
+}
+.filters button {
+  padding: 0.55em 0;
+  border-bottom: 1px solid transparent;
+}
+.filters button[aria-pressed='true'] {
+  color: var(--signal);
+  border-bottom-color: currentColor;
+}
+.feed-line,
+.entry-row {
+  display: grid;
+  grid-template-columns: 17% 1fr 14% 1.3em;
+  gap: 1rem;
+  border-top: 1px solid var(--rule);
+  align-items: center;
+  padding: 1.7em 0;
+}
+.feed-line span:nth-child(2),
+.entry-row h2 {
+  font-size: clamp(26px, 2.8vw, 58px);
+  letter-spacing: -0.04em;
+  line-height: 1.07;
+}
+.feed-line svg,
+.entry-row svg {
+  font-size: 1.3em;
+  transition: transform 0.22s;
+}
+.feed-line:hover svg,
+.entry-row:hover svg {
+  transform: translate(10%, -10%);
+}
+.feed-line:last-child,
+.entry-row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.burrow,
+.follow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6vw;
+}
+.burrow {
+  padding-bottom: 6vw;
+}
+.burrow img {
+  width: 90%;
+  justify-self: center;
+  transition: transform 0.6s;
+}
+.burrow:hover img {
+  transform: translateY(-2%) rotate(-5deg);
+}
+.burrow h2 {
+  font-size: min(8.8vw, 160px);
+  line-height: 0.83;
+  letter-spacing: -0.068em;
+  margin: 0.27em 0 0.2em;
+}
+.burrow svg {
+  color: var(--signal);
+  font-size: 0.75em;
+}
+.follow {
+  border-top: 1px solid;
+  grid-template-columns: 1.4fr 1fr;
+}
+.follow h2 {
+  font-size: min(4.65vw, 90px);
+}
+.follow p {
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+.sign {
+  justify-content: space-between;
+  padding: 7vw 0 5vw;
+}
+.sign p {
+  font-size: min(8.5vw, 163px);
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+}
+.sign .mark {
+  width: 7vw;
+  max-width: 135px;
+}
+footer nav {
+  border-top: 1px solid var(--rule);
+  padding: 2em 0 3.5em;
+  gap: 2em;
+  font-size: 0.9em;
+}
+footer button {
+  margin-left: auto;
+}
+footer svg {
+  font-size: 1.2em;
+}
+@media (max-width: 1000px) {
+  .mast nav {
+    gap: 1.55em;
+  }
+  .mast {
+    font-size: 12px;
+  }
+  .support {
+    font-size: 1.65vw;
+  }
+  .cover {
+    min-height: clamp(59vw, calc(100svh - var(--mast)), 81vw);
+  }
+  .plate {
+    margin-right: -3vw;
+  }
+}
+@media (max-width: 900px) {
+  .mast {
+    font-size: 14px;
+  }
+  .mast nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--surface);
+    border-block: 1px solid;
+    padding: 1.6rem;
+    font: 450 2rem/1.05 var(--serif);
+    box-shadow: 0 2rem 3rem -2rem var(--obsidian);
+  }
+  .mast nav a {
+    display: block;
+    width: fit-content;
+  }
+  .mast nav a[aria-current]:before {
+    left: -0.55em;
+    width: 0.22em;
+    height: 0.22em;
+    top: calc(50% - 0.11em);
+  }
+  .mast nav[data-open='true'] {
+    display: block;
+  }
+  .menu {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    order: 3;
+    min-height: 44px;
+  }
+  .menu svg {
+    font-size: 1.5em;
+  }
+  .rabbit {
+    margin-left: auto;
+    margin-right: 5vw;
+  }
+  footer nav {
+    gap: 1.2em;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 740px) {
+  :root {
+    --mast: 70px;
+    --measure: 89vw;
+  }
+  .mast {
+    font-size: 13px;
+  }
+  .mark {
+    width: 32px;
+  }
+  .rabbit {
+    margin-right: 6vw;
+  }
+  .cover {
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr auto;
+    min-height: 0;
+  }
+  .intro {
+    padding: 9vw 0 0;
+  }
+  .intro h1 {
+    font-size: 21.8vw;
+  }
+  .statement {
+    font-size: 8.2vw;
+    margin-top: 6vw;
+  }
+  .support {
+    font-size: clamp(14px, 3.85vw, 22px);
+    margin-top: 4.2vw;
+    line-height: 1.45;
+  }
+  .support br {
+    display: none;
+  }
+  .support {
+    text-wrap: pretty;
+  }
+  .selection a:nth-child(3) .clock {
+    top: 2.5cqw;
+  }
+  .plate {
+    margin: 6vw 0 4vw;
+  }
+  .plate img {
+    width: min(80vw, 44svh);
+    min-width: 60vw;
+  }
+  .cover-foot {
+    padding: 1.5vw 0 5vw;
+  }
+  .caption {
+    gap: 7px;
+    width: 100%;
+  }
+  .caption p {
+    margin-right: auto;
+    font-size: clamp(10px, 2.6vw, 13px);
+    gap: 2.5vw;
+    letter-spacing: 0.06em;
+  }
+  .caption p span {
+    width: 6vw;
+  }
+  .scroll {
+    display: none;
+  }
+  .section-heading {
+    margin-bottom: 2.1rem;
+    align-items: start;
+    flex-direction: column;
+  }
+  .section-heading h2,
+  .follow h2,
+  .large {
+    font-size: 10vw;
+  }
+  .selection,
+  .selection a:nth-child(3) {
+    display: block;
+  }
+  .selection a,
+  .selection a:nth-child(2) {
+    display: block;
+    margin-top: 3rem;
+  }
+  .selection a:first-child {
+    margin-top: 0;
+  }
+  .selection a:nth-child(3) .poster {
+    aspect-ratio: 1.5;
+  }
+  .credit {
+    margin-top: 0.6em;
+  }
+  .filters {
+    gap: 1.3em;
+  }
+  .feed-line,
+  .entry-row {
+    grid-template-columns: auto 1fr 1.3em;
+    gap: 0.8rem;
+    padding: 1.4em 0;
+  }
+  .feed-line span:nth-child(2),
+  .entry-row h2 {
+    grid-row: 2;
+    grid-column: 1/3;
+    font-size: 7vw;
+  }
+  .feed-line span:nth-child(3),
+  .entry-row span:nth-child(3) {
+    color: var(--muted);
+  }
+  .feed-line svg,
+  .entry-row svg {
+    grid-row: 2;
+    grid-column: 3;
+  }
+  .burrow,
+  .follow {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .burrow {
+    padding-bottom: 4rem;
+  }
+  .burrow h2 {
+    font-size: 18vw;
+  }
+  .sign {
+    padding: 4rem 0 3rem;
+    align-items: start;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .sign p {
+    font-size: 16vw;
+  }
+  .sign .mark {
+    width: 13vw;
+  }
+  footer nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font-size: 14px;
+  }
+  footer button {
+    margin-left: 0;
+    text-align: left;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  *:before,
+  *:after {
     scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.inner {
+  padding-bottom: 8vw;
+}
+.inner-head {
+  padding: 7vw 0 5vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2.5rem;
+}
+.inner-head h1 {
+  font-size: min(7.5vw, 142px);
+}
+.inner-head p {
+  max-width: 32ch;
+  padding-bottom: 0.6em;
+  text-wrap: pretty;
+}
+.entries {
+  margin-top: 6vw;
+}
+.entries > h2 {
+  margin-bottom: 2em;
+  color: var(--signal);
+}
+.entries + .action {
+  margin-top: 2rem;
+}
+.spotlight {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 7vw;
+  align-items: center;
+  background: var(--surface);
+}
+.spotlight .action,
+.text-head .action {
+  margin-top: 1.8rem;
+}
+.spotlight .title {
+  font-size: min(6.3vw, 120px);
+  margin: 0.25em 0;
+}
+.spotlight p {
+  max-width: 44ch;
+}
+.title {
+  font-size: min(7.6vw, 150px);
+  letter-spacing: -0.064em;
+  line-height: 0.98;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.standfirst {
+  font-size: clamp(24px, 2.5vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+.detail .spotlight {
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 2.8em 0;
+  font-size: 0.9em;
+}
+.detail article {
+  padding-top: 2vw;
+}
+.text-head,
+.entry-tools,
+.release {
+  max-width: 66rem;
+  margin-inline: auto;
+}
+.text-head h1 {
+  margin: 0.26em 0;
+}
+.text-head .standfirst {
+  max-width: 42ch;
+}
+.reading,
+.release {
+  width: min(100%, 62ch);
+  margin-inline: auto;
+  font: 410 clamp(21px, 1.65vw, 30px)/1.55 var(--serif);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.detail .reading:not(:empty),
+.release {
+  margin-top: 6vw;
+}
+.reading p + p,
+.reading figure,
+.release > * {
+  margin-top: 1.1em;
+}
+.reading h2 {
+  margin: 1.7em 0 0.6em;
+  font-size: 1.72em;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+.reading blockquote {
+  font-size: 1.55em;
+  line-height: 1.16;
+  margin: 1.4em 0;
+  font-style: italic;
+  color: var(--signal);
+}
+.reading a {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+.reading .action {
+  margin-top: 2rem;
+  text-decoration: none;
+  font: 530 1rem var(--sans);
+}
+.reading figcaption {
+  font: 450 0.85rem var(--sans);
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
+.drop > p:first-child:first-letter {
+  float: left;
+  color: var(--signal);
+  font-size: 4em;
+  line-height: 0.85;
+  padding-right: 0.1em;
+}
+.release audio {
+  width: 100%;
+}
+.entry-tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.2rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 5vw;
+  padding: 1.6em 0;
+  border-top: 1px solid var(--rule);
+}
+.focus-row,
+.spread,
+.cv-by {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 4vw;
+  border-top: 1px solid var(--rule);
+  padding: 3.4vw 0;
+}
+.focus-row {
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+}
+.focus-row h2,
+.cv h2 {
+  font-size: clamp(26px, 2.75vw, 52px);
+  letter-spacing: -0.052em;
+  line-height: 1.12;
+  font-weight: 560;
+}
+.focus-row svg {
+  font-size: 1.35em;
+}
+.cv-by {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cv .spread {
+  grid-template-columns: 1fr 2fr;
+}
+.cv p {
+  margin: 0.6em 0 1.2em;
+  white-space: pre-line;
+}
+.cv ul {
+  list-style: disc;
+  padding-left: 1.2em;
+}
+.cv li {
+  margin-top: 0.6em;
+}
+.cv h3 {
+  font-weight: 650;
+}
+.cv details,
+.composer {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.85em 0;
+}
+summary:hover {
+  color: var(--signal);
+}
+.composer {
+  margin-top: 2rem;
+}
+.composer p,
+.composer label,
+.composer button,
+.composer a {
+  display: block;
+  margin-top: 1.35em;
+}
+.composer input,
+.composer textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--muted);
+  padding: 0.7em;
+  margin-top: 0.25em;
+}
+@media (max-width: 1000px) {
+  .inner-head {
+    flex-direction: column;
+    align-items: start;
+    gap: 1rem;
+  }
+  .inner-head p {
+    max-width: 55ch;
+  }
+}
+@media (max-width: 740px) {
+  .inner {
+    padding-bottom: 4rem;
+  }
+  .inner-head {
+    padding: 3.3rem 0 2.4rem;
+  }
+  .inner-head h1,
+  .title {
+    font-size: 13vw;
+  }
+  .spotlight,
+  .detail .spotlight,
+  .spread,
+  .cv .spread {
+    grid-template-columns: 100%;
+    gap: 1.5rem;
+  }
+  .spotlight .title {
+    font-size: 12vw;
+  }
+  .entries,
+  .detail .reading:not(:empty),
+  .entry-tools,
+  .release {
+    margin-top: 3.5rem;
+  }
+  .focus-row,
+  .spread,
+  .cv-by {
+    padding: 2rem 0;
+    gap: 1rem;
+  }
+  .cv-by {
+    flex-direction: column;
+    align-items: start;
+  }
+  .focus-row {
+    grid-template-columns: 1fr auto;
+  }
+  .focus-row p {
+    grid-area: 2/1;
+  }
+  .entry-row span:first-child {
+    max-width: 42vw;
+  }
+  .detail .poster {
+    margin-top: 1rem;
+  }
+}
+@media print {
+  :root,
+  .dark {
+    --ink: var(--obsidian);
+    --surface: white;
+  }
+  .mast,
+  footer,
+  .skip,
+  .cv-by button,
+  body:after {
+    display: none;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .inner-head,
+  .cv-by,
+  .cv .spread {
+    display: block;
+    padding: 1rem 0;
+  }
+  .cv .spread {
+    break-inside: avoid;
+  }
+  .cv {
+    font-size: 10pt;
+  }
+  .cv h2 {
+    font-size: 15pt;
+  }
+  .cv h1 {
+    font-size: 24pt;
+  }
+  .cv li {
+    break-inside: avoid;
+  }
+  .cv #builds {
+    display: none;
   }
 }

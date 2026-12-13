@@ -1,0 +1,47 @@
+'use client';
+import Link from 'next/link';
+import type { Route } from 'next';
+import { useState } from 'react';
+import { mdiArrowTopRight } from '@mdi/js';
+import { Box } from './primitives/Box';
+import { Icon } from './primitives/Icon';
+type Row = { url: Route; title: string; date: string; label: string };
+export function Feed({ rows }: { rows: Row[] }) {
+  const [filter, set] = useState('All');
+  const categories = ['All', ...new Set(rows.map((row) => row.label))];
+  const visible = rows.filter((row) => filter === 'All' || filter === row.label);
+  return (
+    <Box as="section" className="feed wrap pad">
+      <Box className="section-heading">
+        <Box as="h2">
+          Lately
+          <Box as="span" className="accent">
+            .
+          </Box>
+        </Box>
+        <Box as="fieldset" aria-label="Filter activity" className="filters">
+          {categories.map((label) => (
+            <Box key={label} as="button" onClick={() => set(label)} aria-pressed={label === filter}>
+              {label}
+            </Box>
+          ))}
+        </Box>
+      </Box>
+      <Box aria-live="polite" className="sr-only">
+        {visible.length} entries
+      </Box>
+      {visible.map((row) => (
+        <Link href={row.url} key={row.url} className="feed-line">
+          <Box as="span" className="label">
+            {row.date}
+          </Box>
+          <Box as="span">{row.title}</Box>
+          <Box as="span" className="label">
+            {row.label}
+          </Box>
+          <Icon path={mdiArrowTopRight} />
+        </Link>
+      ))}
+    </Box>
+  );
+}

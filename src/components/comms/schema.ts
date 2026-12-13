@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { getContactChannel, identity } from '@/data';
+import { getContactChannel, identity } from '@/data/identity';
 
 /**
  * The transmission contract.
@@ -17,7 +17,9 @@ export const MESSAGE_MIN = 20;
 export const MESSAGE_MAX = 2000;
 
 /** C0 controls plus DEL. CR/LF survive `encodeURIComponent` and become real breaks. */
+// oxlint-disable-next-line no-control-regex -- deliberately reject mail header control characters
 const C0_AND_DEL = /[\u0000-\u001F\u007F]/g;
+// oxlint-disable-next-line no-control-regex -- deliberately reject mail header control characters
 const C0_EXCEPT_TAB_LF = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 
 /**
@@ -66,8 +68,11 @@ export const transmissionSchema = z.object({
       z
         .string()
         .trim()
-        .min(MESSAGE_MIN, `Give it at least ${MESSAGE_MIN} characters so there is something to read.`)
-        .max(MESSAGE_MAX, `Packets are capped at ${MESSAGE_MAX} characters.`),
+        .min(
+          MESSAGE_MIN,
+          `Give it at least ${MESSAGE_MIN} characters so there is something to read.`,
+        )
+        .max(MESSAGE_MAX, `Messages are capped at ${MESSAGE_MAX} characters.`),
     ),
 });
 
@@ -118,9 +123,7 @@ export function toFieldErrors({
 
 /** UTF-8 byte size of the packet as it would go on the wire. */
 export function measurePacket({ input }: { input: TransmissionInput }): number {
-  return new TextEncoder().encode(
-    `${input.callsign}\n${input.channel}\n${input.message}`,
-  ).length;
+  return new TextEncoder().encode(`${input.callsign}\n${input.channel}\n${input.message}`).length;
 }
 
 /**
@@ -135,7 +138,7 @@ export function composeMailtoHref({ input }: { input: TransmissionInput }): stri
   const callsign = stripControlCharacters({ value: input.callsign });
   const channel = stripControlCharacters({ value: input.channel });
   const message = stripControlCharacters({ value: input.message, allowLineBreaks: true });
-  const subject = `Transmission from ${callsign}`;
+  const subject = `Message from ${callsign}`;
   const body = `${message}\n\n— ${callsign}\nReply to: ${channel}\nSent via ${identity.callSign.toLowerCase()}.com`;
 
   return `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

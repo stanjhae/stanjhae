@@ -1,0 +1,118 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { mdiArrowTopRight, mdiArrowLeft } from '@mdi/js';
+import {
+  available,
+  connections,
+  href,
+  dateLabel,
+  kinds,
+  when,
+  type Entry,
+  type Block,
+} from '@/data/catalogue';
+import { navigation } from '@/data/navigation';
+import { Box } from '@/components/primitives/Box';
+import { Icon } from '@/components/primitives/Icon';
+import { Release } from '@/components/primitives/Release';
+import { Poster } from '@/components/primitives/Poster';
+import { Copy } from '@/components/Controls';
+import { Entries } from '@/components/Editorial';
+import { meta } from '@/lib/metadata';
+import { cn } from '@/lib/cn';
+
+type Props = PageProps<'/[section]/[slug]'>;
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return available.map(({ section, slug }) => ({ section, slug }));
+}
+async function lookup({ params }: Pick<Props, 'params'>) {
+  const { section, slug } = await params;
+  return available.find((entry) => entry.section === section && entry.slug === slug) ?? notFound();
+}
+export async function generateMetadata({ params }: Props) {
+  const entry = await lookup({ params });
+  return meta({
+    title: entry.seo?.title ?? entry.title,
+    description: entry.seo?.description ?? entry.description,
+    image: entry.seo?.image ?? entry.media?.src,
+    path: href(entry),
+    hidden: entry.visibility !== 'public',
+    article: entry.type === 'essay',
+  });
+}
+function Paragraph({ block }: { block: Block }) {
+  if (typeof block === 'string') return <Box as="p">{block}</Box>;
+  if ('quote' in block) return <Box as="blockquote">“{block.quote}”</Box>;
+  if ('heading' in block) return <Box as="h2">{block.heading}</Box>;
+  return (
+    <Box as="figure">
+      <Image src={block.image} width={1200} height={800} alt={block.alt} />
+      {block.caption && <Box as="figcaption">{block.caption}</Box>}
+    </Box>
+  );
+}
+function Intro({ entry }: { entry: Entry }) {
+  const label = [kinds[entry.type], entry.role, entry.stage, dateLabel({ date: when(entry) })]
+    .filter(Boolean)
+    .join('  /  ');
+  return (
+    <Box>
+      <Box as="p" className="label">
+        {label}
+      </Box>
+      <Box as="h1" className="title">
+        {entry.title}
+      </Box>
+      <Box as="p" className="standfirst">
+        {entry.description}
+      </Box>
+      {entry.links?.map((link) => (
+        <Box as="a" className="action" key={link.url} href={link.url}>
+          {link.label} <Icon path={mdiArrowTopRight} />
+        </Box>
+      ))}
+    </Box>
+  );
+}
+export default async function Detail({ params }: Props) {
+  const entry = await lookup({ params });
+  const parent = navigation.find((nav) => nav.href === '/' + entry.section)!;
+  const illustrated = !!entry.presentation?.poster || !!entry.media;
+  return (
+    <Box className="wrap inner detail">
+      <Link className="back" href={parent.href}>
+        <Icon path={mdiArrowLeft} /> {parent.title}
+      </Link>
+      <Box as="article">
+        <Box as="header" className={cn({ spotlight: illustrated, 'text-head': !illustrated })}>
+          <Intro entry={entry} />
+          {illustrated && (
+            <Box as="figure">
+              <Poster entry={entry} />
+              {!entry.media && (
+                <Box as="figcaption" className="label mt-3">
+                  Concept artwork
+                </Box>
+              )}
+            </Box>
+          )}
+        </Box>
+        {entry.release && <Release release={entry.release} />}
+        <Box className={cn('reading', { drop: entry.presentation?.dropCap })}>
+          {entry.body?.map((block, i) => (
+            <Paragraph key={i} block={block} />
+          ))}
+        </Box>
+        <Box className="entry-tools">
+          <Box as="p" className="label">
+            {entry.tags.join('  /  ')}
+          </Box>
+          <Copy path={href(entry)} />
+        </Box>
+      </Box>
+      <Entries title="Keep exploring" entries={connections({ entry })} />
+    </Box>
+  );
+}

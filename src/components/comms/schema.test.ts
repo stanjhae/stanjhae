@@ -40,7 +40,7 @@ describe('transmission schema and mailto', () => {
 
     const href = composeMailtoHref({ input: parsed.data });
     const subject = subjectFrom({ href });
-    expect(subject).toBe('Transmission from Ada Lovelace');
+    expect(subject).toBe('Message from Ada Lovelace');
     expect(subject).not.toMatch(/[\r\n]/);
     expect(subject).not.toMatch(/Bcc:/i);
   });
@@ -58,6 +58,6 @@ describe('transmission schema and mailto', () => {
     expect(href.startsWith('mailto:')).toBe(true);
     expect(href).toContain('subject=');
     expect(href).toContain('body=');
-    expect(subjectFrom({ href })).toBe('Transmission from Ada Lovelace');
+    expect(subjectFrom({ href })).toBe('Message from Ada Lovelace');
   });
 });

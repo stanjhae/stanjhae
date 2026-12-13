@@ -30,7 +30,17 @@ export const deployments: Deployment[] = [
       'Translate product, GTM, compliance, security and partner requirements into deployable technical solutions; coordinate six active third-party partnerships and integrations.',
       'Lead engineering operations end-to-end across roadmap, technical reviews, engineer onboarding, outsourced teams and production delivery while remaining hands-on in implementation and debugging.',
     ],
-    stack: ['Solidity', 'Safe', 'Foundry', 'NestJS', 'React Native', 'Realm', 'Fastlane', 'AWS EKS', 'Privy'],
+    stack: [
+      'Solidity',
+      'Safe',
+      'Foundry',
+      'NestJS',
+      'React Native',
+      'Realm',
+      'Fastlane',
+      'AWS EKS',
+      'Privy',
+    ],
     systemIds: ['oxygean-platform'],
   },
   {
@@ -123,13 +133,7 @@ function isActivePrimary({ deployment }: { deployment: Deployment }): boolean {
   return deployment.kind === 'primary' && deployment.status === 'active';
 }
 
-/**
- * Recruiter scan order for the career ledger.
- *
- * Pin the active salaried role first (the homepage lead), then the rest by
- * newest start date. Ventures stay in that remaining sequence so they read as
- * concurrent branches, not as a replacement for the primary line.
- */
+/** Pin active employment first, then show concurrent work in date order. */
 export function sortCareerLedger({
   deployments: entries,
 }: {
@@ -157,5 +161,4 @@ export function getDeployment({ id }: { id: string }): Deployment | undefined {
   return allDeployments.find((deployment) => deployment.id === id);
 }
 
-/** Count used by the boot sequence and the deployments module header. */
 export const DEPLOYMENT_COUNT = allDeployments.length;

@@ -12,7 +12,18 @@ import { withButtonType, type PolymorphicAsProps } from './as-props';
  * silently non-semantic document.
  */
 export type BoxElement =
+  | 'fieldset'
   | 'div'
+  | 'h1'
+  | 'h2'
+  | 'h3'
+  | 'em'
+  | 'strong'
+  | 'blockquote'
+  | 'small'
+  | 'i'
+  | 'b'
+  | 'br'
   | 'section'
   | 'header'
   | 'nav'

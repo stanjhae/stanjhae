@@ -5,7 +5,7 @@ import { allDeployments, DEPLOYMENT_COUNT, deployments, sortCareerLedger } from 
 describe('sortCareerLedger', () => {
   const ledger = sortCareerLedger({ deployments: allDeployments });
 
-  it('pins the active primary so the recruiter scan matches the homepage', () => {
+  it('shows the current primary role at the top of the professional history', () => {
     expect(ledger[0]?.id).toBe('oxygean-cto');
     expect(ledger[0]?.kind).toBe('primary');
     expect(ledger[0]?.status).toBe('active');

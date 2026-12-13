@@ -1,8 +1,7 @@
 /**
  * Deployment-level facts about the site itself.
  *
- * Separate from `src/data`, which is the CV. Nothing here is a claim about the
- * operator; it is where the console is served from.
+ * Separate from `src/data`, which holds the catalogue and professional record.
  *
  * Canonicals, sitemap, robots host and JSON-LD always point at production
  * (`NEXT_PUBLIC_SITE_URL` or `www.stanjhae.com`). `metadataBase` may follow
@@ -91,7 +90,6 @@ export function googleSiteVerification({
   return nonempty({ value: token });
 }
 
-/** The console's own name, as distinct from the operator's. */
-export const SITE_NAME = 'MISSION CONTROL';
+export const SITE_NAME = 'stanjhae';
 
 export const IS_PREVIEW = process.env.VERCEL_ENV === 'preview';

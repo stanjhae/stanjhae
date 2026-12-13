@@ -6,11 +6,7 @@
  * not upgrade `http://localhost` to HTTPS.
  */
 
-export function buildContentSecurityPolicy({
-  production,
-}: {
-  production: boolean;
-}): string {
+export function buildContentSecurityPolicy({ production }: { production: boolean }): string {
   const directives = [
     "default-src 'self'",
     production
@@ -21,7 +17,7 @@ export function buildContentSecurityPolicy({
     "font-src 'self'",
     production ? "connect-src 'self'" : "connect-src 'self' ws: wss:",
     "worker-src 'self' blob:",
-    "media-src 'none'",
+    "media-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' mailto:",
@@ -54,6 +50,3 @@ export function buildSecurityHeaders({
     },
   ];
 }
-
-/** The CV lives at a stable URL, so freshness beats a long CDN hold. */
-export const CV_CACHE_CONTROL = 'public, max-age=3600, must-revalidate';
