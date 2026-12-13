@@ -1,3 +1,6 @@
+import { ListeningRoom } from '@/components/primitives/Clip';
+import { hasAudio } from '@/components/Preview';
+import { Fragment } from 'react';
 import { PageCount } from '@/components/PageCount';
 import './globals.css';
 import localFont from 'next/font/local';
@@ -30,6 +33,7 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const AudioLayout = hasAudio ? ListeningRoom : Fragment;
   return (
     <html
       lang="en"
@@ -44,7 +48,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </a>
           <Header />
           {process.env.COUNT_SECTIONS === '1' && <PageCount />}
-          <main id="main">{children}</main>
+          <AudioLayout>
+            <main id="main">{children}</main>
+          </AudioLayout>
           <footer className="night">
             <div className="wrap">
               <div className="sign">
@@ -56,6 +62,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <nav aria-label="Footer">
                 <Link href="/about#contact">Get in touch</Link>
                 <Link href="/timeline">Timeline</Link>
+                <Link href="/fragments">Fragments</Link>
+                <Link href="/figures">The Figures</Link>
                 <Link href="/unfinished">The Unfinished</Link>
                 <Link href="/cv">Professional history</Link>
                 <Link href="/#follow">Follow</Link>

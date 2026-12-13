@@ -30,7 +30,7 @@ export default function Index() {
               All creations <Icon path={mdiArrowRight} />
             </Link>
           </Box>
-          <Selection />
+          <Selection includeStudio />
         </Box>
       </Box>
       <Feed

@@ -47,6 +47,13 @@ export default function Words() {
         title="Recent writing"
         entries={words.filter((e) => e.type !== 'series' && !e.original && !e.series)}
       />
+      <Link className="question notebook-link" href="/fragments">
+        <Box as="span" className="label">
+          Public notebook
+        </Box>
+        <Box as="h2">Fragments</Box>
+        <Icon path={mdiArrowRight} />
+      </Link>
       <Box as="section" className="archive-notes">
         <Box as="h2" className="label accent">
           From the archive

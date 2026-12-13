@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { mdiArrowTopRight } from '@mdi/js';
-import { featured, href, kinds } from '@/data/catalogue';
+import { catalogue, featured, href, kinds } from '@/data/catalogue';
 import { Box } from './primitives/Box';
 import { Icon } from './primitives/Icon';
 import { Poster } from './primitives/Poster';
 
-export function Selection() {
+export function Selection({ includeStudio = false }: { includeStudio?: boolean }) {
+  const series = catalogue.find((entry) => entry.id === 'nature');
   return (
     <Box className="selection">
       {featured.map((entry) => (
@@ -20,6 +22,38 @@ export function Selection() {
           </Box>
         </Link>
       ))}
+      {includeStudio && series && (
+        <Link href={href(series)} className="studio">
+          <Poster entry={series} />
+          <Box className="credit">
+            <Box as="h3">{series.title}</Box>
+            <Icon path={mdiArrowTopRight} />
+          </Box>
+          <Box as="p" className="label">
+            Writing &nbsp;/&nbsp; Essay series
+          </Box>
+        </Link>
+      )}
+      {includeStudio && (
+        <Link href="/sound" className="studio">
+          <Box className="poster" data-poster="record">
+            <Image
+              src="/art/sound.webp"
+              width={900}
+              height={900}
+              sizes="(max-width:740px) 75vw, 32vw"
+              alt=""
+            />
+          </Box>
+          <Box className="credit">
+            <Box as="h3">Stanjhae Music</Box>
+            <Icon path={mdiArrowTopRight} />
+          </Box>
+          <Box as="p" className="label">
+            Sound &nbsp;/&nbsp; Production
+          </Box>
+        </Link>
+      )}
     </Box>
   );
 }

@@ -37,3 +37,12 @@ The first dev screenshot harness changed image loading attributes before hydrati
 - Added private Blob signup and retained RSS. See the README for handling unsubscribe requests. The Blob SDK pulls in a CLI package with an older Zod pin. The scoped npm override reuses the app’s patched Zod 4 release.
 - Confirmed playback and automatic pause between two temporary 26-second clips in Chrome at 320 px. Removed test files before building.
 - Clean install, audit, lint, typecheck, 31 tests and production build passed. Checked 35 local pages for canonical URLs, responsive layout and automated accessibility issues. Tested the print view, PDF generation, feed copy, email validation, storage failure, theme switch, navigation and discovery. Eight additional mobile dark-theme pages passed automated axe checks.
+
+## Studio additions and audit, 13 December 2026
+
+- Audited 35 public pages before the changes. At 320 px mobile captions were 10 px and filters were 38 px tall. Captions now start at 12 px, mobile feed labels at 13 px and both filters and carousel buttons are at least 44 px tall. The primary navigation and hero composition remain in place.
+- Checked the responsive layouts, keyboard skip and menu controls, gallery anchors, theme switching, RSS, URL copying, contact draft, related work, random discovery, filter controls and timeline. Automated Chrome axe checks cover desktop pages plus a mobile dark-mode sample. Physical devices, assistive technology and field performance remain untested.
+- The unthrottled 1366 × 768 local Chrome homepage transferred about 576 KiB before and after. No third-party requests or layout shift were observed. These samples are specific to the local preview.
+- A live mobile signup test submitted two case variants of one reserved address. One private record existed, anonymous retrieval returned 403 and the test record was removed. Mailing is manual. No email was sent.
+- Verified native essay rendering, retirement notes and two 26-second test recordings in an isolated copy. Playback continued on mobile navigation from Sound to Words. No recordings or test articles were included in the build. The published series opener still points to Medium.
+- Checked career dates against the existing records and the confirmed OXygean end date. Kept the supplied attribution and partial dates. A4 print uses 15 mm margins and keeps each role together.

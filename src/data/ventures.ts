@@ -24,8 +24,7 @@ export const ventures: Deployment[] = [
     start: { year: 2025, month: 1 },
     end: { year: 2025, month: 1 },
     status: 'shipped',
-    summary:
-      'Directed architecture for a scalable CRM and property-listings platform.\n\nEstablished CI/CD, testing and security standards and translated business milestones into an executable technical delivery plan.',
+    summary: 'Advised the team on how property listings and customer enquiries would fit together.',
     highlights: [
       'Directed architecture for a scalable CRM and property-listings platform serving agencies and end clients.',
       'Established CI/CD, testing and security standards, and aligned engineering delivery with business milestones.',

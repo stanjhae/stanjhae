@@ -1,5 +1,7 @@
 import { projectArchive } from './project-archive';
+import { fragments } from './fragments';
 import { notes } from './notes';
+import { essays } from './essays';
 import { writing } from './writing';
 import type { Route } from 'next';
 
@@ -10,12 +12,13 @@ export const kinds = {
   music: 'Music',
   update: 'Update',
   observation: 'Observation',
+  fragment: 'Fragment',
   series: 'Series',
   project: 'Project',
   announcement: 'Announcement',
 };
 export type Kind = keyof typeof kinds;
-export type Section = 'ventures' | 'words' | 'sound' | 'now';
+export type Section = 'ventures' | 'words' | 'sound' | 'now' | 'fragments';
 export type Block =
   | string
   | { heading: string }
@@ -46,6 +49,7 @@ export type Entry = {
     | 'Adviser';
   tags: string[];
   topics?: string[];
+  retirement?: { reason: string };
   related?: string[];
   series?: string;
   media?: { src: string; alt: string };
@@ -88,7 +92,9 @@ const records: Entry[] = [
     ],
   },
   ...notes,
+  ...fragments,
   ...projectArchive,
+  ...essays,
   ...writing,
   // Hold these names out of all public surfaces until there is a confirmed role and description.
   {
@@ -141,10 +147,14 @@ const records: Entry[] = [
       { heading: 'One ticket, two sides' },
       'On one side, someone scrolling through events in Banjul or Kololi. On the other, an organiser trying to get a queue of people through a door. A ticket has to work for both.',
       'I built the path between them. You can buy your ticket online and have it sent to WhatsApp or save it in Apple Wallet. At the venue, the organiser scans a QR code. Hiitown has handled more than 15,000 tickets across over 100 events.',
+      { heading: 'Who’s coming?' },
+      'Choosing an event is one decision. Getting four people to make it is quite another. Hiitown lets friends form a squad around an event and set a goal together. The group has something more useful to go on than four versions of “I might come.”',
       { heading: 'Beyond the venue' },
       'A restaurant has a different problem. The menu changes, the kitchen needs to know when to start, and somebody has to get the food to the right door. Hiitown connects the menu, order and delivery. Local shops can put their stock in front of the same people looking for a place to go.',
       { heading: 'In Liberia' },
       'You can look for an event in Monrovia or somewhere to eat in Paynesville. If you order food through our pilot in Monrovia, you pay in cash when it arrives.',
+      { heading: 'After checkout' },
+      'The restaurant knows the order. The courier needs a destination. The person who ordered wants to know where lunch is. The tracking and dispatch work has to keep those three versions of the same trip in agreement.',
       { heading: 'Under the counter' },
       'The same business stretches into dispatch for rides, parcels and errands. I built shared payment and account services, courier tracking and a way for partners to run independently branded products on the same infrastructure.',
     ],
@@ -160,7 +170,7 @@ const records: Entry[] = [
     visibility: 'public',
     stage: 'Active',
     tags: ['Entertainment', 'Storytelling'],
-    related: ['moonfire', 'economy'],
+    related: ['moonfire', 'economy', 'ravevar'],
     featured: 2,
     presentation: { poster: 'oops' },
     links: [
@@ -169,6 +179,8 @@ const records: Entry[] = [
     body: [
       'How far can a character travel once the video ends?',
       'We’re publishing on YouTube. I like the idea that someone you met in a story might turn up in a game one day and remember you.',
+      { heading: 'Handing over the controls' },
+      'In a video, I get to decide who opens the door. In a game, you might walk straight past it. What does the character on the other side do then?',
     ],
   },
   {
@@ -187,6 +199,7 @@ const records: Entry[] = [
     related: ['last', 'earth'],
     body: [
       'A public clock in Dubai has one hour up for grabs. The highest bidder holds it until someone outbids them or the next hour begins.',
+      'At twelve, there’s a whole hour left to own. By half past, the clock is offering half as much. How much is it worth if somebody else wants it too?',
       'Bid at 12:59 and you might find yourself the proud owner of a very expensive minute.',
     ],
   },
@@ -206,6 +219,7 @@ const records: Entry[] = [
     body: [
       'There’s a throne, a price and a graveyard. A new bid replaces the reigning message. The old one gets a tombstone recording how long it lasted.',
       'The price of having the last word keeps going up.',
+      'Once somebody replies, the previous winner has paid to be wrong about one thing. They didn’t get the last word.',
     ],
   },
   {
@@ -323,6 +337,9 @@ export function connections({ entry }: { entry: Entry }) {
     ...new Set([
       ...(entry.related ?? []),
       entry.series,
+      ...catalogue
+        .filter((item) => item.type === 'fragment' && item.related?.[0] === entry.id)
+        .map((item) => item.id),
       ...catalogue.filter((item) => item.series === entry.id).map((item) => item.id),
     ]),
   ];

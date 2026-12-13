@@ -8,6 +8,9 @@ export const navigation = [
 ] as const;
 export const pages = [
   ...navigation,
+  { href: '/mind', title: 'The Mind' },
+  { href: '/fragments', title: 'Fragments' },
+  { href: '/figures', title: 'The Figures' },
   { href: '/unfinished', title: 'The Unfinished' },
   { href: '/timeline', title: 'The Timeline' },
   { href: '/cv', title: 'Professional history' },

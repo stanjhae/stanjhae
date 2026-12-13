@@ -1,4 +1,5 @@
 import { Preview } from '@/components/Preview';
+import Link from 'next/link';
 import Image from 'next/image';
 import { Box } from '@/components/primitives/Box';
 import { Entries, Head } from '@/components/Editorial';
@@ -42,6 +43,9 @@ export default function Sound() {
       <Entries title="Releases" entries={sound.filter((e) => e.type === 'music')} />
       <Entries title="In the works" entries={sound.filter((e) => e.type !== 'music')} />
       <Preview track="what-i-meant" />
+      <Link className="action mt-8" href="/fragments/the-first-artist">
+        Read the fragment · The first artist →
+      </Link>
     </Box>
   );
 }

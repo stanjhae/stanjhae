@@ -5,15 +5,10 @@ import { mdiArrowDown, mdiArrowLeft, mdiArrowRight } from '@mdi/js';
 import { Box } from './primitives/Box';
 import { Icon } from './primitives/Icon';
 
-const plates = [
-  {
-    name: 'Head in the clouds',
-    file: 'mind',
-    alt: 'Clouds spill out of a torn marble head as birds fly past a crimson sun.',
-  },
-  { name: 'A leap of faith', file: 'hare', alt: 'A hare leaps over the mountains.' },
-  { name: 'Sound waves', file: 'sound', alt: 'A vinyl record rises out of the surf.' },
-];
+import Link from 'next/link';
+import { figures as plates } from '@/data/figures';
+import { Wordmark } from './primitives/Wordmark';
+
 export function Cover() {
   const [index, select] = useState(0);
   const plate = plates[index];
@@ -21,7 +16,7 @@ export function Cover() {
     <Box as="section" aria-label="Introduction" className="wrap cover">
       <Box className="intro">
         <Box as="h1">
-          stanjhae<Box as="span">.</Box>
+          <Wordmark />
         </Box>
         <Box as="p" className="statement">
           I have no intention
@@ -50,7 +45,13 @@ export function Cover() {
         </Box>
         <Box className="caption" as="fieldset" aria-label="Cover artwork">
           <Box as="p" aria-live="polite" className="label">
-            Fig. 0{index + 1} <Box as="span" /> {plate.name}
+            <Link
+              href={{ pathname: '/figures', hash: plate.file }}
+              className="plate-link"
+              aria-label={'Fig. ' + plate.number + ' · ' + plate.name + ' — The Figures'}
+            >
+              Fig. {plate.number} <Box as="span" /> {plate.name}
+            </Link>
           </Box>
           <Box
             as="button"

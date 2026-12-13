@@ -27,11 +27,19 @@ The preview is [local](http://127.0.0.1:3187). Rebuild and restart after editing
 
 ## Updates and archives
 
-Add dated updates to `src/data/notes.ts` and revise the dated introduction in `src/app/now/page.tsx` when the focus changes. The timeline and filterable feed update from the same catalogue. Earlier project notes in `src/data/project-archive.ts` draw their titles and dates from the existing career records. Series essays link directly to the first URL in their `links` array and appear in publication order. Public Medium archive notes live in `src/data/writing.ts`. To replace a reading note with an approved local original, provide the complete body, remove the original flag and preserve the source as an external link. Keep the slug stable.
+Add dated updates to `src/data/notes.ts` and revise the dated introduction in `src/app/now/page.tsx` when the focus changes. The timeline and filterable feed update from the same catalogue. Earlier project notes in `src/data/project-archive.ts` draw their titles and dates from the existing career records. Series entries appear in publication order. External essays link to their first URL. Full essays open locally, with distribution links below the body. Public Medium archive notes live in `src/data/writing.ts`. To replace a reading note with an approved local original, provide the complete body, remove the original flag and preserve the source as an external link. Keep the slug stable.
+
+## Studio sections
+
+- Put finished local essays in the typed `originals` list in `src/data/essays.ts`. Set the slug, publication date, title, description, tags and a non-empty body. Set `series` to `nature` for On the Nature of Things. The builder adds the byline, reading estimate, section, type and publication settings. Entries here are public. Keep drafts outside Git. The first essay remains on Medium by request.
+- Add short pieces to `src/data/fragments.ts`. Use the notebook date for `published`, the thought itself for `description` and its source as the first related ID. Other related IDs can link across subjects. The notebook, feed, timeline, discovery and RSS use the same public records.
+- Add the next numbered WebP collage in `public/art` and its title, alt text, note and destination to `src/data/figures.ts`. Use a stable file stem to keep deep links working. The cover and Figures page share this list. The standalone, outlined SVG signatures are in `public/brand`. Use the paper variants on dark backgrounds.
+- Edit the six subjects in `src/data/interests.ts` to change The Mind. Neighbouring subjects share work. The map only receives public titles and paths.
+- On The Unfinished, The Graveyard appears only when a public project has an explicit `retirement.reason`. Use a confirmed explanation from the owner. Past roles and prototypes alone never trigger inclusion.
 
 ## Sound previews
 
-Add only authorised, pre-cut 25–30 second MP3 clips in `public/audio/`. The full file is publicly downloadable. Add matching English WebVTT captions beside each clip using the same basename and the `.vtt` extension. Rebuild to reveal each player.
+Add only authorised, pre-cut 25–30 second MP3 clips in `public/audio/`. The full file is publicly downloadable. Add matching English WebVTT captions beside each clip using the same basename and the `.vtt` extension. Rebuild to reveal each play button. One native audio player stays mounted during Next.js navigation. Full document loads and external links end playback. No player mounts until audio is available.
 
 - `food-for-thought.mp3` and `coming-out.mp3` appear on the Stanjhae Music card.
 - `what-i-meant.mp3` appears with RAVEVAR in the In the works section.

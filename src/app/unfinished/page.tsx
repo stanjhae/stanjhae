@@ -14,9 +14,10 @@ const questions = [
     id: 'nature',
     question: 'Which of the things we take for granted would survive a second look?',
   },
-  { id: 'ravevar', question: 'What would I want from a record label if I were its first artist?' },
+  { id: 'ravevar', question: catalogue.find((entry) => entry.id === 'first-artist')?.description },
 ];
 export default function Unfinished() {
+  const retired = catalogue.filter((entry) => entry.retirement?.reason.trim());
   return (
     <Box className="wrap inner">
       <Head
@@ -27,7 +28,8 @@ export default function Unfinished() {
       {questions.map(({ id, question }, i) => {
         const entry = catalogue.find((item) => item.id === id);
         return (
-          entry && (
+          entry &&
+          question && (
             <Link href={href(entry)} key={id} className="question">
               <Box as="span" className="label">
                 0{i + 1} / {entry.title}
@@ -40,6 +42,27 @@ export default function Unfinished() {
           )
         );
       })}
+      {retired.length > 0 && (
+        <Box as="section" id="graveyard" className="archive-notes">
+          <Box as="h2" className="label accent">
+            The Graveyard
+          </Box>
+          {retired.map((entry) => (
+            <Link key={entry.id} href={href(entry)} className="archive-item">
+              <Box as="span" className="label">
+                {entry.tags[0]}
+              </Box>
+              <Box>
+                <Box as="h3">{entry.title}</Box>
+                <Box as="p">{entry.retirement?.reason}</Box>
+              </Box>
+              <Box as="span" aria-hidden="true">
+                ↗
+              </Box>
+            </Link>
+          ))}
+        </Box>
+      )}
     </Box>
   );
 }

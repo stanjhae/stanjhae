@@ -12,7 +12,9 @@ import {
   type Entry,
   type Block,
 } from '@/data/catalogue';
-import { navigation } from '@/data/navigation';
+import { readingTime } from '@/data/essays';
+import { identity } from '@/data/identity';
+import { pages } from '@/data/navigation';
 import { Box } from '@/components/primitives/Box';
 import { Icon } from '@/components/primitives/Icon';
 import { Release } from '@/components/primitives/Release';
@@ -68,18 +70,24 @@ function Intro({ entry }: { entry: Entry }) {
       <Box as="p" className="standfirst">
         {entry.description}
       </Box>
-      {entry.type === 'series' && <SeriesEssays series={entry.id} />}
-      {entry.links?.map((link) => (
-        <Box as="a" className="action" key={link.url} href={link.url}>
-          {link.label} <Icon path={mdiArrowTopRight} />
+      {entry.type === 'essay' && !entry.original && entry.body?.length ? (
+        <Box as="p" className="byline">
+          By {identity.name} · {readingTime({ body: entry.body })} min read
         </Box>
-      ))}
+      ) : null}
+      {entry.type === 'series' && <SeriesEssays series={entry.id} />}
+      {!(entry.type === 'essay' && entry.body?.length) &&
+        entry.links?.map((link) => (
+          <Box as="a" className="action" key={link.url} href={link.url}>
+            {link.label} <Icon path={mdiArrowTopRight} />
+          </Box>
+        ))}
     </Box>
   );
 }
 export default async function Detail({ params }: Props) {
   const entry = await lookup({ params });
-  const parent = navigation.find((nav) => nav.href === '/' + entry.section)!;
+  const parent = pages.find((nav) => nav.href === '/' + entry.section)!;
   const illustrated = !!entry.presentation?.poster || !!entry.media;
   return (
     <Box className="wrap inner detail">
@@ -100,7 +108,7 @@ export default async function Detail({ params }: Props) {
             </Box>
           )}
         </Box>
-        {entry.release && <Release release={entry.release} />}
+        {entry.release && <Release title={entry.title} release={entry.release} />}
         <Box className={cn('reading', { drop: entry.presentation?.dropCap })}>
           {entry.original && (
             <Box as="p" className="reading-label label">
@@ -110,6 +118,13 @@ export default async function Detail({ params }: Props) {
           {entry.body?.map((block, i) => (
             <Paragraph key={i} block={block} />
           ))}
+          {entry.type === 'essay' && entry.body?.length
+            ? entry.links?.map((link) => (
+                <Box as="a" className="action" href={link.url} key={link.url}>
+                  {link.label} <Icon path={mdiArrowTopRight} />
+                </Box>
+              ))
+            : null}
           {entry.original && (
             <Box as="a" className="action" href={entry.original}>
               Read the original on Medium <Icon path={mdiArrowTopRight} />
@@ -127,6 +142,11 @@ export default async function Detail({ params }: Props) {
         title="Keep exploring"
         entries={connections({ entry }).filter((item) => item.series !== entry.id)}
       />
+      <Box className="actions">
+        <Box as="a" href="/rabbit-hole" className="action">
+          Down the Rabbit Hole <Icon path={mdiArrowTopRight} />
+        </Box>
+      </Box>
     </Box>
   );
 }

@@ -52,10 +52,17 @@ export function SeriesEssays({ series }: { series: string }) {
     .filter((item) => item.series === series && item.type === 'essay')
     .sort((a, b) => (a.published ?? '').localeCompare(b.published ?? ''));
   return essays.map((essay, index) => (
-    <Box as="a" className="series-essay" key={essay.id} href={essay.links?.[0]?.url ?? href(essay)}>
+    <Box
+      as="a"
+      className="series-essay"
+      key={essay.id}
+      href={essay.body?.length ? href(essay) : (essay.links?.[0]?.url ?? href(essay))}
+    >
       <Box as="span" className="label accent">
         Essay {String(index + 1).padStart(2, '0')} ·{' '}
-        {essay.links?.[0]?.label ?? dateLabel({ date: essay.published })}
+        {essay.body?.length
+          ? 'Read here'
+          : (essay.links?.[0]?.label ?? dateLabel({ date: essay.published }))}
       </Box>
       <Box as="span">
         {essay.title} <Icon path={mdiArrowTopRight} />
