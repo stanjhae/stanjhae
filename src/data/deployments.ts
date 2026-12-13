@@ -20,15 +20,15 @@ export const deployments: Deployment[] = [
     employmentType: 'Full-time',
     location: 'Dubai, UAE',
     start: { year: 2025, month: 12 },
-    end: null,
-    status: 'active',
+    end: { year: 2026, month: 12, day: 1 },
+    status: 'shipped',
     summary:
-      'Lead technology strategy and hands-on execution for a consumer platform serving approximately 400,000 monthly active users.\n\nCoverage across mobile, backend APIs, platform infrastructure and Web3.',
+      'Led technology strategy and delivery for a consumer platform serving approximately 400,000 monthly active users.\n\nCoverage across mobile, backend APIs, platform infrastructure and Web3.',
     highlights: [
-      'Own architecture across React Native + encrypted Realm, NestJS APIs, Bull workers, MongoDB/Redis, wallet flows and upgradeable Solidity contracts.',
-      'Run the production delivery path across AWS EKS backend workloads and Fastlane releases to TestFlight, Google Play and Huawei.',
-      'Translate product, GTM, compliance, security and partner requirements into deployable technical solutions; coordinate six active third-party partnerships and integrations.',
-      'Lead engineering operations end-to-end across roadmap, technical reviews, engineer onboarding, outsourced teams and production delivery while remaining hands-on in implementation and debugging.',
+      'Owned architecture across React Native + encrypted Realm, NestJS APIs, Bull workers, MongoDB/Redis, wallet flows and upgradeable Solidity contracts.',
+      'Managed production releases across AWS EKS backend workloads and Fastlane releases to TestFlight, Google Play and Huawei.',
+      'Translated product, GTM, compliance, security and partner requirements into deployable technical solutions. Coordinated six third-party partnerships and integrations.',
+      'Led engineering operations end-to-end across roadmap, technical reviews, engineer onboarding, outsourced teams and production delivery while remaining hands-on in implementation and debugging.',
     ],
     stack: [
       'Solidity',

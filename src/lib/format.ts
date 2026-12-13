@@ -7,7 +7,7 @@
  */
 
 /**
- * A point on the calendar at month precision.
+ * A point on the calendar with optional month and day precision.
  *
  * `month` is 1-indexed (1 = January) and optional: the CV states some periods
  * at year precision only (Hiitown, "2022 - Present"), and inventing a month
@@ -17,6 +17,7 @@
 export interface MonthStamp {
   year: number;
   month?: number;
+  day?: number;
 }
 
 const MONTH_LABELS = [
@@ -46,7 +47,8 @@ export function formatMonthStamp({
   uppercase?: boolean;
 }): string {
   const monthLabel = stamp.month === undefined ? undefined : MONTH_LABELS[stamp.month - 1];
-  const text = monthLabel === undefined ? `${stamp.year}` : `${monthLabel} ${stamp.year}`;
+  const monthAndYear = monthLabel === undefined ? `${stamp.year}` : `${monthLabel} ${stamp.year}`;
+  const text = stamp.day && monthLabel ? `${stamp.day} ${monthAndYear}` : monthAndYear;
   return uppercase ? text.toUpperCase() : text;
 }
 

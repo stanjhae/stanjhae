@@ -1,3 +1,4 @@
+import { formatDateRange } from '@/lib/format';
 import { describe, expect, it } from 'vitest';
 
 import { allDeployments, DEPLOYMENT_COUNT, deployments, sortCareerLedger } from './deployments';
@@ -5,17 +6,16 @@ import { allDeployments, DEPLOYMENT_COUNT, deployments, sortCareerLedger } from 
 describe('sortCareerLedger', () => {
   const ledger = sortCareerLedger({ deployments: allDeployments });
 
-  it('shows the current primary role at the top of the professional history', () => {
-    expect(ledger[0]?.id).toBe('oxygean-cto');
-    expect(ledger[0]?.kind).toBe('primary');
-    expect(ledger[0]?.status).toBe('active');
+  it('preserves the confirmed end of the OXygean role', () => {
+    const role = ledger.find((item) => item.id === 'oxygean-cto')!;
+    expect(role.status).toBe('shipped');
+    expect(formatDateRange(role)).toBe('Dec 2025 — 1 Dec 2026');
+    expect(ledger[0]?.id).toBe('ohms-founding');
   });
-
   it('keeps remaining entries newest-first so ventures sit beside salaried work', () => {
-    expect(ledger[1]?.id).toBe('ohms-founding');
     expect(ledger.map((entry) => entry.id)).toEqual([
-      'oxygean-cto',
       'ohms-founding',
+      'oxygean-cto',
       'wealthview-cto-consultant',
       'voizzit-technical-lead',
       'cashew-senior-frontend',

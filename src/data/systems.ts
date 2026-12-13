@@ -28,9 +28,9 @@ export const systems: SystemBuild[] = [
     tier: 'flagship',
     status: 'operational',
     date: null,
-    period: { start: { year: 2025, month: 12 }, end: null },
+    period: { start: { year: 2025, month: 12 }, end: {year:2026,month:12,day:1} },
     description:
-      'The earn network I run as CTO — ~400,000 monthly active users.\n\nParticipants complete short jobs and referrals for OXIT, then activate OXME on-chain after KYC; businesses pay those participants through the same rail.\n\nReact Native with encrypted Realm, NestJS API and Bull worker, admin console, OXME Factory checkout (Privy / MoonPay), and UUPS Solidity on Base with Safe treasury ops.',
+      'The platform served approximately 400,000 monthly active users during my time as CTO.\n\nParticipants complete short jobs and referrals for OXIT, then activate OXME on-chain after KYC; businesses pay those participants through the same rail.\n\nReact Native with encrypted Realm, NestJS API and Bull worker, admin console, OXME Factory checkout (Privy / MoonPay), and UUPS Solidity on Base with Safe treasury ops.',
     stack: [
       'React Native',
       'Realm',
