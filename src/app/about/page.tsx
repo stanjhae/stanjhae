@@ -20,19 +20,30 @@ export default function About() {
         <Box className="reading">
           <Box as="p">I’m {identity.name}. I go by stanjhae.</Box>
           <Box as="p">
-            I’ve spent over a decade building software. These days I’m interested in what happens
-            after I build something. Who uses it? Will they pay for it? Do I still want to be
-            running it ten years from now?
+            In 2020 I wrote a <Link href="/words/a-satirical-economy">satire about money</Link>. A
+            couple of months later I was explaining how to buy land on a planet that didn’t exist. I
+            was quite serious the second time.
           </Box>
           <Box as="p">
-            Sometimes that leads to a business like <Link href="/ventures/hiitown">Hiitown</Link>.
-            Sometimes it leads to an auction for{' '}
-            <Link href="/ventures/last-word">the last word</Link>.
+            I keep coming back to the things people agree to believe in. A border. A currency. The
+            idea that winning an argument means getting{' '}
+            <Link href="/ventures/last-word">the last word</Link>. I put that last one up for
+            auction.
           </Box>
           <Box as="p">
-            I also make music, write about human nature and think about fictional worlds. I’m giving
-            all of those things a place to live here.
+            Then there’s <Link href="/ventures/hiitown">Hiitown</Link>. Somebody has bought a
+            ticket. There’s a queue behind them. The person at the door needs to know if it’s valid.
+            I love how little room that leaves for philosophy.
           </Box>
+          <Box as="p">
+            I’ve spent over a decade writing software, and I still want to make music, write essays
+            and invent characters who have problems I’ve never had. Sometimes I want a single
+            answer. Sometimes I want to spend all afternoon finding a better question.
+          </Box>
+          <Box as="p">That’s about as close as I can get to a biography for now.</Box>
+          <Link className="action" href="/timeline">
+            Follow the thread through the years →
+          </Link>
           <Link className="action" href="/cv">
             Professional history →
           </Link>

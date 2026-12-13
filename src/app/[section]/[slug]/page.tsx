@@ -101,9 +101,19 @@ export default async function Detail({ params }: Props) {
         </Box>
         {entry.release && <Release release={entry.release} />}
         <Box className={cn('reading', { drop: entry.presentation?.dropCap })}>
+          {entry.original && (
+            <Box as="p" className="reading-label label">
+              Archive note · {entry.tags[0]}
+            </Box>
+          )}
           {entry.body?.map((block, i) => (
             <Paragraph key={i} block={block} />
           ))}
+          {entry.original && (
+            <Box as="a" className="action" href={entry.original}>
+              Read the original on Medium <Icon path={mdiArrowTopRight} />
+            </Box>
+          )}
         </Box>
         <Box className="entry-tools">
           <Box as="p" className="label">

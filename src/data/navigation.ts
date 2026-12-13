@@ -6,4 +6,9 @@ export const navigation = [
   { href: '/now', title: 'Things I’m Doing' },
   { href: '/about', title: 'Who I Am' },
 ] as const;
-export const pages = [...navigation, { href: '/cv', title: 'Professional history' }] as const;
+export const pages = [
+  ...navigation,
+  { href: '/unfinished', title: 'The Unfinished' },
+  { href: '/timeline', title: 'The Timeline' },
+  { href: '/cv', title: 'Professional history' },
+] as const;

@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { mdiArrowRight, mdiArrowBottomRight, mdiRss } from '@mdi/js';
+import { mdiArrowRight, mdiArrowBottomRight } from '@mdi/js';
 import { Box } from '@/components/primitives/Box';
 import { Icon } from '@/components/primitives/Icon';
 import { Cover } from '@/components/Cover';
 import { Selection } from '@/components/Selection';
 import { Feed } from '@/components/Feed';
-import { Copy } from '@/components/Controls';
+import { Follow } from '@/components/Follow';
+
 import { dateLabel, href, lately, kinds, when } from '@/data/catalogue';
 import { meta } from '@/lib/metadata';
 
@@ -62,23 +63,7 @@ export default function Index() {
           </Box>
         </Box>
       </Box>
-      <Box as="section" className="follow wrap pad">
-        <Box as="h2">
-          Follow the <Box as="em">evolution.</Box>
-        </Box>
-        <Box>
-          <Box as="p">
-            One feed for everything I put out. Add it to your RSS reader and catch up whenever you
-            like.
-          </Box>
-          <Box className="actions">
-            <Box as="a" href="/rss.xml" className="action">
-              <Icon path={mdiRss} /> Open feed
-            </Box>
-            <Copy path="/rss.xml" label="Copy feed URL" />
-          </Box>
-        </Box>
-      </Box>
+      <Follow />
     </>
   );
 }

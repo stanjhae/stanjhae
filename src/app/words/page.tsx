@@ -4,7 +4,7 @@ import { Box } from '@/components/primitives/Box';
 import { Icon } from '@/components/primitives/Icon';
 import { Poster } from '@/components/primitives/Poster';
 import { Head, Entries } from '@/components/Editorial';
-import { catalogue, href, when } from '@/data/catalogue';
+import { catalogue, href, when, dateLabel } from '@/data/catalogue';
 import { identity } from '@/data/identity';
 import { meta } from '@/lib/metadata';
 export const metadata = meta({
@@ -42,9 +42,31 @@ export default function Words() {
             </Box>
           </Link>
         ))}
-      <Entries title="From the archive" entries={words.filter((e) => e.type !== 'series')} />
+      <Entries
+        title="Recent writing"
+        entries={words.filter((e) => e.type !== 'series' && !e.original)}
+      />
+      <Box as="section" className="archive-notes">
+        <Box as="h2" className="label accent">
+          From the archive
+        </Box>
+        {words
+          .filter((w) => w.original)
+          .map((w) => (
+            <Link href={href(w)} key={w.id} className="archive-item">
+              <Box as="span" className="label">
+                {dateLabel({ date: w.published })}
+              </Box>
+              <Box>
+                <Box as="h3">{w.title}</Box>
+                <Box as="p">{w.description}</Box>
+              </Box>
+              <Icon path={mdiArrowTopRight} />
+            </Link>
+          ))}
+      </Box>
       <Box as="a" className="action" href={identity.medium}>
-        More on Medium <Icon path={mdiArrowTopRight} />
+        Stanjhae Writes on Medium <Icon path={mdiArrowTopRight} />
       </Box>
     </Box>
   );

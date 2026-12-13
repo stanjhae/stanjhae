@@ -1208,3 +1208,136 @@ summary:hover {
     display: none;
   }
 }
+
+/* Published notes, dated events and work in progress */
+.archive-notes {
+  margin: clamp(3rem, 6vw, 8rem) 0 2rem;
+}
+.archive-notes > h2 {
+  margin-bottom: 2em;
+}
+.archive-item,
+.question {
+  display: grid;
+  grid-template-columns: 17% 1fr 1.5em;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3vw, 4rem) 0;
+  border-top: 1px solid var(--rule);
+  align-items: baseline;
+}
+.archive-item:last-child,
+.question:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.archive-item h3,
+.question h2 {
+  font: 430 clamp(1.7rem, 3.1vw, 4rem)/1.04 var(--serif);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.archive-item p {
+  margin-top: 0.65em;
+  max-width: 58ch;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.archive-item svg,
+.archive-item > span:last-child,
+.question > span:last-child {
+  font-size: 1.45em;
+}
+.question {
+  grid-template-columns: 25% 1fr 2em;
+  gap: 2rem;
+  padding: 5vw 0;
+}
+.question h2 {
+  font-size: clamp(2.1rem, 4.1vw, 5rem);
+}
+.question > span:first-child {
+  color: var(--signal);
+}
+.reading .reading-label {
+  color: var(--signal);
+}
+.reading .action {
+  display: inline-flex;
+}
+.now-note h2 {
+  margin-bottom: 0.65em;
+}
+.years {
+  display: flex;
+  gap: 1.4em;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--rule);
+  padding-block: 0.7em;
+}
+.years a {
+  padding: 0.45em 0;
+  font-weight: 550;
+}
+.timeline .entries > h2 {
+  font: 500 clamp(2.7rem, 5vw, 6rem)/1 var(--serif);
+  margin-bottom: 0.4em;
+  letter-spacing: -0.04em;
+}
+.timeline > div {
+  scroll-margin-top: 1.5em;
+}
+.follow h2 + p {
+  margin-top: 1em;
+}
+.join {
+  background: var(--ink);
+  color: var(--surface);
+  display: inline-flex;
+  gap: 1.35em;
+  align-items: center;
+  padding: 0.85em 1.25em;
+  font-weight: 540;
+}
+.join:hover {
+  background: var(--signal);
+  color: var(--surface);
+}
+.join + p {
+  color: var(--muted);
+  font-size: 0.88em;
+  margin-top: 1.1em;
+}
+.follow .actions {
+  margin-top: 0.95em;
+}
+footer nav {
+  flex-wrap: wrap;
+}
+@media (max-width: 740px) {
+  .archive-item,
+  .question {
+    grid-template-columns: 1fr 1.25em;
+    gap: 1em 0.8em;
+    padding-block: 1.8rem;
+  }
+  .archive-item > span:first-child,
+  .question > span:first-child {
+    grid-column: 1/-1;
+  }
+  .archive-item svg,
+  .archive-item > span:last-child,
+  .question > span:last-child {
+    font-size: 1.22em;
+  }
+  .years {
+    gap: 0.9em 1.3em;
+  }
+  .question h2 {
+    font-size: clamp(1.8rem, 8vw, 3rem);
+  }
+  .filters {
+    row-gap: 0.5rem;
+  }
+  .follow h2 + p {
+    margin-top: 1.2rem;
+  }
+}

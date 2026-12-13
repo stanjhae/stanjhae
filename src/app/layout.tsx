@@ -55,10 +55,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </div>
               <nav aria-label="Footer">
                 <Link href="/about#contact">Get in touch</Link>
+                <Link href="/timeline">Timeline</Link>
+                <Link href="/unfinished">The Unfinished</Link>
                 <Link href="/cv">Professional history</Link>
-                <Link href="/rss.xml" prefetch={false} download="stanjhae.xml">
-                  RSS
-                </Link>
+                <Link href="/#follow">Follow</Link>
                 <ThemeSwitch />
                 <a href="#top">
                   Back to top <Icon path={mdiArrowUp} />

@@ -25,13 +25,17 @@ The preview is [local](http://127.0.0.1:3187). Rebuild and restart after editing
 5. For a music entry, set the section to sound, type to music and add `release` with the format, credits and date as known. Use local audio plus a WebVTT captions file and language code. Only include authorised lyrics. Put streaming links in `links`.
 6. After approval, set status to published and visibility to public. Run the checks above and review both the entry and the generated feed. Never change an established slug without a redirect.
 
+## Updates and archives
+
+Add dated updates to `src/data/notes.ts` and revise the dated introduction in `src/app/now/page.tsx` when the focus changes. The timeline and filterable feed update from the same catalogue. Earlier project notes in `src/data/project-archive.ts` draw their titles and dates from the existing career records. Public Medium notes live in `src/data/writing.ts`. To replace a reading note with an approved local original, provide the complete body, remove the original flag and preserve the source as an external link. Keep the slug stable.
+
 ## Structure
 
 - [Navigation](src/data/navigation.ts) defines the six top-level links and the CV. The [shared entry route](src/app/%5Bsection%5D/%5Bslug%5D/page.tsx) builds public and unlisted records. Future sections can extend the Section type and navigation alongside their index page.
 - [Career records](src/data/deployments.ts), [ventures](src/data/ventures.ts), [skills](src/data/arsenal.ts), [builds](src/data/systems.ts) and [education](src/data/education.ts) feed the printable CV. Keep the original precision of role dates.
 - [Global CSS](src/app/globals.css) holds paper and dark theme tokens, responsive layout, print and reduced motion rules. Use Box for semantic layout, Icon for MDI glyphs and the primitives directory for editorial art and native controls.
 - [Next configuration](next.config.ts) keeps legacy redirects and security headers. The canonical origin defaults to www.stanjhae.com. NEXT_PUBLIC_SITE_URL can override it. Vercel previews remain noindex. GOOGLE_SITE_VERIFICATION remains optional.
-- RSS is the single subscription channel. The contact action validates fields and produces a mailto link. It never sends or stores the draft.
+- RSS covers every public item. Email signup defaults to a manual mailto request. The reader must send the draft. Honour signups and unsubscribe replies manually. For hosted signup, set NEWSLETTER_SIGNUP_URL to an HTTPS subscription page before building. The contact action validates fields and produces a mailto link. It never sends or stores the draft.
 - Analytics are off. Setting COUNT_SECTIONS=1 at build time and runtime enables first-party section counts in server logs. The application logs a fixed event and a top-level section, with no query strings, entry slugs or visitor IDs. It respects DNT and GPC. Check the host's own logging policy separately before enabling it.
 
 See [implementation and QA](IMPLEMENTATION.md) and [asset and content requirements](ASSETS.md).

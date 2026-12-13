@@ -7,6 +7,7 @@ import { Box } from './primitives/Box';
 import { Icon } from './primitives/Icon';
 type Row = { url: Route; title: string; date: string; label: string };
 export function Feed({ rows }: { rows: Row[] }) {
+  const [expanded, expand] = useState(false);
   const [filter, set] = useState('All');
   const categories = ['All', ...new Set(rows.map((row) => row.label))];
   const visible = rows.filter((row) => filter === 'All' || filter === row.label);
@@ -21,7 +22,15 @@ export function Feed({ rows }: { rows: Row[] }) {
         </Box>
         <Box as="fieldset" aria-label="Filter activity" className="filters">
           {categories.map((label) => (
-            <Box key={label} as="button" onClick={() => set(label)} aria-pressed={label === filter}>
+            <Box
+              key={label}
+              as="button"
+              onClick={() => {
+                set(label);
+                expand(false);
+              }}
+              aria-pressed={label === filter}
+            >
               {label}
             </Box>
           ))}
@@ -30,7 +39,7 @@ export function Feed({ rows }: { rows: Row[] }) {
       <Box aria-live="polite" className="sr-only">
         {visible.length} entries
       </Box>
-      {visible.map((row) => (
+      {visible.slice(0, expanded ? undefined : 6).map((row) => (
         <Link href={row.url} key={row.url} className="feed-line">
           <Box as="span" className="label">
             {row.date}
@@ -42,6 +51,21 @@ export function Feed({ rows }: { rows: Row[] }) {
           <Icon path={mdiArrowTopRight} />
         </Link>
       ))}
+      <Box className="actions">
+        {visible.length > 6 && (
+          <Box
+            as="button"
+            aria-expanded={expanded}
+            className="action"
+            onClick={() => expand(!expanded)}
+          >
+            {expanded ? 'Show fewer' : 'Show all ' + visible.length + ' entries'}
+          </Box>
+        )}
+        <Link href="/timeline" className="action">
+          The Timeline →
+        </Link>
+      </Box>
     </Box>
   );
 }

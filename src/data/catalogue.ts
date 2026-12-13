@@ -1,3 +1,6 @@
+import { projectArchive } from './project-archive';
+import { notes } from './notes';
+import { writing } from './writing';
 import type { Route } from 'next';
 
 export const kinds = {
@@ -27,13 +30,20 @@ export type Entry = {
   type: Kind;
   status: 'draft' | 'published' | 'archived';
   visibility: 'public' | 'unlisted' | 'private';
+  original?: string;
   published?: string;
   updated?: string;
   // Event dates can have less precision than publication dates.
   activity?: string;
   stage?: 'Active' | 'Emerging' | 'Prototype' | 'Concept' | 'Released' | 'Past';
   role?:
-    'Founder' | 'Co-founder' | 'Contributor' | 'Founding engineer' | 'Creator' | 'Collaborator';
+    | 'Founder'
+    | 'Co-founder'
+    | 'Contributor'
+    | 'Founding engineer'
+    | 'Creator'
+    | 'Collaborator'
+    | 'Adviser';
   tags: string[];
   topics?: string[];
   related?: string[];
@@ -58,6 +68,9 @@ export type Entry = {
 
 const appStore = 'https://apps.apple.com/us/app/hiitown/id1540507642';
 const records: Entry[] = [
+  ...notes,
+  ...projectArchive,
+  ...writing,
   // Hold these names out of all public surfaces until there is a confirmed role and description.
   {
     id: 'playdate',
@@ -88,16 +101,21 @@ const records: Entry[] = [
     type: 'venture',
     title: 'Hiitown',
     description:
-      'A night out in The Gambia, from finding the gig to getting through the door. And something to eat afterwards.',
+      'From The Gambia to Liberia, a place to find a gig, get through the door and decide where to eat afterwards.',
     status: 'published',
     visibility: 'public',
     role: 'Founder',
+    activity: '2022',
+    updated: '2026-12-13',
     stage: 'Active',
     tags: ['Local commerce', 'Events', 'Africa'],
-    related: ['squad', 'food', 'hour'],
+    related: ['squad', 'food', 'trippa', 'hour'],
     featured: 1,
     presentation: { poster: 'ticket' },
-    links: [{ label: 'Explore Hiitown', url: 'https://hiitown.com/gambia' }],
+    links: [
+      { label: 'Hiitown in The Gambia', url: 'https://hiitown.com/gambia' },
+      { label: 'Hiitown in Liberia', url: 'https://hiitown.com/liberia' },
+    ],
     body: [
       'I founded Hiitown in 2022. It brings together some very ordinary decisions. Where are we going? Who’s coming? Has anybody eaten?',
       { heading: 'One ticket, two sides' },
@@ -105,6 +123,8 @@ const records: Entry[] = [
       'I built the path between them. You can pay online, receive a ticket on WhatsApp or keep it in Apple Wallet. At the venue, the organiser scans a QR code. Hiitown has handled more than 15,000 tickets across over 100 events.',
       { heading: 'Beyond the venue' },
       'A restaurant has a different problem. The menu changes, the kitchen needs to know when to start, and somebody has to get the food to the right door. Hiitown connects the menu, order and delivery. Local shops can put their stock in front of the same people looking for a place to go.',
+      { heading: 'A second country' },
+      'Hiitown has expanded into Liberia. You can look for an event in Monrovia or somewhere to eat in Paynesville. The local businesses that put up a menu or list a show decide what’s on the map.',
       { heading: 'Under the counter' },
       'The same business stretches into dispatch for rides, parcels and errands. I built shared payment and account services, courier tracking and a way for partners to run independently branded products on the same infrastructure.',
     ],
@@ -212,47 +232,6 @@ const records: Entry[] = [
     tags: ['Philosophy'],
     presentation: { poster: 'book' },
     related: ['economy'],
-  },
-  {
-    id: 'economy',
-    slug: 'a-satirical-economy',
-    section: 'words',
-    type: 'essay',
-    title: 'A Satirical Economy. Penipsode One.',
-    description:
-      'A satire about the dollar, the first trillionaire and a future in which consciousness might be transferable.',
-    status: 'published',
-    visibility: 'public',
-    published: '2020-10-30',
-    tags: ['Satire', 'Economics'],
-    related: ['earth', 'hour'],
-    body: [{ quote: 'Imagine the dollar survives. Who would the survivors be?' }],
-    links: [
-      {
-        label: 'Read the essay on Medium',
-        url: 'https://stanjhae.medium.com/a-satirical-economy-penipsode-one-cf3c6c875e07',
-      },
-    ],
-  },
-  {
-    id: 'earth',
-    slug: 'earth-2',
-    section: 'words',
-    type: 'essay',
-    title: 'All You Need To Know About Earth 2.io',
-    description:
-      'A look back at the early days of Earth 2, where a second copy of the planet went up for sale one tile at a time.',
-    status: 'published',
-    visibility: 'public',
-    published: '2021-01-02',
-    tags: ['Virtual worlds'],
-    related: ['hour', 'economy'],
-    links: [
-      {
-        label: 'Read the archive on Medium',
-        url: 'https://medium.com/welcometoearth2/happy-new-year-and-happy-new-earth-2-5f6105d4df1e',
-      },
-    ],
   },
   {
     id: 'ravevar',

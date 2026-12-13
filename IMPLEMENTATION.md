@@ -22,3 +22,11 @@
 | Performance sample | One local unthrottled 1366 × 768 Chrome load with default motion. About 565 KiB transferred, 38 KB cover image, 0 third-party requests, 564 ms largest contentful paint and 0 observed layout shift. Field performance depends on the production host, network and device. |
 
 The first dev screenshot harness changed image loading attributes before hydration. The final run scrolls images into view without mutating attributes. No browser errors were logged on the production run.
+
+## Content pass following launch feedback, 13 December 2026
+
+- Confirmed the OXygean end date with the owner. Updated both the CV and the product description. Added Hiitown’s verified Liberia presence without assigning an unverified launch date.
+- Added eight earlier projects, all six public Medium stories as reading notes with source links, two dated updates, a personal biography, The Unfinished and The Timeline. Skipped music changes by request. No projects have been labelled abandoned without confirmation.
+- Email requests use a pre-addressed draft pending a hosted signup provider. The site does not store email addresses or automate list management.
+- Production build, lint, type checks and 27 tests passed. Local Chrome checked all 35 public URLs at desktop, tablet and mobile widths, canonicals, filtering, email request parameters, feed copy, navigation, related discovery, legacy redirects, contact draft and theme switching. No automated axe WCAG 2.0/2.1 A or AA violations on the 35 desktop pages or the additional mobile dark-theme sample. RSS and sitemap parse as XML.
+- Deployment target is the existing Vercel project, with approval to deploy the tested second pass. GitHub main remains unchanged.

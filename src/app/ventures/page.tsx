@@ -1,7 +1,8 @@
 import { Box } from '@/components/primitives/Box';
 import { Entries, Head } from '@/components/Editorial';
 import { Selection } from '@/components/Selection';
-import { catalogue } from '@/data/catalogue';
+import Link from 'next/link';
+import { catalogue, lately } from '@/data/catalogue';
 import { meta } from '@/lib/metadata';
 export const metadata = meta({
   title: 'Things I Make',
@@ -18,9 +19,25 @@ export default function Make() {
       />
       <Selection />
       <Entries
-        title="More projects & experiments"
-        entries={catalogue.filter((e) => e.section === 'ventures' && !e.featured)}
+        title="More to explore"
+        entries={catalogue.filter(
+          (e) =>
+            e.section === 'ventures' &&
+            !e.featured &&
+            !['Past', 'Prototype'].includes(e.stage ?? ''),
+        )}
       />
+      <Entries
+        title="Prototypes"
+        entries={lately.filter((e) => e.section === 'ventures' && e.stage === 'Prototype')}
+      />
+      <Entries
+        title="Past contributions & advisory work"
+        entries={lately.filter((e) => e.section === 'ventures' && e.stage === 'Past')}
+      />
+      <Link href="/unfinished" className="action">
+        See what’s still taking shape →
+      </Link>
     </Box>
   );
 }

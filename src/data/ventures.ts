@@ -61,12 +61,12 @@ export const ventures: Deployment[] = [
     company: 'Hiitown',
     role: 'Founding Engineer',
     employmentType: null,
-    location: 'Remote / UAE & The Gambia',
+    location: 'Remote / UAE, The Gambia & Liberia',
     start: { year: 2022 },
     end: null,
     status: 'active',
     summary:
-      'Founded and built Hiitown from 0→1 across events, logistics and white-label products; shipped 15,000+ tickets across 100+ events.',
+      'Founded Hiitown, now in The Gambia and Liberia. Built ticketing, logistics and white-label products and delivered more than 15,000 tickets across over 100 events.',
     highlights: [
       'Built ticketing and commerce flows across React Native, Next.js, Express/MongoDB and Cloud Run, including QR check-in, Apple Wallet passes, WhatsApp ticket delivery and Stripe/Paystack/ModemPay checkout.',
       'Built last-mile dispatch with Cloud Tasks and a multi-tenant Fastify platform on Cloud Run for independently branded partner apps, sharing auth, payments, content and backend services.',
