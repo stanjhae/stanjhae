@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { mdiArrowTopRight } from '@mdi/js';
-import { dateLabel, href, kinds, when, type Entry } from '@/data/catalogue';
+import { catalogue, dateLabel, href, kinds, when, type Entry } from '@/data/catalogue';
 import { Box } from './primitives/Box';
 import { Icon } from './primitives/Icon';
 
@@ -45,4 +45,21 @@ export function Entries({ entries, title }: { entries: Entry[]; title?: string }
       ))}
     </Box>
   );
+}
+
+export function SeriesEssays({ series }: { series: string }) {
+  const essays = catalogue
+    .filter((item) => item.series === series && item.type === 'essay')
+    .sort((a, b) => (a.published ?? '').localeCompare(b.published ?? ''));
+  return essays.map((essay, index) => (
+    <Box as="a" className="series-essay" key={essay.id} href={essay.links?.[0]?.url ?? href(essay)}>
+      <Box as="span" className="label accent">
+        Essay {String(index + 1).padStart(2, '0')} ·{' '}
+        {essay.links?.[0]?.label ?? dateLabel({ date: essay.published })}
+      </Box>
+      <Box as="span">
+        {essay.title} <Icon path={mdiArrowTopRight} />
+      </Box>
+    </Box>
+  ));
 }

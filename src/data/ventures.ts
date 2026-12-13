@@ -6,34 +6,13 @@ import type { Deployment } from './types';
  * Same `Deployment` shape as primary experience so the deployments module can
  * render one merged timeline, distinguished by `kind`. These run concurrently
  * with salaried roles, so their release tags branch off the primary release
- * they overlap: Hiitown began during v2 (Track24), the Wealthview engagement
- * sat inside v4 (Voizzit IndiaFirst), OHMS sits inside v5 (OXygean CTO).
+ * they overlap: Hiitown began during v2 (Track24) and the Wealthview engagement
+ * sat inside v4 (Voizzit IndiaFirst).
  *
  * Hiitown is dated "2022 - Present" on the CV with no month, so its start
- * stamp carries year precision only. OHMS starts from the first commit on
- * the owned repo (July 2026).
+ * stamp carries year precision only.
  */
 export const ventures: Deployment[] = [
-  {
-    id: 'ohms-founding',
-    kind: 'venture',
-    release: 'v5.1.0-venture',
-    company: 'OHMS',
-    role: 'Founding Engineer',
-    employmentType: null,
-    location: 'Dubai, UAE',
-    start: { year: 2026, month: 7 },
-    end: null,
-    status: 'active',
-    summary:
-      'Building a verified-human dating product across mobile, web and admin.\n\nExpo + Next.js clients into a Fastify API on Cloud Run, with tRPC, Drizzle/Postgres via Supabase, Stream Chat and Stripe.',
-    highlights: [
-      'Shipping web, mobile and admin on Expo, Next.js and a Fastify API on Cloud Run.',
-      'Postgres via Supabase with Drizzle and tRPC; Stream Chat and Stripe on the product surface.',
-    ],
-    stack: ['Expo', 'Next.js', 'Fastify', 'tRPC', 'Drizzle', 'Supabase', 'Stream Chat', 'Stripe'],
-    systemIds: ['ohms'],
-  },
   {
     id: 'wealthview-cto-consultant',
     kind: 'advisory',

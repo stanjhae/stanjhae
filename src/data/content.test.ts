@@ -35,3 +35,13 @@ it('keeps unpublished projects outside all linked public work', () => {
     expect(entry.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   }
 });
+it('opens the series with a direct link and keeps archive notes separate', () => {
+  const series = catalogue.find((entry) => entry.id === 'nature')!;
+  const first = connections({ entry: series }).find((item) => item.series === series.id);
+  expect(first?.title).toBe('Everything Is Conditional on Love');
+  expect(first?.links?.[0]?.url).toBe(
+    'https://stanjhae.medium.com/everything-is-conditional-on-love-16ea0236e224',
+  );
+  expect(first?.original).toBeUndefined();
+  expect(lately).toContain(first);
+});

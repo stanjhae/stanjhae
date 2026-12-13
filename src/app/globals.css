@@ -1288,24 +1288,88 @@ summary:hover {
 .follow h2 + p {
   margin-top: 1em;
 }
+.series-essay {
+  display: grid;
+  gap: 0.45em;
+  border-top: 1px solid var(--rule);
+  margin-top: 1.5em;
+  padding-top: 1em;
+  width: fit-content;
+}
+.series-essay span:last-child {
+  font-size: clamp(20px, 1.65vw, 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.spotlight .action + .action,
+.series-essay + .action {
+  margin-top: 0.75rem;
+}
+.clip {
+  margin-top: 1.25em;
+  display: grid;
+  gap: 0.5em;
+  max-width: 26rem;
+}
+.clip audio {
+  width: 100%;
+  height: 40px;
+}
+.dark .clip audio {
+  color-scheme: dark;
+}
+.signup {
+  display: flex;
+  gap: 0.6rem;
+}
+.signup input[type='email'] {
+  min-width: 0;
+  width: 100%;
+  border-bottom: 1px solid;
+}
+.signup input::placeholder {
+  color: var(--muted);
+}
 .join {
   background: var(--ink);
   color: var(--surface);
-  display: inline-flex;
-  gap: 1.35em;
-  align-items: center;
-  padding: 0.85em 1.25em;
+  padding: 0.8em 1.05em;
   font-weight: 540;
 }
 .join:hover {
   background: var(--signal);
   color: var(--surface);
 }
-.join + p {
+.join:disabled {
+  cursor: wait;
+}
+.signup-feedback:not(:empty) {
+  display: block;
+  margin-top: 0.8em;
+  color: var(--signal);
+}
+.follow form p {
   color: var(--muted);
   font-size: 0.88em;
   margin-top: 1.1em;
+  max-width: 48ch;
 }
+.follow form p a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 380px), (741px <= width <= 920px) {
+  .signup {
+    flex-direction: column;
+  }
+  .signup input {
+    padding-block: 0.6em;
+  }
+  .join {
+    align-self: flex-start;
+  }
+}
+
 .follow .actions {
   margin-top: 0.95em;
 }

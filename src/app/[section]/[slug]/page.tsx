@@ -18,7 +18,7 @@ import { Icon } from '@/components/primitives/Icon';
 import { Release } from '@/components/primitives/Release';
 import { Poster } from '@/components/primitives/Poster';
 import { Copy } from '@/components/Controls';
-import { Entries } from '@/components/Editorial';
+import { Entries, SeriesEssays } from '@/components/Editorial';
 import { meta } from '@/lib/metadata';
 import { cn } from '@/lib/cn';
 
@@ -68,6 +68,7 @@ function Intro({ entry }: { entry: Entry }) {
       <Box as="p" className="standfirst">
         {entry.description}
       </Box>
+      {entry.type === 'series' && <SeriesEssays series={entry.id} />}
       {entry.links?.map((link) => (
         <Box as="a" className="action" key={link.url} href={link.url}>
           {link.label} <Icon path={mdiArrowTopRight} />
@@ -122,7 +123,10 @@ export default async function Detail({ params }: Props) {
           <Copy path={href(entry)} />
         </Box>
       </Box>
-      <Entries title="Keep exploring" entries={connections({ entry })} />
+      <Entries
+        title="Keep exploring"
+        entries={connections({ entry }).filter((item) => item.series !== entry.id)}
+      />
     </Box>
   );
 }

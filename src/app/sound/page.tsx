@@ -1,3 +1,4 @@
+import { Preview } from '@/components/Preview';
 import Image from 'next/image';
 import { Box } from '@/components/primitives/Box';
 import { Entries, Head } from '@/components/Editorial';
@@ -34,10 +35,13 @@ export default function Sound() {
             The part of my life measured in bars. I’m also exploring what it would take to run an
             independent label.
           </Box>
+          <Preview track="food-for-thought" />
+          <Preview track="coming-out" />
         </Box>
       </Box>
       <Entries title="Releases" entries={sound.filter((e) => e.type === 'music')} />
       <Entries title="In the works" entries={sound.filter((e) => e.type !== 'music')} />
+      <Preview track="what-i-meant" />
     </Box>
   );
 }

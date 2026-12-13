@@ -28,7 +28,7 @@ export const systems: SystemBuild[] = [
     tier: 'flagship',
     status: 'operational',
     date: null,
-    period: { start: { year: 2025, month: 12 }, end: {year:2026,month:12,day:1} },
+    period: { start: { year: 2025, month: 12 }, end: { year: 2026, month: 12, day: 1 } },
     description:
       'The platform served approximately 400,000 monthly active users during my time as CTO.\n\nParticipants complete short jobs and referrals for OXIT, then activate OXME on-chain after KYC; businesses pay those participants through the same rail.\n\nReact Native with encrypted Realm, NestJS API and Bull worker, admin console, OXME Factory checkout (Privy / MoonPay), and UUPS Solidity on Base with Safe treasury ops.',
     stack: [
@@ -93,9 +93,7 @@ export const systems: SystemBuild[] = [
     description:
       'Last-mile rides, parcels and errands — courier tracking, Cloud Tasks dispatch retries, and provider payouts through the same Stripe / Paystack / ModemPay wallet.',
     stack: ['Cloud Tasks', 'Express', 'Cloud Run', 'Stripe', 'Paystack', 'ModemPay'],
-    metrics: [
-      { id: 'modes', label: 'MODES', value: 'Rides · parcels · errands', numeric: 3 },
-    ],
+    metrics: [{ id: 'modes', label: 'MODES', value: 'Rides · parcels · errands', numeric: 3 }],
     originId: 'hiitown-founding-engineer',
   },
   {
@@ -119,7 +117,12 @@ export const systems: SystemBuild[] = [
       'MongoDB',
     ],
     metrics: [
-      { id: 'shared', label: 'SHARED SERVICES', value: 'UI · auth · payments · content · backend', numeric: 5 },
+      {
+        id: 'shared',
+        label: 'SHARED SERVICES',
+        value: 'UI · auth · payments · content · backend',
+        numeric: 5,
+      },
     ],
     originId: 'hiitown-founding-engineer',
   },
@@ -192,22 +195,6 @@ export const systems: SystemBuild[] = [
   },
 
   /* ── SELECTED BUILDS ──────────────────────────────────────────────────── */
-  {
-    id: 'ohms',
-    name: 'OHMS',
-    category: 'DATING + IDENTITY',
-    tier: 'selected',
-    status: 'operational',
-    date: null,
-    period: { start: { year: 2026, month: 7 }, end: null },
-    description:
-      'Verified-humans dating platform — three curated matches, no endless swiping.\n\nExpo, Next.js and a Fastify API on Cloud Run, Drizzle on Supabase, Stream Chat and Stripe.',
-    stack: ['Expo', 'Next.js', 'Fastify', 'tRPC', 'Drizzle', 'Supabase', 'Stream Chat', 'Stripe'],
-    metrics: [
-      { id: 'surfaces', label: 'SURFACES', value: 'Mobile · Web · Admin', numeric: 3 },
-    ],
-    originId: 'ohms-founding',
-  },
   {
     id: 'oxygen-local-brain',
     name: 'Oxygen Local Brain V1',

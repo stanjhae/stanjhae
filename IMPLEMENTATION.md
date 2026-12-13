@@ -27,6 +27,13 @@ The first dev screenshot harness changed image loading attributes before hydrati
 
 - Confirmed the OXygean end date with the owner. Updated both the CV and the product description. Added Hiitown’s verified Liberia presence without assigning an unverified launch date.
 - Added eight earlier projects, all six public Medium stories as reading notes with source links, two dated updates, a personal biography, The Unfinished and The Timeline. Skipped music changes by request. No projects have been labelled abandoned without confirmation.
-- Email requests use a pre-addressed draft pending a hosted signup provider. The site does not store email addresses or automate list management.
+- This pass used an email draft for manual subscription requests, replaced in the following pass.
 - Production build, lint, type checks and 27 tests passed. Local Chrome checked all 35 public URLs at desktop, tablet and mobile widths, canonicals, filtering, email request parameters, feed copy, navigation, related discovery, legacy redirects, contact draft and theme switching. No automated axe WCAG 2.0/2.1 A or AA violations on the 35 desktop pages or the additional mobile dark-theme sample. RSS and sitemap parse as XML.
-- Deployment target is the existing Vercel project, with approval to deploy the tested second pass. GitHub main remains unchanged.
+- Deployment target is the existing Vercel project, with approval to deploy the tested second pass. This content pass was subsequently pushed to GitHub main.
+
+## Publication and subscriptions, 13 December 2026
+
+- Linked Hiitown, the Oops N Stuff channel and the first essay in On the Nature of Things. The six earlier archive notes remain available. Updated career and project records across all generated surfaces.
+- Added private Blob signup and retained RSS. See the README for handling unsubscribe requests. The Blob SDK pulls in a CLI package with an older Zod pin. The scoped npm override reuses the app’s patched Zod 4 release.
+- Confirmed playback and automatic pause between two temporary 26-second clips in Chrome at 320 px. Removed test files before building.
+- Clean install, audit, lint, typecheck, 31 tests and production build passed. Checked 35 local pages for canonical URLs, responsive layout and automated accessibility issues. Tested the print view, PDF generation, feed copy, email validation, storage failure, theme switch, navigation and discovery. Eight additional mobile dark-theme pages passed automated axe checks.

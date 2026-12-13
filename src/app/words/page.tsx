@@ -3,7 +3,7 @@ import { mdiArrowRight, mdiArrowTopRight } from '@mdi/js';
 import { Box } from '@/components/primitives/Box';
 import { Icon } from '@/components/primitives/Icon';
 import { Poster } from '@/components/primitives/Poster';
-import { Head, Entries } from '@/components/Editorial';
+import { Head, Entries, SeriesEssays } from '@/components/Editorial';
 import { catalogue, href, when, dateLabel } from '@/data/catalogue';
 import { identity } from '@/data/identity';
 import { meta } from '@/lib/metadata';
@@ -26,7 +26,7 @@ export default function Words() {
       {words
         .filter((e) => e.type === 'series')
         .map((entry) => (
-          <Link className="spotlight" key={entry.id} href={href(entry)}>
+          <Box as="section" className="spotlight" key={entry.id}>
             <Poster entry={entry} />
             <Box>
               <Box as="p" className="label">
@@ -36,15 +36,16 @@ export default function Words() {
                 {entry.title}
               </Box>
               <Box as="p">{entry.description}</Box>
-              <Box as="span" className="action">
+              <SeriesEssays series={entry.id} />
+              <Link href={href(entry)} className="action">
                 Explore the series <Icon path={mdiArrowRight} />
-              </Box>
+              </Link>
             </Box>
-          </Link>
+          </Box>
         ))}
       <Entries
         title="Recent writing"
-        entries={words.filter((e) => e.type !== 'series' && !e.original)}
+        entries={words.filter((e) => e.type !== 'series' && !e.original && !e.series)}
       />
       <Box as="section" className="archive-notes">
         <Box as="h2" className="label accent">
