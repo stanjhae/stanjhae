@@ -79,22 +79,24 @@ export default function CV() {
         <Box>
           <Box as="h3">Android TV</Box>
           <Box as="p">
-            Lessons needed to keep working on unreliable connections. I built offline sync and
-            encrypted local storage for TeachBuddy, which scaled to 500,000+ active devices.
+            Our team at Voizzit IndiaFirst brought TeachBuddy to 500,000+ active Android TV devices.
+            As technical lead, I worked on offline sync and encrypted storage so students could keep
+            learning when the connection dropped.
           </Box>
         </Box>
         <Box>
           <Box as="h3">Payments</Box>
           <Box as="p">
-            At Cashew, I built the buy now, pay later flows for shoppers and the content management
-            system merchants used alongside them.
+            At Cashew, our engineers worked with product and design on both sides of checkout. My
+            focus was the frontend for shoppers paying in instalments and the tools merchants used
+            to manage content.
           </Box>
         </Box>
         <Box>
           <Box as="h3">Asset tracking</Box>
           <Box as="p">
-            I built Mapbox views so Track24 teams could follow assets in real time, then led the
-            frontend team through delivery of Atlas V1.
+            At Track24, we built maps that let customers follow assets in real time. I worked on the
+            Mapbox views as a developer and later led the frontend team that shipped Atlas V1.
           </Box>
         </Box>
       </Box>

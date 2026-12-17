@@ -4,7 +4,6 @@ import { catalogue } from '@/data/catalogue';
 import { Clip } from './primitives/Clip';
 
 const titles = {
-  'food-for-thought': 'Food for Thought',
   'coming-out': 'Coming Out',
   'what-i-meant': 'What I Meant',
 };

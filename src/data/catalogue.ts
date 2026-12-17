@@ -1,3 +1,4 @@
+import { identity } from './identity';
 import { projectArchive } from './project-archive';
 import { fragments } from './fragments';
 import { notes } from './notes';
@@ -55,6 +56,9 @@ export type Entry = {
   media?: { src: string; alt: string };
   links?: { label: string; url: string }[];
   featured?: number;
+  // Public entries opt in by editorial rank. Archive dates are independent.
+  featuredOnHomepage?: number;
+  homepageCategory?: string;
   seo?: { title?: string; description?: string; image?: string };
   presentation?: {
     poster?: 'ticket' | 'oops' | 'hour' | 'record' | 'book';
@@ -73,6 +77,7 @@ export type Entry = {
 const appStore = 'https://apps.apple.com/us/app/hiitown/id1540507642';
 export const cavalry = {
   id: 'send-for-the-cavalry',
+  featuredOnHomepage: 70,
   slug: 'send-for-the-cavalry',
   title: 'Send for the Cavalry',
   description: 'I was going to attach my CV. I got a little carried away.',
@@ -80,7 +85,7 @@ export const cavalry = {
   type: 'music',
   status: 'published',
   visibility: 'public',
-  activity: '2026-12',
+  published: '2026-12-17',
   tags: ['Rap', 'Engineering'],
   seo: { image: '/art/cavalry.jpg' },
   related: ['hiitown'],
@@ -89,6 +94,7 @@ const records: Entry[] = [
   cavalry,
   {
     id: 'love',
+    featuredOnHomepage: 10,
     slug: 'everything-is-conditional-on-love',
     title: 'Everything Is Conditional on Love',
     description: 'Does love follow our reasons, or do our reasons follow love?',
@@ -136,6 +142,7 @@ const records: Entry[] = [
   },
   {
     id: 'hiitown',
+    featuredOnHomepage: 20,
     slug: 'hiitown',
     section: 'ventures',
     type: 'venture',
@@ -176,6 +183,8 @@ const records: Entry[] = [
   },
   {
     id: 'oops',
+    featuredOnHomepage: 30,
+    homepageCategory: 'Entertainment',
     slug: 'oops-n-stuff',
     section: 'ventures',
     type: 'venture',
@@ -221,6 +230,7 @@ const records: Entry[] = [
   },
   {
     id: 'moonfire',
+    featuredOnHomepage: 60,
     slug: 'tales-by-moonfire',
     section: 'ventures',
     type: 'experiment',
@@ -290,6 +300,15 @@ export function listed({ entry }: { entry: Entry }) {
 }
 export const available = records.filter((entry) => accessible({ entry }));
 export const catalogue = available.filter((entry) => listed({ entry }));
+export function selectHomepage({ entries, hiring }: { entries: Entry[]; hiring: boolean }) {
+  const ranked = entries
+    .filter((entry) => listed({ entry }) && entry.featuredOnHomepage !== undefined)
+    .sort((a, b) => a.featuredOnHomepage! - b.featuredOnHomepage!);
+  const release = hiring && ranked.find((entry) => entry.id === identity.cvReleaseId);
+  if (release) return [release, ...ranked.filter((entry) => entry.id !== release.id)].slice(0, 8);
+  return ranked.slice(0, 8);
+}
+
 export const featured = catalogue
   .filter((entry) => entry.featured)
   .sort((a, b) => a.featured! - b.featured!);

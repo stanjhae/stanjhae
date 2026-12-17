@@ -56,8 +56,8 @@ export const deployments: Deployment[] = [
     status: 'shipped',
     summary: null,
     highlights: [
-      'Scaled TeachBuddy (Android TV) to 500,000+ active devices with a sub-2% crash rate, using offline-first sync, local encryption and low-connectivity-optimized analytics.',
-      'Built IndiaFirstNews and IndiaFirst OTT in a unified Next.js + React Native monorepo, spanning mobile, TV and web.',
+      'Worked on offline sync, local encryption and analytics for low-connectivity environments. Our team scaled TeachBuddy on Android TV to 500,000+ active devices with a crash rate below 2%.',
+      'Helped build IndiaFirstNews and IndiaFirst OTT in a shared Next.js + React Native monorepo, spanning mobile, TV and web.',
       'Delivered scalable video hosting and live-streaming infrastructure for high-traffic broadcast events.',
       'Introduced Turborepo and automated CI/CD workflows, reducing cross-platform release effort and accelerating time-to-market.',
     ],
@@ -77,7 +77,7 @@ export const deployments: Deployment[] = [
     status: 'shipped',
     summary: null,
     highlights: [
-      'Architected and shipped core BNPL experiences and a merchant-facing CMS used daily by thousands of customers, partnering with product and design on conversion-critical journeys.',
+      'Partnered with product, design and engineering to deliver buy now, pay later checkout and a merchant CMS. My focus was frontend architecture and implementation.',
       'Led test automation and CI/CD adoption, reducing rollback risk and improving release confidence across frontend delivery.',
       'Mentored engineers and contributed to architecture, code quality and cross-functional delivery standards.',
     ],
@@ -97,7 +97,7 @@ export const deployments: Deployment[] = [
     status: 'shipped',
     summary: null,
     highlights: [
-      'Progressed from Software Developer to Frontend Team Lead on AtlasNXT / Atlas V1, a mission-critical security and asset-tracking platform; built geospatial workflows, dashboards and enterprise features.',
+      'Developed Mapbox views and dashboards for real-time asset tracking on AtlasNXT, then led the frontend team through the release of Atlas V1.',
       'Led planning, code reviews and delivery; strengthened TDD/CI/CD practices and contributed to hiring, onboarding and team process design.',
     ],
     stack: ['Mapbox', 'TDD', 'CI/CD'],

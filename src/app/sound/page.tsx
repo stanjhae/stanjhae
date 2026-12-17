@@ -33,7 +33,6 @@ export default function Sound() {
             Stanjhae Music
           </Box>
           <Box as="p">The part of my life measured in bars.</Box>
-          <Preview track="food-for-thought" />
           <Preview track="coming-out" />
         </Box>
       </Box>

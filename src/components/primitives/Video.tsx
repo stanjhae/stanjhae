@@ -27,17 +27,21 @@ export function Video({
     );
   if (!open)
     return (
-      <button
-        type="button"
+      <a
+        href={url}
         className="film"
-        onClick={() => setOpen(true)}
+        onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          setOpen(true);
+        }}
         aria-label={'Play ' + title + ' · 3:06'}
       >
         {poster}
         <span>
           <Icon path={mdiPlay} /> Watch the full video · 3:06
         </span>
-      </button>
+      </a>
     );
   return (
     <>

@@ -10,6 +10,7 @@ const notes: {
   body: string[];
   related: string[];
   role?: Entry['role'];
+  featuredOnHomepage?: number;
 }[] = [
   {
     id: 'oxygen-local-brain',
@@ -23,8 +24,10 @@ const notes: {
   },
   {
     id: 'trippa',
+    featuredOnHomepage: 40,
     topic: 'Commerce',
-    description: 'Getting a delivery quote from a Nigerian carrier without leaving the checkout.',
+    description:
+      'Shoppers can get quotes from Nigerian carriers at checkout on Shopify and WooCommerce.',
     body: [
       'A shop sells a product. A carrier sells the trip from the shop to your door. Somewhere between the two, a customer wants to know what the whole thing will cost.',
       'I worked on the Shopify app and WooCommerce plugin that brought carrier quotes into the store and passed orders along for dispatch.',
@@ -33,8 +36,10 @@ const notes: {
   },
   {
     id: 'aura-engine',
+    featuredOnHomepage: 50,
     topic: 'Online communities',
-    description: 'What counts as a contribution to an online conversation?',
+    description:
+      'A language model scored Twitter posts to calculate community rewards on Algorand.',
     body: [
       'The Aura Engine took posts on Twitter and used a language model to score them. Those scores went into a ledger that connected engagement to rewards on Algorand.',
       'There’s a question hiding in the scoring. If people know what earns a reward, how long before they start writing for the scorer?',
@@ -83,7 +88,7 @@ const notes: {
   },
 ];
 export const projectArchive: Entry[] = notes.map(
-  ({ id, topic, description, body, related, role }) => {
+  ({ id, topic, description, body, related, role, featuredOnHomepage }) => {
     const source = getSystem({ id });
     if (!source?.date) throw new Error('Missing project date for ' + id);
     const { year, month } = source.date;
@@ -91,6 +96,7 @@ export const projectArchive: Entry[] = notes.map(
     return {
       id,
       slug: id,
+      featuredOnHomepage,
       section: 'ventures',
       title: source.name,
       description,

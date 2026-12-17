@@ -30,7 +30,7 @@ export function Cover() {
         </Box>
         <Box className="actions">
           <Link href="#selected" className="action">
-            See what I’m building <Icon path={mdiArrowDown} />
+            See selected work <Icon path={mdiArrowDown} />
           </Link>
           <Link href="/cv" className="action">
             View my CV <Icon path={mdiArrowRight} />
