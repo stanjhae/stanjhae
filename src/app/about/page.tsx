@@ -25,8 +25,8 @@ export default function About() {
             was quite serious the second time.
           </Box>
           <Box as="p">
-            I keep coming back to the things people agree to believe in. A border. A currency. The
-            idea that you can <Link href="/ventures/own-this-hour">own an hour</Link>.
+            I keep coming back to the things people agree to believe in. A border. A currency. A
+            plot of land on a virtual planet.
           </Box>
           <Box as="p">
             Then there’s <Link href="/ventures/hiitown">Hiitown</Link>. Somebody has bought a

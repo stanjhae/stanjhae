@@ -40,6 +40,6 @@ export const fragments: Entry[] = [
     visibility: 'public',
     published: '2026-12-13',
     tags: ['Ownership'],
-    related: ['earth-land', 'hour'],
+    related: ['earth-land'],
   },
 ];

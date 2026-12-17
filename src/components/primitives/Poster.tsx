@@ -53,15 +53,6 @@ export function Poster({ entry }: { entry: Entry }) {
           <em>N Stuff</em>
         </div>
       )}
-      {type === 'hour' && (
-        <div className="clock">
-          <span>12</span>
-          <span>3</span>
-          <span>6</span>
-          <span>9</span>
-          <i />
-        </div>
-      )}
       {type === 'record' && <Image src="/art/sound.webp" alt="" width={900} height={900} />}
       {type === 'book' && (
         <div className="book">

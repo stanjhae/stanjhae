@@ -13,7 +13,6 @@
   --rule: color-mix(in srgb, currentColor 26%, transparent);
   --ticket: #fb6735;
   --studio: #ffd542;
-  --clock: #bcc8fe;
   --book: #75212a;
   --art-blend: multiply;
   --measure: min(90vw, 1720px);
@@ -468,56 +467,6 @@ footer nav {
   border-radius: 100%;
   margin: 6cqw 0 0 0;
 }
-[data-poster='hour'] {
-  background: var(--clock);
-}
-.clock {
-  border-radius: 50%;
-  border: 1cqw solid;
-  width: 62cqw;
-  height: 62cqw;
-  position: absolute;
-  top: 6cqw;
-  font-size: 7cqw;
-  font-weight: 600;
-  line-height: 1;
-}
-.clock span,
-.clock i,
-.clock:after {
-  position: absolute;
-}
-.clock span:nth-child(1) {
-  left: 44%;
-  top: 3%;
-}
-.clock span:nth-child(2) {
-  top: 44%;
-  right: 3%;
-}
-.clock span:nth-child(3) {
-  bottom: 3%;
-  left: 47%;
-}
-.clock span:nth-child(4) {
-  left: 3%;
-  top: 44%;
-}
-.clock i,
-.clock:after {
-  content: '';
-  background: currentColor;
-  width: 1cqw;
-  bottom: 50%;
-  left: 49%;
-  height: 35%;
-  transform-origin: 50% 100%;
-  transform: rotate(50deg);
-}
-.clock:after {
-  height: 28%;
-  transform: rotate(-60deg);
-}
 [data-poster='book'] {
   background: var(--book);
   color: var(--paper);
@@ -735,9 +684,6 @@ footer svg {
   }
   .support {
     text-wrap: pretty;
-  }
-  .selection a:nth-child(3) .clock {
-    top: 2.5cqw;
   }
   .plate {
     margin: 6vw 0 4vw;

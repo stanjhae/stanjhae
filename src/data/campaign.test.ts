@@ -12,7 +12,6 @@ it('shows only editorial picks, including undated creations, with no duplicated 
     'oops',
     'trippa',
     'aura-engine',
-    'moonfire',
   ]);
   expect(lately.map((row) => row.id)).toEqual(archive);
   expect(archive).toContain('new-home');

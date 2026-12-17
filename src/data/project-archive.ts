@@ -13,16 +13,6 @@ const notes: {
   featuredOnHomepage?: number;
 }[] = [
   {
-    id: 'oxygen-local-brain',
-    topic: 'Language',
-    description: 'Can a phone pick up on the difference between a complaint and a question?',
-    body: [
-      'I tried to give a small language model three jobs. Read the mood of a message, work out what the sender wants, then pick a reply from a set of sixteen.',
-      'I fine-tuned DistilBERT for the experiment. The aim was to run it on a device. It stayed a prototype and never handled production messages for OXygean.',
-    ],
-    related: ['moonfire'],
-  },
-  {
     id: 'trippa',
     featuredOnHomepage: 40,
     topic: 'Commerce',
@@ -85,7 +75,7 @@ const notes: {
     body: [
       'I led a team of five through the first working version of QuickMed. My part was coordinating the technical work and getting the pieces into a web prototype we could use together.',
     ],
-    related: ['moonfire', 'lifify'],
+    related: ['lifify'],
   },
   {
     id: 'lifify',

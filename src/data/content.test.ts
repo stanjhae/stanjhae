@@ -46,10 +46,7 @@ it('opens the series with a direct link and keeps archive notes separate', () =>
   expect(lately).toContain(first);
 });
 
-it('withdraws the departure note and keeps the offline experiment readable without a live link', () => {
+it('keeps the departure note private and preserves the Hiitown start month', () => {
   expect(available.some((e) => e.id === 'leaving-oxygean')).toBe(false);
-  const hour = catalogue.find((e) => e.id === 'hour');
-  expect(hour?.stage).toBe('Archived');
-  expect(hour?.links).toBeUndefined();
   expect(catalogue.find((e) => e.id === 'hiitown')?.activity).toBe('2020-11');
 });

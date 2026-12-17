@@ -6,7 +6,7 @@ import { catalogue, lately } from '@/data/catalogue';
 import { meta } from '@/lib/metadata';
 export const metadata = meta({
   title: 'Things I Make',
-  description: 'Businesses, worlds in the making and experiments you can play with.',
+  description: 'Hiitown, Oops N Stuff and a selection of engineering projects.',
   path: '/ventures',
 });
 export default function Make() {
@@ -15,7 +15,7 @@ export default function Make() {
       <Head
         first="Things I"
         last="Make"
-        description="Ticketing in The Gambia, stories on YouTube and an experiment in selling time."
+        description="From selling tickets in The Gambia to telling stories on YouTube."
       />
       <Selection />
       <Entries

@@ -202,22 +202,6 @@ export const systems: SystemBuild[] = [
 
   /* ── SELECTED BUILDS ──────────────────────────────────────────────────── */
   {
-    id: 'oxygen-local-brain',
-    name: 'On-Device Language Classification',
-    category: 'ML PROTOTYPE',
-    tier: 'selected',
-    status: 'prototype',
-    date: { year: 2025, month: 11 },
-    period: null,
-    description:
-      'Fine-tuned stanjhae/oxygen-local-brain-v1, a private DistilBERT multi-task model in Python/PyTorch with Hugging Face Transformers for 3-way sentiment, 6-class intent and 16 response templates.\n\nBuilt as an on-device Digital Self prototype; not part of the production OXygean API or earn-network stack.',
-    stack: ['Python', 'PyTorch', 'Hugging Face Transformers', 'DistilBERT'],
-    metrics: [
-      { id: 'heads', label: 'TASK HEADS', value: 'Sentiment · intent · templates', numeric: 3 },
-    ],
-    originId: null,
-  },
-  {
     id: 'trippa',
     name: 'Trippa',
     category: 'COMMERCE + LOGISTICS',
@@ -261,20 +245,6 @@ export const systems: SystemBuild[] = [
   },
 
   /* ── EARLIER BUILDS ───────────────────────────────────────────────────── */
-  {
-    id: 'tales-by-moonfire',
-    name: 'Tales by Moonfire',
-    category: 'GAME + NARRATIVE',
-    tier: 'earlier',
-    status: 'prototype',
-    date: { year: 2025 },
-    period: null,
-    description:
-      '2D post-apocalyptic African survival strategy prototype in Unity — character, resource and story systems, mobile-first UI.',
-    stack: ['Unity'],
-    metrics: [],
-    originId: null,
-  },
   {
     id: 'quickmed',
     name: 'QuickMed',

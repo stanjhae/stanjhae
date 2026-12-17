@@ -10,7 +10,7 @@ const archive: Pick<
     title: 'How To Withdraw Credits From Earth 2.io',
     published: '2021-01-08',
     tags: ['Virtual worlds', 'Money'],
-    related: ['earth-survival', 'hour'],
+    related: ['earth-survival'],
     description: 'The strangest boundary in a virtual world is the one you cross on the way out.',
     body: [
       'The last piece in this run of guides followed a balance from the screen back to a bank account. In January 2021, the first step was an email.',
@@ -23,7 +23,7 @@ const archive: Pick<
     title: '20 Tips For Surviving On Earth 2.io',
     published: '2021-01-07',
     tags: ['Virtual worlds', 'Games'],
-    related: ['earth-withdraw', 'moonfire'],
+    related: ['earth-withdraw'],
     description:
       'A field guide to a place where the other players helped decide what the map was worth.',
     body: [
@@ -50,7 +50,7 @@ const archive: Pick<
     title: 'How To Buy Land On Earth 2.io In 4 Easy Steps',
     published: '2021-01-05',
     tags: ['Virtual worlds', 'Ownership'],
-    related: ['earth-income', 'hour'],
+    related: ['earth-income'],
     description:
       'Four steps from looking at a familiar place on a map to holding its digital counterpart.',
     body: [
@@ -64,7 +64,7 @@ const archive: Pick<
     title: 'All You Need To Know About Earth 2.io',
     published: '2021-01-02',
     tags: ['Virtual worlds', 'Ownership'],
-    related: ['earth-land', 'hour', 'economy'],
+    related: ['earth-land', 'economy'],
     description:
       'In January 2021, a second copy of the planet was going up for sale one tile at a time.',
     body: [
@@ -78,7 +78,7 @@ const archive: Pick<
     title: 'A Satirical Economy. Penipsode One.',
     published: '2020-10-30',
     tags: ['Satire', 'Economics'],
-    related: ['earth', 'hour'],
+    related: ['earth'],
     description: 'What if the dollar outlived everyone’s predictions of its demise?',
     body: [
       { quote: 'Imagine the dollar survives. Who would the survivors be?' },

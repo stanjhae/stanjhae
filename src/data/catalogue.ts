@@ -63,7 +63,7 @@ export type Entry = {
   homepageCategory?: string;
   seo?: { title?: string; description?: string; image?: string };
   presentation?: {
-    poster?: 'ticket' | 'oops' | 'hour' | 'record' | 'book';
+    poster?: 'ticket' | 'oops' | 'record' | 'book';
     dropCap?: boolean;
   };
   release?: {
@@ -159,7 +159,7 @@ const records: Entry[] = [
     updated: '2026-12-13',
     stage: 'Active',
     tags: ['Local commerce', 'Events', 'Africa'],
-    related: ['squad', 'food', 'trippa', 'hour'],
+    related: ['squad', 'food', 'trippa'],
     featured: 1,
     media: {
       src: '/art/hiitown-gambia.jpg',
@@ -204,7 +204,7 @@ const records: Entry[] = [
     visibility: 'public',
     stage: 'Active',
     tags: ['Entertainment', 'Storytelling'],
-    related: ['moonfire', 'economy'],
+    related: ['economy'],
     featured: 2,
     presentation: { poster: 'oops' },
     links: [
@@ -215,45 +215,6 @@ const records: Entry[] = [
       'We’re publishing on YouTube. I like the idea that someone you met in a story might turn up in a game one day and remember you.',
       { heading: 'Handing over the controls' },
       'In a video, I get to decide who opens the door. In a game, you might walk straight past it. What does the character on the other side do then?',
-    ],
-  },
-  {
-    id: 'hour',
-    slug: 'own-this-hour',
-    section: 'ventures',
-    type: 'experiment',
-    title: 'Own This Hour',
-    description:
-      'An archived experiment in which people bid for the time left on a public clock in Dubai.',
-    status: 'published',
-    visibility: 'public',
-    tags: ['Time', 'Auctions'],
-    featured: 3,
-    presentation: { poster: 'hour' },
-    stage: 'Archived',
-    related: ['earth'],
-    body: [
-      'The auction is offline. When it ran, the highest bidder held the clock until someone outbid them or a new hour began.',
-      'At twelve, a bid could buy a whole hour. By half past, the same bid bought half as much. What would you pay if somebody else wanted it too?',
-      'At 12:59 you could end up the proud owner of a very expensive minute.',
-    ],
-  },
-  {
-    id: 'moonfire',
-    featuredOnHomepage: 60,
-    slug: 'tales-by-moonfire',
-    section: 'ventures',
-    type: 'experiment',
-    title: 'Tales by Moonfire',
-    description: 'A survival strategy game set in a post-apocalyptic Africa.',
-    status: 'published',
-    visibility: 'public',
-    stage: 'Prototype',
-    activity: '2025',
-    tags: ['Games', 'Fiction'],
-    related: ['oops', 'earth'],
-    body: [
-      'A 2D experiment in telling a story through the people and resources you have left. The Unity prototype brings character, resource and narrative systems together on a phone screen.',
     ],
   },
   {
