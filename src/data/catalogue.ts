@@ -1,8 +1,5 @@
 import { getDeployment } from './deployments';
-import { identity } from './identity';
 import { projectArchive } from './project-archive';
-import { fragments } from './fragments';
-import { notes } from './notes';
 import { essays } from './essays';
 import { writing } from './writing';
 import type { Route } from 'next';
@@ -14,13 +11,12 @@ export const kinds = {
   music: 'Music',
   update: 'Update',
   observation: 'Observation',
-  fragment: 'Fragment',
   series: 'Series',
   project: 'Project',
   announcement: 'Announcement',
 };
 export type Kind = keyof typeof kinds;
-export type Section = 'ventures' | 'words' | 'sound' | 'now' | 'fragments';
+export type Section = 'ventures' | 'words' | 'sound' | 'now';
 export type Block =
   | string
   | { heading: string }
@@ -77,10 +73,9 @@ export type Entry = {
 };
 
 const hiitownStart = getDeployment({ id: 'hiitown-founding-engineer' })!.start;
-const appStore = 'https://apps.apple.com/us/app/hiitown/id1540507642';
 export const cavalry = {
   id: 'send-for-the-cavalry',
-  featuredOnHomepage: 70,
+  featuredOnHomepage: 1,
   slug: 'send-for-the-cavalry',
   title: 'Send for the Cavalry',
   description: 'I was going to attach my CV. I got a little carried away.',
@@ -97,7 +92,7 @@ const records: Entry[] = [
   cavalry,
   {
     id: 'love',
-    featuredOnHomepage: 10,
+    featuredOnHomepage: 25,
     slug: 'everything-is-conditional-on-love',
     title: 'Everything Is Conditional on Love',
     description: 'Does love follow our reasons, or do our reasons follow love?',
@@ -115,8 +110,6 @@ const records: Entry[] = [
       },
     ],
   },
-  ...notes,
-  ...fragments,
   ...projectArchive,
   ...essays,
   ...writing,
@@ -159,7 +152,7 @@ const records: Entry[] = [
     updated: '2026-12-13',
     stage: 'Active',
     tags: ['Local commerce', 'Events', 'Africa'],
-    related: ['squad', 'food', 'trippa'],
+    related: ['aura-engine', 'send-for-the-cavalry'],
     featured: 1,
     media: {
       src: '/art/hiitown-gambia.jpg',
@@ -171,24 +164,23 @@ const records: Entry[] = [
       { label: 'Hiitown in Liberia', url: 'https://hiitown.com/liberia' },
     ],
     body: [
-      'I founded Hiitown to bring together some very ordinary decisions. Where are we going? Who’s coming? Has anybody eaten?',
-      { heading: 'One ticket, two sides' },
-      'On one side, someone scrolling through events in Banjul or Kololi. On the other, an organiser trying to get a queue of people through a door. A ticket has to work for both.',
-      'I built the path between them. You can buy your ticket online and have it sent to WhatsApp or save it in Apple Wallet. At the venue, the organiser scans a QR code. Hiitown has handled more than 15,000 tickets across over 100 events.',
+      'I founded Hiitown to help organisers sell tickets directly to their audiences. The marketplace now operates in The Gambia and Liberia. I built the checkout, ticket delivery and check-in systems used by customers and organisers.',
+      { heading: 'From payment to admission' },
+      'The same ticket needs to reach a buyer on their phone and work at a venue with a queue outside. Buyers can receive a ticket on WhatsApp or save it in Apple Wallet. At the door, staff scan its QR code.',
+      {
+        flow: [
+          'Web or mobile checkout',
+          'Shared payments API',
+          'Stripe, Paystack or ModemPay',
+          'Payment confirmation by webhook',
+          'Ticket delivery and QR check-in',
+        ],
+      },
       { heading: 'What happens if checkout times out?' },
-      'A payment can go through even when the buyer never sees the confirmation. If they tap again, the system needs to recognise a retry of the same purchase.',
-      'I built a single checkout API for the Next.js site and React Native app. Stripe, Paystack and ModemPay send payment updates through webhooks. The API treats a repeated request for the same purchase as a retry, so the buyer can try again without starting a second order.',
+      'A payment can succeed even when the buyer never sees the confirmation. If the buyer taps again, the system needs to recognise that the second request belongs to the same purchase.',
+      'I built one checkout API for the Next.js site and the React Native app. The payment providers send updates through webhooks. A retry of the same purchase reuses the existing order, so a lost response doesn’t create a second order.',
       { heading: 'One checkout, different storefronts' },
-      'Partner brands needed their own storefronts. Rebuilding accounts and payments for each one would also mean maintaining several versions of the same checkout. I kept those services shared and used Fastify on Cloud Run to serve the different brands.',
-      { heading: 'Who’s coming?' },
-      'Choosing an event is one decision. Getting four people to make it is quite another. Hiitown lets friends form a squad around an event and set a goal together. The group has something more useful to go on than four versions of “I might come.”',
-      { heading: 'Beyond the venue' },
-      'A restaurant has a different problem. The menu changes, the kitchen needs to know when to start, and somebody has to get the food to the right door. Hiitown connects the menu, order and delivery. Local shops can put their stock in front of the same people looking for a place to go.',
-      { heading: 'In Liberia' },
-      'You can look for an event in Monrovia or somewhere to eat in Paynesville. If you order food through our pilot in Monrovia, you pay in cash when it arrives.',
-      { heading: 'After checkout' },
-      'The restaurant knows the order. The courier needs a destination. The person who ordered wants to know where lunch is. The tracking and dispatch work has to keep those three versions of the same trip in agreement.',
-      'For rides, parcels and errands, I used Cloud Tasks to retry dispatch and built courier tracking so customers could follow the trip.',
+      'Partner brands needed distinct storefronts. Giving each one a separate checkout would have meant maintaining the same payment logic in several places. I kept accounts and payments shared and used Fastify on Cloud Run to serve the different brands.',
     ],
   },
   {
@@ -199,7 +191,8 @@ const records: Entry[] = [
     section: 'ventures',
     type: 'venture',
     title: 'Oops N Stuff',
-    description: 'Watch our original characters come to life in stories on YouTube.',
+    description:
+      'Eight badly behaved robots, an animated YouTube series and a growing collection of ideas for what happens when you give the audience the controls.',
     status: 'published',
     visibility: 'public',
     stage: 'Active',
@@ -211,9 +204,7 @@ const records: Entry[] = [
       { label: 'Watch and subscribe on YouTube', url: 'https://www.youtube.com/@oopsnstufftv' },
     ],
     body: [
-      'How far can a character travel once the video ends?',
-      'We’re publishing on YouTube. I like the idea that someone you met in a story might turn up in a game one day and remember you.',
-      { heading: 'Handing over the controls' },
+      'Meet the Oopsies introduces the whole crew in a minute and forty-one seconds. The next idea is to let the audience make some of the decisions.',
       'In a video, I get to decide who opens the door. In a game, you might walk straight past it. What does the character on the other side do then?',
     ],
   },
@@ -231,36 +222,6 @@ const records: Entry[] = [
     presentation: { poster: 'book' },
     related: ['economy'],
   },
-  {
-    id: 'squad',
-    slug: 'hiitown-squads',
-    section: 'now',
-    type: 'update',
-    title: 'Going out together on Hiitown',
-    description:
-      'Hiitown 2.0.6 added squads. Friends can group up around an event and set a goal together.',
-    status: 'published',
-    visibility: 'public',
-    activity: '2026-05-15',
-    tags: ['Hiitown', 'Events'],
-    related: ['hiitown', 'food'],
-    links: [{ label: 'View release history', url: appStore }],
-  },
-  {
-    id: 'food',
-    slug: 'hiitown-food',
-    section: 'now',
-    type: 'update',
-    title: 'Hiitown takes food orders',
-    description:
-      'Version 2.0 brought restaurant menus, orders and delivery tracking into the same app as event tickets.',
-    status: 'published',
-    visibility: 'public',
-    activity: '2026-02-08',
-    tags: ['Hiitown', 'Commerce'],
-    related: ['hiitown', 'squad'],
-    links: [{ label: 'View release history', url: appStore }],
-  },
 ];
 
 export function accessible({ entry }: { entry: Entry }) {
@@ -271,12 +232,16 @@ export function listed({ entry }: { entry: Entry }) {
 }
 export const available = records.filter((entry) => accessible({ entry }));
 export const catalogue = available.filter((entry) => listed({ entry }));
-export function selectHomepage({ entries, hiring }: { entries: Entry[]; hiring: boolean }) {
+export const rabbitHoleEntries = catalogue.filter(
+  (entry) =>
+    entry.body?.length ||
+    entry.id === cavalry.id ||
+    (entry.type === 'essay' && entry.links?.length),
+);
+export function selectHomepage({ entries }: { entries: Entry[] }) {
   const ranked = entries
     .filter((entry) => listed({ entry }) && entry.featuredOnHomepage !== undefined)
     .sort((a, b) => a.featuredOnHomepage! - b.featuredOnHomepage!);
-  const release = hiring && ranked.find((entry) => entry.id === identity.cvReleaseId);
-  if (release) return [release, ...ranked.filter((entry) => entry.id !== release.id)].slice(0, 8);
   return ranked.slice(0, 8);
 }
 
@@ -307,9 +272,6 @@ export function connections({ entry }: { entry: Entry }) {
     ...new Set([
       ...(entry.related ?? []),
       entry.series,
-      ...catalogue
-        .filter((item) => item.type === 'fragment' && item.related?.[0] === entry.id)
-        .map((item) => item.id),
       ...catalogue.filter((item) => item.series === entry.id).map((item) => item.id),
     ]),
   ];

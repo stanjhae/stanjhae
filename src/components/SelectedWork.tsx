@@ -7,7 +7,7 @@ import { Icon } from './primitives/Icon';
 import { Recording } from './Recording';
 
 export function SelectedWork() {
-  const picks = selectHomepage({ entries: catalogue, hiring: identity.availableForWork });
+  const picks = selectHomepage({ entries: catalogue });
   return (
     <Box as="section" id="selected" className="feed wrap pad" aria-labelledby="work-title">
       <Box className="section-heading">

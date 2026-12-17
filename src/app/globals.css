@@ -1817,7 +1817,7 @@ footer .follow button {
 .evidence h3 {
   font-size: 1.24em;
 }
-#experience {
+.career-group > h2 {
   margin-bottom: 1em;
 }
 .profiles {
@@ -1969,7 +1969,7 @@ footer .follow button {
   .cv-intro .profession {
     font-size: 13pt;
   }
-  .cv #experience {
+  .cv .career-group > h2 {
     margin-bottom: 5pt;
   }
   .cv .profiles {
@@ -2236,4 +2236,41 @@ footer .follow button {
 }
 .film:hover .poster {
   color: var(--obsidian);
+}
+.results.project-results {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 2rem auto;
+  max-width: 46rem;
+  gap: 1em;
+}
+.cavalry-notes {
+  margin: 3rem auto;
+}
+.cavalry-notes summary {
+  cursor: pointer;
+  color: var(--signal);
+  padding: 0.75em 0;
+  border-block: 1px solid var(--rule);
+}
+.now-note h2 a {
+  color: var(--signal);
+}
+.project-results > div {
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+.project-results dd {
+  flex: none;
+}
+.cavalry-notes details {
+  margin-top: 1.3em;
+}
+.cavalry-notes details p {
+  margin-top: 1em;
+}
+.now-note h2 {
+  font-size: clamp(1.25rem, 2vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }

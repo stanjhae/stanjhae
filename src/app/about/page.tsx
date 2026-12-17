@@ -39,9 +39,6 @@ export default function About() {
             answer. Sometimes I want to spend all afternoon finding a better question.
           </Box>
           <Box as="p">That’s about as close as I can get to a biography for now.</Box>
-          <Link className="action" href="/mind">
-            Explore the connections →
-          </Link>
           <Link className="action" href="/timeline">
             Follow the thread through the years →
           </Link>

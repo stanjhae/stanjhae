@@ -111,7 +111,7 @@ export const systems: SystemBuild[] = [
     date: null,
     period: careerPeriod({ id: 'hiitown-founding-engineer' }),
     description:
-      'One monorepo: shared design and domain packages.\n\nExpress for the Hiitown marketplace, Fastify tenants on Cloud Run for Wealthview and partner brands, media on Cloudflare / Cloudinary.',
+      'One monorepo: shared design and domain packages.\n\nExpress for the Hiitown marketplace, Fastify tenants on Cloud Run for partner brands, media on Cloudflare / Cloudinary.',
     stack: [
       'Turborepo',
       'pnpm',
@@ -202,20 +202,6 @@ export const systems: SystemBuild[] = [
 
   /* ── SELECTED BUILDS ──────────────────────────────────────────────────── */
   {
-    id: 'trippa',
-    name: 'Trippa',
-    category: 'COMMERCE + LOGISTICS',
-    tier: 'selected',
-    status: 'shipped',
-    date: { year: 2025, month: 8 },
-    period: null,
-    description:
-      'Shopify Remix app and WooCommerce plugin that quotes Nigerian carriers and orchestrates dispatch and fulfilment.',
-    stack: ['Remix', 'Shopify', 'Prisma', 'WooCommerce'],
-    metrics: [],
-    originId: null,
-  },
-  {
     id: 'aura-engine',
     name: 'The Aura Engine',
     category: 'AI + WEB3',
@@ -228,63 +214,6 @@ export const systems: SystemBuild[] = [
     stack: ['OpenAI APIs', 'Twitter API', 'Algorand', 'Next.js'],
     metrics: [],
     originId: 'hiitown-founding-engineer',
-  },
-  {
-    id: 'wealthview-web',
-    name: 'Wealthview',
-    category: 'PROPTECH + LISTINGS',
-    tier: 'selected',
-    status: 'shipped',
-    date: { year: 2025, month: 1 },
-    period: careerPeriod({ id: 'wealthview-cto-consultant' }),
-    description:
-      'Dubai real-estate marketing and listings — off-plan and secondary, inquiries, referrals, Cloudinary media. Built in the Hiitown Fastify white-label factory.',
-    stack: ['Next.js', 'Cloudinary', 'Fastify'],
-    metrics: [],
-    originId: 'wealthview-cto-consultant',
-  },
-
-  /* ── EARLIER BUILDS ───────────────────────────────────────────────────── */
-  {
-    id: 'quickmed',
-    name: 'QuickMed',
-    category: 'POC LEAD',
-    tier: 'earlier',
-    status: 'prototype',
-    date: { year: 2020, month: 4 },
-    period: null,
-    description:
-      'Led a five-person team from healthcare concept to functional web prototype in Budapest, coordinating technical execution and delivery.',
-    stack: [],
-    metrics: [{ id: 'team', label: 'TEAM SIZE', value: '5', numeric: 5 }],
-    originId: null,
-  },
-  {
-    id: 'lifify',
-    name: 'Lifify',
-    category: 'MOBILE + BACKEND',
-    tier: 'earlier',
-    status: 'shipped',
-    date: { year: 2018, month: 11 },
-    period: null,
-    description: 'Mobile-app logic and backend components for a travel and logistics product.',
-    stack: [],
-    metrics: [],
-    originId: null,
-  },
-  {
-    id: 'drone-delivery',
-    name: 'Drone Delivery',
-    category: 'IOT PROTOTYPE',
-    tier: 'earlier',
-    status: 'prototype',
-    date: { year: 2017, month: 12 },
-    period: null,
-    description:
-      'Telemetry, leveling and heading-control systems built with Arduino, STM32 and Express.',
-    stack: ['Arduino', 'STM32', 'Express'],
-    metrics: [],
-    originId: null,
   },
 ];
 

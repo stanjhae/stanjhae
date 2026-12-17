@@ -1,12 +1,11 @@
 import { Box } from '@/components/primitives/Box';
 import { Entries, Head } from '@/components/Editorial';
 import { Selection } from '@/components/Selection';
-import Link from 'next/link';
-import { catalogue, lately } from '@/data/catalogue';
+import { catalogue } from '@/data/catalogue';
 import { meta } from '@/lib/metadata';
 export const metadata = meta({
   title: 'Things I Make',
-  description: 'Hiitown, Oops N Stuff and a selection of engineering projects.',
+  description: 'Hiitown, Oops N Stuff and The Aura Engine.',
   path: '/ventures',
 });
 export default function Make() {
@@ -15,29 +14,13 @@ export default function Make() {
       <Head
         first="Things I"
         last="Make"
-        description="From selling tickets in The Gambia to telling stories on YouTube."
+        description="A marketplace, an animated series and a way to reward online contributions."
       />
       <Selection />
       <Entries
-        title="More to explore"
-        entries={catalogue.filter(
-          (e) =>
-            e.section === 'ventures' &&
-            !e.featured &&
-            !['Past', 'Prototype'].includes(e.stage ?? ''),
-        )}
+        title="AI and blockchain"
+        entries={catalogue.filter((entry) => entry.section === 'ventures' && !entry.featured)}
       />
-      <Entries
-        title="Prototypes"
-        entries={lately.filter((e) => e.section === 'ventures' && e.stage === 'Prototype')}
-      />
-      <Entries
-        title="Past contributions & advisory work"
-        entries={lately.filter((e) => e.section === 'ventures' && e.stage === 'Past')}
-      />
-      <Link href="/unfinished" className="action">
-        See what’s still taking shape →
-      </Link>
     </Box>
   );
 }

@@ -12,10 +12,10 @@ import {
   type Entry,
   type Block,
 } from '@/data/catalogue';
-import { getSystem } from '@/data/systems';
-import { formatDateRange } from '@/lib/format';
+import { hiitownResults } from '@/data/results';
 import { readingTime } from '@/data/essays';
 import { Video } from '@/components/primitives/Video';
+import { CavalryNotes } from '@/components/CavalryNotes';
 import { Recording } from '@/components/Recording';
 import { identity } from '@/data/identity';
 import { pages } from '@/data/navigation';
@@ -70,13 +70,7 @@ function Paragraph({ block }: { block: Block }) {
   );
 }
 function Intro({ entry }: { entry: Entry }) {
-  const period = entry.role === 'Adviser' ? getSystem({ id: entry.id })?.period : null;
-  const label = [
-    kinds[entry.type],
-    entry.role,
-    entry.stage,
-    period ? formatDateRange(period) : dateLabel({ date: when(entry) }),
-  ]
+  const label = [kinds[entry.type], entry.role, entry.stage, dateLabel({ date: when(entry) })]
     .filter(Boolean)
     .join('  /  ');
   return (
@@ -141,7 +135,22 @@ export default async function Detail({ params }: Props) {
             </Box>
           )}
         </Box>
-        {entry.id === identity.cvReleaseId && <Recording placement="detail" />}
+        {entry.id === 'hiitown' && (
+          <Box as="dl" className="results project-results" aria-label="Hiitown results">
+            {hiitownResults.map(({ label, value }) => (
+              <Box key={label}>
+                <Box as="dt">{label}</Box>
+                <Box as="dd">{value}</Box>
+              </Box>
+            ))}
+          </Box>
+        )}
+        {entry.id === identity.cvReleaseId && (
+          <>
+            <Recording placement="detail" />
+            <CavalryNotes />
+          </>
+        )}
         {entry.release && <Release title={entry.title} release={entry.release} />}
         <Box id="story" className={cn('reading', { drop: entry.presentation?.dropCap })}>
           {entry.original && (

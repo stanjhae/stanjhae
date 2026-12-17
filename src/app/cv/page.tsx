@@ -3,7 +3,7 @@ import { Box } from '@/components/primitives/Box';
 import { Print } from '@/components/Controls';
 import { Recording } from '@/components/Recording';
 import { sortCareerLedger, allDeployments } from '@/data/deployments';
-import { getSystem } from '@/data/systems';
+import { results } from '@/data/results';
 import { education } from '@/data/education';
 import { arsenalCategories } from '@/data/arsenal';
 import { identity } from '@/data/identity';
@@ -16,16 +16,6 @@ export const metadata = meta({
   path: '/cv',
 });
 const labels = { primary: 'Employment', advisory: 'Advisory', venture: 'Venture' };
-
-const results = [
-  { system: 'teachbuddy', metric: 'devices', label: 'Active Android TV devices on TeachBuddy' },
-  { system: 'hiitown-events', metric: 'tickets', label: 'Tickets delivered through Hiitown' },
-  { system: 'hiitown-events', metric: 'events', label: 'Events supported by Hiitown' },
-].map(({ system, metric, label }) => {
-  const value = getSystem({ id: system })?.metrics.find((item) => item.id === metric)?.value;
-  if (!value) throw new Error('Missing CV metric ' + metric);
-  return { value, label };
-});
 
 function Actions() {
   return (
@@ -41,6 +31,19 @@ function Actions() {
 }
 export default function CV() {
   const hiring = identity.availableForWork;
+  const roles = sortCareerLedger({ deployments: allDeployments });
+  const sections = [
+    {
+      id: 'experience',
+      title: 'Professional Experience',
+      entries: roles.filter((role) => role.kind !== 'venture'),
+    },
+    {
+      id: 'founder',
+      title: 'Founder Experience',
+      entries: roles.filter((role) => role.kind === 'venture'),
+    },
+  ];
   return (
     <Box className="wrap inner cv">
       <Box className="cv-intro">
@@ -53,8 +56,8 @@ export default function CV() {
             Software engineer · Former CTO at OXygean
           </Box>
           <Box as="p">
-            I’ve spent over a decade building software, leading engineering teams and taking
-            products from an idea to hundreds of thousands of devices.
+            I’ve been writing software since 2014. Since then, I’ve led engineering teams,
+            architected platforms and shipped products used across hundreds of thousands of devices.
           </Box>
           <Box as="p">I’ve been a founder, a technical lead and a CTO. I still write code.</Box>
           <Box as="p">
@@ -137,31 +140,35 @@ export default function CV() {
           Explore all projects →
         </Link>
       </Box>
-      <Box as="h2" id="experience" tabIndex={-1}>
-        Experience
-      </Box>
-      {sortCareerLedger({ deployments: allDeployments }).map((d) => (
-        <Box as="section" key={d.id} className="spread">
-          <Box>
-            <Box as="p" className="label">
-              {labels[d.kind]}
-            </Box>
-            <Box as="p">{formatDateRange(d)}</Box>
+      {sections.map(({ id, title, entries }) => (
+        <Box key={id} className="career-group">
+          <Box as="h2" id={id} tabIndex={-1}>
+            {title}
           </Box>
-          <Box>
-            <Box as="h2">{d.company}</Box>
-            <Box as="p">
-              {d.role} · {d.location}
-            </Box>
-            {d.summary && <Box as="p">{d.summary}</Box>}
-            <Box as="ul">
-              {d.highlights.map((item) => (
-                <Box as="li" key={item}>
-                  {item}
+          {entries.map((d) => (
+            <Box as="section" key={d.id} className="spread">
+              <Box>
+                <Box as="p" className="label">
+                  {labels[d.kind]}
                 </Box>
-              ))}
+                <Box as="p">{formatDateRange(d)}</Box>
+              </Box>
+              <Box>
+                <Box as="h2">{d.company}</Box>
+                <Box as="p">
+                  {d.role} · {d.location}
+                </Box>
+                {d.summary && <Box as="p">{d.summary}</Box>}
+                <Box as="ul">
+                  {d.highlights.map((item) => (
+                    <Box as="li" key={item}>
+                      {item}
+                    </Box>
+                  ))}
+                </Box>
+              </Box>
             </Box>
-          </Box>
+          ))}
         </Box>
       ))}
       {!hiring && <Recording placement="cv" />}

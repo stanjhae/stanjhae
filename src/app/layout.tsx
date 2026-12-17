@@ -68,9 +68,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <nav aria-label="Footer">
                   <Link href="/about#contact">Get in touch</Link>
                   <Link href="/timeline">Timeline</Link>
-                  <Link href="/fragments">Fragments</Link>
                   <Link href="/figures">The Figures</Link>
-                  <Link href="/unfinished">The Unfinished</Link>
                   <Link href="/cv">Professional history</Link>
                   <Link href="/#follow">Follow</Link>
                   <ThemeSwitch />

@@ -2,70 +2,56 @@ import Link from 'next/link';
 import { Box } from '@/components/primitives/Box';
 import { Head } from '@/components/Editorial';
 import { identity } from '@/data/identity';
-import { dateLabel, lately, href, when } from '@/data/catalogue';
 import { meta } from '@/lib/metadata';
 export const metadata = meta({
-  title: 'Things I’m Doing',
-  description: 'Send for the Cavalry, building Hiitown, animated stories and essays.',
+  title: 'Now',
+  description: 'What I’m working on in December 2026.',
   path: '/now',
 });
 export default function Now() {
-  const changes = lately.filter((e) => e.section === 'now');
+  const pursuits = [
+    ...(identity.availableForWork
+      ? [
+          {
+            title: 'My next engineering role',
+            path: '/cv',
+            update:
+              'I’m looking for a role where I can lead a team and still write code. Somewhere along the way, I turned my CV into a rap song.',
+          } as const,
+        ]
+      : []),
+    {
+      title: 'Hiitown',
+      path: '/ventures/hiitown',
+      update:
+        'I’m working on the ticketing side of Hiitown, from buying a ticket on your phone to getting through the door with a QR code.',
+    },
+    {
+      title: 'Oops N Stuff',
+      path: '/ventures/oops-n-stuff',
+      update:
+        'The eight Oopsies are on YouTube. Now I’m figuring out which decisions in their stories to hand over to the audience.',
+    },
+    {
+      title: 'On the Nature of Things',
+      path: '/words/on-the-nature-of-things',
+      update:
+        'I’m writing a series of essays about human nature. I started with a question about love. Do we love people for the reasons we give, or do the reasons come later?',
+    },
+  ] as const;
   return (
     <Box className="wrap inner">
-      <Head
-        first="Things I’m"
-        last="Doing"
-        description="An occasional record of what’s been taking up space in my head."
-      />
-      <Box as="section" className="spread now-note">
-        <Box>
-          <Box as="h2" className="label accent">
-            On my desk
+      <Head first="" last="Now" description="17 December 2026" />
+      {pursuits.map(({ title, path, update }) => (
+        <Box as="section" key={path} className="spread now-note">
+          <Box as="h2">
+            <Link href={path}>{title} ↗</Link>
           </Box>
-          <Box as="p">17 December 2026</Box>
-        </Box>
-        <Box className="reading">
-          <Box as="p">I left my role as CTO at OXygean on 1 December.</Box>
-          <Box as="p">
-            Somewhere between{' '}
-            {identity.availableForWork && (
-              <>
-                looking for my next <Link href="/cv">engineering role</Link>,{' '}
-              </>
-            )}
-            working on <Link href="/ventures/hiitown">Hiitown</Link> and deciding which unfinished
-            idea to pick up next, I turned my CV into a rap song. It’s called{' '}
-            <Link href="/sound/send-for-the-cavalry">Send for the Cavalry</Link>.
+          <Box className="reading">
+            <Box as="p">{update}</Box>
           </Box>
-          <Box as="p">
-            I’m also experimenting with animated stories through{' '}
-            <Link href="/ventures/oops-n-stuff">Oops N Stuff</Link> and writing an essay series
-            called <Link href="/words/on-the-nature-of-things">On the Nature of Things</Link>.
-          </Box>
-          <Box as="p">My browser has an unreasonable number of tabs open.</Box>
-          <Link className="action" href="/unfinished">
-            The Unfinished →
-          </Link>
         </Box>
-      </Box>
-      <Box as="section" className="archive-notes">
-        <Box as="h2" className="label accent">
-          Recent changes
-        </Box>
-        {changes.map((e) => (
-          <Link key={e.id} href={href(e)} className="archive-item">
-            <Box as="span" className="label">
-              {dateLabel({ date: when(e) })}
-            </Box>
-            <Box>
-              <Box as="h3">{e.title}</Box>
-              <Box as="p">{e.description}</Box>
-            </Box>
-            <Box as="span">↗</Box>
-          </Link>
-        ))}
-      </Box>
+      ))}
     </Box>
   );
 }

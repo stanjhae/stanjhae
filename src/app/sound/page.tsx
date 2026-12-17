@@ -1,47 +1,21 @@
-import { Preview } from '@/components/Preview';
-import Link from 'next/link';
-import Image from 'next/image';
+import { CavalryNotes } from '@/components/CavalryNotes';
+import { Recording } from '@/components/Recording';
 import { Box } from '@/components/primitives/Box';
-import { Entries, Head } from '@/components/Editorial';
-import { catalogue } from '@/data/catalogue';
+import { Head } from '@/components/Editorial';
 import { meta } from '@/lib/metadata';
 export const metadata = meta({
   title: 'Music',
-  description: 'Recordings and releases from Stanjhae Music.',
+  description:
+    'Send for the Cavalry by Stanjhae Orji. Watch the video and read the lyrics and production credits.',
   path: '/sound',
+  image: '/art/cavalry.jpg',
 });
 export default function Sound() {
-  const sound = catalogue.filter((e) => e.section === 'sound');
   return (
     <Box className="wrap inner">
       <Head first="" last="Music" />
-      <Box className="spotlight">
-        <Image
-          src="/art/sound.webp"
-          className="sound-art"
-          alt="A vinyl record suspended over a breaking wave"
-          width={1024}
-          height={1024}
-          sizes="(max-width:740px) 90vw,40vw"
-          preload
-        />
-        <Box>
-          <Box as="p" className="label">
-            Music production
-          </Box>
-          <Box as="h2" className="title">
-            Stanjhae Music
-          </Box>
-          <Box as="p">The part of my life measured in bars.</Box>
-          <Preview track="coming-out" />
-        </Box>
-      </Box>
-      <Entries title="Releases" entries={sound.filter((e) => e.type === 'music')} />
-      <Entries title="In the works" entries={sound.filter((e) => e.type !== 'music')} />
-      <Preview track="what-i-meant" />
-      <Link className="action mt-8" href="/fragments/the-first-artist">
-        Read the fragment · The first artist →
-      </Link>
+      <Recording placement="feed" />
+      <CavalryNotes />
     </Box>
   );
 }

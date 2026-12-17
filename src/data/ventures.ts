@@ -19,7 +19,7 @@ export const ventures: Deployment[] = [
       'Turned business milestones into a delivery plan and set standards for automated releases, testing and security reviews.',
     ],
     stack: ['Next.js', 'Cloudinary', 'CI/CD', 'Testing', 'Security'],
-    systemIds: ['wealthview-web'],
+    systemIds: [],
   },
   {
     id: 'hiitown-founding-engineer',
