@@ -5,8 +5,9 @@ import { useState } from 'react';
 import { mdiArrowTopRight } from '@mdi/js';
 import { Box } from './primitives/Box';
 import { Icon } from './primitives/Icon';
-type Row = { url: Route; title: string; date: string; label: string };
-export function Feed({ rows }: { rows: Row[] }) {
+import { identity } from '@/data/identity';
+type Row = { id: string; url: Route; title: string; date: string; label: string };
+export function Feed({ rows, recording }: { rows: Row[]; recording: React.ReactNode }) {
   const [expanded, expand] = useState(false);
   const [filter, set] = useState('All');
   const categories = ['All', ...new Set(rows.map((row) => row.label))];
@@ -39,18 +40,22 @@ export function Feed({ rows }: { rows: Row[] }) {
       <Box aria-live="polite" className="sr-only">
         {visible.length} entries
       </Box>
-      {visible.slice(0, expanded ? undefined : 6).map((row) => (
-        <Link href={row.url} key={row.url} className="feed-line">
-          <Box as="span" className="label">
-            {row.date}
-          </Box>
-          <Box as="span">{row.title}</Box>
-          <Box as="span" className="label">
-            {row.label}
-          </Box>
-          <Icon path={mdiArrowTopRight} />
-        </Link>
-      ))}
+      {visible.slice(0, expanded ? undefined : 6).map((row) =>
+        row.id === identity.cvReleaseId ? (
+          <Box key={row.id}>{recording}</Box>
+        ) : (
+          <Link href={row.url} key={row.url} className="feed-line">
+            <Box as="span" className="label">
+              {row.date}
+            </Box>
+            <Box as="span">{row.title}</Box>
+            <Box as="span" className="label">
+              {row.label}
+            </Box>
+            <Icon path={mdiArrowTopRight} />
+          </Link>
+        ),
+      )}
       <Box className="actions">
         {visible.length > 6 && (
           <Box

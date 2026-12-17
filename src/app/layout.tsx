@@ -1,3 +1,5 @@
+import { Contact } from '@/components/Contact';
+import { Follow } from '@/components/Follow';
 import { ListeningRoom } from '@/components/primitives/Clip';
 import { hasAudio } from '@/components/Preview';
 import { Fragment } from 'react';
@@ -51,27 +53,32 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <AudioLayout>
             <main id="main">{children}</main>
           </AudioLayout>
-          <footer className="night">
-            <div className="wrap">
-              <div className="sign">
-                <Mark />
-                <p>
-                  Perpetually <em>unfinished.</em>
-                </p>
+          <footer>
+            <Contact>
+              <Follow />
+            </Contact>
+            <div className="night">
+              <div className="wrap">
+                <div className="sign">
+                  <Mark />
+                  <p>
+                    Perpetually <em>unfinished.</em>
+                  </p>
+                </div>
+                <nav aria-label="Footer">
+                  <Link href="/about#contact">Get in touch</Link>
+                  <Link href="/timeline">Timeline</Link>
+                  <Link href="/fragments">Fragments</Link>
+                  <Link href="/figures">The Figures</Link>
+                  <Link href="/unfinished">The Unfinished</Link>
+                  <Link href="/cv">Professional history</Link>
+                  <Link href="/#follow">Follow</Link>
+                  <ThemeSwitch />
+                  <a href="#top">
+                    Back to top <Icon path={mdiArrowUp} />
+                  </a>
+                </nav>
               </div>
-              <nav aria-label="Footer">
-                <Link href="/about#contact">Get in touch</Link>
-                <Link href="/timeline">Timeline</Link>
-                <Link href="/fragments">Fragments</Link>
-                <Link href="/figures">The Figures</Link>
-                <Link href="/unfinished">The Unfinished</Link>
-                <Link href="/cv">Professional history</Link>
-                <Link href="/#follow">Follow</Link>
-                <ThemeSwitch />
-                <a href="#top">
-                  Back to top <Icon path={mdiArrowUp} />
-                </a>
-              </nav>
             </div>
           </footer>
         </Providers>

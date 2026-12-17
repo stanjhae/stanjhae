@@ -60,3 +60,11 @@ Use the private store’s dashboard to manage the list. Record names are `subscr
 - Analytics are off. Setting COUNT_SECTIONS=1 at build time and runtime enables first-party section counts in server logs. The application logs a fixed event and a top-level section, with no query strings, entry slugs or visitor IDs. It respects DNT and GPC. Check the host's own logging policy separately before enabling it.
 
 See [implementation and QA](IMPLEMENTATION.md) and [asset and content requirements](ASSETS.md).
+
+## CV and hiring
+
+Edit `availableForWork` in [identity.ts](src/data/identity.ts), then rebuild and deploy. Turning it off keeps the CV, general contact and founder history, restores the date order in Lately and moves the musical CV below the experience ledger. Hiitown uses its existing featured rank and active stage. The track has month precision until a publication date is confirmed.
+
+Set `cvReleaseUrl` in the same file to the approved full YouTube watch or youtu.be URL after checking captions against the final audio. The empty setting serves the artwork with a written experience link. Verify playback, captions and full screen on a phone before announcing the track.
+
+The downloadable CV is an evergreen print of /cv. After career edits, print in Chrome to A4 at 100% with headers and footers off, 14 mm vertical and 15 mm side margins. Replace `public/Chijindu-Stanley-Orji-CV.pdf` and verify page breaks, dates and email. Changing availability alone needs no new PDF.

@@ -20,6 +20,9 @@ export function Selection({ includeStudio = false }: { includeStudio?: boolean }
           <Box as="p" className="label">
             {kinds[entry.type]} &nbsp;/&nbsp; {entry.tags[0]}
           </Box>
+          <Box as="p" className="creation-note">
+            {entry.description}
+          </Box>
         </Link>
       ))}
       {includeStudio && series && (
@@ -31,6 +34,9 @@ export function Selection({ includeStudio = false }: { includeStudio?: boolean }
           </Box>
           <Box as="p" className="label">
             Writing &nbsp;/&nbsp; Essay series
+          </Box>
+          <Box as="p" className="creation-note">
+            Read essays about love and the reasons we give for it.
           </Box>
         </Link>
       )}
@@ -51,6 +57,9 @@ export function Selection({ includeStudio = false }: { includeStudio?: boolean }
           </Box>
           <Box as="p" className="label">
             Sound &nbsp;/&nbsp; Production
+          </Box>
+          <Box as="p" className="creation-note">
+            Browse my recordings and the story behind each release.
           </Box>
         </Link>
       )}

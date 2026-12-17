@@ -1,3 +1,4 @@
+import { Recording } from '@/components/Recording';
 import Link from 'next/link';
 import Image from 'next/image';
 import { mdiArrowRight, mdiArrowBottomRight } from '@mdi/js';
@@ -6,20 +7,42 @@ import { Icon } from '@/components/primitives/Icon';
 import { Cover } from '@/components/Cover';
 import { Selection } from '@/components/Selection';
 import { Feed } from '@/components/Feed';
-import { Follow } from '@/components/Follow';
 
-import { dateLabel, href, lately, kinds, when } from '@/data/catalogue';
+import { identity } from '@/data/identity';
+import { orderFeed } from '@/data/campaign';
+import { catalogue, dateLabel, href, lately, kinds, when } from '@/data/catalogue';
 import { meta } from '@/lib/metadata';
 
 export const metadata = meta({
-  title: 'stanjhae. A person, in progress.',
-  description: 'Some things I think about. Some things I make. Some things I’m still figuring out.',
+  title: 'Stanjhae Orji — Engineer, Founder, Musician & Writer',
+  description:
+    'I make things. Some run on code. Some run on beats. Some are just thoughts that got out of hand.',
   path: '/',
 });
 export default function Index() {
+  const project = catalogue.find(
+    (entry) => entry.id === identity.currentProjectId && entry.stage === 'Active',
+  );
   return (
     <>
       <Cover />
+      {project && (
+        <Link className="building wrap" href={href(project)}>
+          <Box as="strong">Currently building</Box> · {project.title} — Helping organisers sell
+          tickets to their own audience. ↗
+        </Link>
+      )}
+      <Feed
+        recording={<Recording placement="feed" />}
+        rows={orderFeed({ entries: lately, available: identity.availableForWork }).map((entry) => ({
+          id: entry.id,
+          url: href(entry),
+          title: entry.title,
+          date: dateLabel({ date: when(entry) }),
+          label: kinds[entry.type],
+        }))}
+      />
+
       <Box as="section" id="selected" className="night">
         <Box className="wrap pad">
           <Box className="section-heading">
@@ -33,14 +56,6 @@ export default function Index() {
           <Selection includeStudio />
         </Box>
       </Box>
-      <Feed
-        rows={lately.map((entry) => ({
-          url: href(entry),
-          title: entry.title,
-          date: dateLabel({ date: when(entry) }),
-          label: kinds[entry.type],
-        }))}
-      />
       <Box as="a" className="burrow wrap" href="/rabbit-hole">
         <Image
           src="/art/hare.webp"
@@ -63,7 +78,6 @@ export default function Index() {
           </Box>
         </Box>
       </Box>
-      <Follow />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { Box } from '@/components/primitives/Box';
 import { Print } from '@/components/Controls';
-import { Head } from '@/components/Editorial';
+import { Recording } from '@/components/Recording';
 import { sortCareerLedger, allDeployments } from '@/data/deployments';
 import { systems } from '@/data/systems';
 import { education } from '@/data/education';
@@ -9,18 +9,97 @@ import { identity } from '@/data/identity';
 import { formatDateRange, formatMonthStamp } from '@/lib/format';
 import { meta } from '@/lib/metadata';
 export const metadata = meta({
-  title: 'Professional history',
+  title: 'Stanjhae Orji — Software Engineer & Former CTO',
+  image: '/art/cavalry.jpg',
   description: 'Chijindu Stanley Orji’s engineering work, leadership, ventures and education.',
   path: '/cv',
 });
 const labels = { primary: 'Employment', advisory: 'Advisory', venture: 'Venture' };
+
+function Actions() {
+  return (
+    <Box className="actions cv-actions">
+      <Box as="a" className="download" download href="/Chijindu-Stanley-Orji-CV.pdf">
+        Download CV (PDF) ↓
+      </Box>
+      <Box as="a" className="action" href={'mailto:' + identity.email}>
+        Email me ↗
+      </Box>
+    </Box>
+  );
+}
 export default function CV() {
+  const hiring = identity.availableForWork;
   return (
     <Box className="wrap inner cv">
-      <Head first="Professional" last="history" />
-      <Box className="cv-by">
-        <Box as="h2">{identity.name}</Box>
-        <Print />
+      <Box className="cv-intro">
+        <Box>
+          <Box as="p" className="label accent">
+            Stanjhae Orji
+          </Box>
+          <Box as="h1">{identity.name}</Box>
+          <Box as="p" className="profession">
+            Software engineer · Former CTO at OXygean
+          </Box>
+          <Box as="p">
+            I’ve spent over a decade building software and leading engineering teams. I still like
+            writing the code myself.
+          </Box>
+          <Box as="p">
+            {identity.location}
+            {hiring && (
+              <Box as="span" className="search">
+                {' '}
+                · Available immediately · Open to remote work and relocation
+              </Box>
+            )}
+          </Box>
+          <Box as="a" className="email" href={'mailto:' + identity.email}>
+            {identity.email}
+          </Box>
+          <Actions />
+          {hiring && (
+            <Box className="search roles">
+              <Box as="p">
+                <Box as="strong">Engineering</Box> · Founding Engineer, Staff Engineer, Principal
+                Engineer, Forward Deployed Engineer
+              </Box>
+              <Box as="p">
+                <Box as="strong">Leadership</Box> · Head of Engineering, hands-on CTO
+              </Box>
+            </Box>
+          )}
+          <Box as="a" href="#experience" className="action skip-cv">
+            Skip to experience ↓
+          </Box>
+        </Box>
+        {hiring && <Recording placement="cv" />}
+      </Box>
+      <Box className="evidence">
+        <Box>
+          <Box as="h3">Android TV</Box>
+          <Box as="p">
+            Lessons needed to keep working on unreliable connections. I built offline sync and
+            encrypted local storage for TeachBuddy, which scaled to 500,000+ active devices.
+          </Box>
+        </Box>
+        <Box>
+          <Box as="h3">Payments</Box>
+          <Box as="p">
+            At Cashew, I built the buy now, pay later flows for shoppers and the content management
+            system merchants used alongside them.
+          </Box>
+        </Box>
+        <Box>
+          <Box as="h3">Asset tracking</Box>
+          <Box as="p">
+            I built Mapbox views so Track24 teams could follow assets in real time, then led the
+            frontend team through delivery of Atlas V1.
+          </Box>
+        </Box>
+      </Box>
+      <Box as="h2" id="experience" tabIndex={-1}>
+        Experience
       </Box>
       {sortCareerLedger({ deployments: allDeployments }).map((d) => (
         <Box as="section" key={d.id} className="spread">
@@ -46,6 +125,7 @@ export default function CV() {
           </Box>
         </Box>
       ))}
+      {!hiring && <Recording placement="cv" />}
       <Box as="section" id="builds" className="spread">
         <Box as="h2">Selected builds</Box>
         <Box>
@@ -85,6 +165,17 @@ export default function CV() {
           ))}
         </Box>
       </Box>
+
+      <Box className="profiles">
+        <Box as="a" href={identity.github}>
+          github.com/stanjhae
+        </Box>
+        <Box as="a" href={identity.linkedin}>
+          linkedin.com/in/stanjhae
+        </Box>
+      </Box>
+      <Actions />
+      <Print />
     </Box>
   );
 }

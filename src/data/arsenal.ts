@@ -9,12 +9,7 @@ import {
   mdiToolboxOutline,
 } from '@mdi/js';
 
-import type {
-  AiAugmentationBlock,
-  ArsenalCategory,
-  CapabilityBlock,
-  CoreStrength,
-} from './types';
+import type { AiAugmentationBlock, ArsenalCategory, CapabilityBlock, CoreStrength } from './types';
 
 /** TECHNICAL ARSENAL — CV groupings, completed from owned source repos. */
 export const arsenalCategories: ArsenalCategory[] = [
@@ -24,12 +19,12 @@ export const arsenalCategories: ArsenalCategory[] = [
     code: 'LC',
     iconPath: mdiCodeTags,
     items: [
-      'Python',
       'TypeScript',
       'JavaScript',
       'React',
       'React Native',
       'Next.js',
+      'Python',
       'Expo',
       'NativeWind',
       'Remix',
@@ -47,13 +42,13 @@ export const arsenalCategories: ArsenalCategory[] = [
     iconPath: mdiServerNetwork,
     items: [
       'Node.js',
+      'NestJS',
+      'PostgreSQL',
       'Express',
       'Fastify',
-      'NestJS',
       'REST',
       'tRPC',
       'MongoDB',
-      'PostgreSQL',
       'Supabase',
       'Redis',
       'Drizzle',
@@ -85,7 +80,7 @@ export const arsenalCategories: ArsenalCategory[] = [
     code: 'PL',
     iconPath: mdiToolboxOutline,
     items: [
-      'Cloud Run',
+      'Google Cloud Run',
       'AWS EKS',
       'Docker',
       'Cloud Tasks',

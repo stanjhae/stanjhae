@@ -13,6 +13,7 @@ import {
   type Block,
 } from '@/data/catalogue';
 import { readingTime } from '@/data/essays';
+import { Recording } from '@/components/Recording';
 import { identity } from '@/data/identity';
 import { pages } from '@/data/navigation';
 import { Box } from '@/components/primitives/Box';
@@ -108,6 +109,7 @@ export default async function Detail({ params }: Props) {
             </Box>
           )}
         </Box>
+        {entry.id === identity.cvReleaseId && <Recording placement="detail" />}
         {entry.release && <Release title={entry.title} release={entry.release} />}
         <Box className={cn('reading', { drop: entry.presentation?.dropCap })}>
           {entry.original && (

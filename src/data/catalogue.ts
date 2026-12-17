@@ -71,7 +71,22 @@ export type Entry = {
 };
 
 const appStore = 'https://apps.apple.com/us/app/hiitown/id1540507642';
+export const cavalry = {
+  id: 'send-for-the-cavalry',
+  slug: 'send-for-the-cavalry',
+  title: 'Send for the Cavalry',
+  description: 'I was going to attach my CV. I got a little carried away.',
+  section: 'sound',
+  type: 'music',
+  status: 'published',
+  visibility: 'public',
+  activity: '2026-12',
+  tags: ['Rap', 'Engineering'],
+  seo: { image: '/art/cavalry.jpg' },
+  related: ['hiitown'],
+} satisfies Entry;
 const records: Entry[] = [
+  cavalry,
   {
     id: 'love',
     slug: 'everything-is-conditional-on-love',
@@ -126,7 +141,7 @@ const records: Entry[] = [
     type: 'venture',
     title: 'Hiitown',
     description:
-      'From The Gambia to Liberia, a place to find a gig, get through the door and decide where to eat afterwards.',
+      'Event organisers can sell tickets online, send them by WhatsApp and scan QR codes at the door.',
     status: 'published',
     visibility: 'public',
     role: 'Founder',
@@ -165,7 +180,7 @@ const records: Entry[] = [
     section: 'ventures',
     type: 'venture',
     title: 'Oops N Stuff',
-    description: 'Stories on YouTube, with characters I’d like to follow off the screen.',
+    description: 'Watch our original characters come to life in stories on YouTube.',
     status: 'published',
     visibility: 'public',
     stage: 'Active',
@@ -189,7 +204,8 @@ const records: Entry[] = [
     section: 'ventures',
     type: 'experiment',
     title: 'Own This Hour',
-    description: 'What would you pay for the rest of this hour?',
+    description:
+      'Bid on a public clock in Dubai to hold the rest of the hour until someone outbids you.',
     status: 'published',
     visibility: 'public',
     tags: ['Time', 'Auctions'],

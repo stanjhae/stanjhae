@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
 import { mdiClose, mdiMenu, mdiArrowBottomRight } from '@mdi/js';
+import { identity } from '@/data/identity';
 import { navigation } from '@/data/navigation';
 import { Box } from './primitives/Box';
 import { Icon } from './primitives/Icon';
@@ -30,7 +31,28 @@ export function Header() {
       <Link href="/" aria-label="stanjhae index" className="brand" onClick={() => setOpen(false)}>
         <Mark />
       </Link>
-      <Box as="a" href="/rabbit-hole" title="Open a random piece" className="rabbit">
+      <Box className="profile-links">
+        {identity.availableForWork && (
+          <Link href="/cv" onClick={() => setOpen(false)}>
+            <Box as="span" aria-hidden="true" className="status-dot" />
+            Available for work
+          </Link>
+        )}
+        <Link
+          href="/cv"
+          aria-current={path === '/cv' ? 'page' : undefined}
+          onClick={() => setOpen(false)}
+        >
+          CV
+        </Link>
+      </Box>
+      <Box
+        as="a"
+        href="/rabbit-hole"
+        aria-label="The Rabbit Hole"
+        title="Open a random piece"
+        className="rabbit"
+      >
         <Spiral />
         The Rabbit Hole
         <Icon path={mdiArrowBottomRight} />

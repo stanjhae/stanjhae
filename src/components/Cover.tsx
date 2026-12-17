@@ -11,59 +11,84 @@ import { Wordmark } from './primitives/Wordmark';
 
 export function Cover() {
   const [index, select] = useState(0);
-  const plate = plates[index];
+  const plate = plates[index - 1];
   return (
     <Box as="section" aria-label="Introduction" className="wrap cover">
       <Box className="intro">
         <Box as="h1">
           <Wordmark />
         </Box>
+        <Box as="p" className="by-name">
+          Stanjhae Orji · Engineer, founder, musician and writer
+        </Box>
         <Box as="p" className="statement">
-          I have no intention
-          <Box as="br" /> of being just <Box as="em">one thing.</Box>
+          I make <Box as="em">things.</Box>
         </Box>
         <Box as="p" className="support">
-          Some things I think about. Some things I make.
-          <Box as="br" /> Some things I’m still figuring out.
+          Some run on code. Some run on beats. <Box as="br" />
+          Some are just thoughts that got out of hand.
+        </Box>
+        <Box className="actions">
+          <Link href="#selected" className="action">
+            See what I’m building <Icon path={mdiArrowDown} />
+          </Link>
+          <Link href="/cv" className="action">
+            View my CV <Icon path={mdiArrowRight} />
+          </Link>
         </Box>
       </Box>
-      <Box className="plate">
-        <Image
-          key={plate.file}
-          src={'/art/' + plate.file + '.webp'}
-          width={1254}
-          height={1254}
-          sizes="(max-width: 740px) 82vw, 46vw"
-          alt={plate.alt}
-          preload={index === 0}
-          loading={index === 0 ? undefined : 'eager'}
-        />
-      </Box>
+      {!plate ? (
+        <Box className="portrait">
+          <Image
+            src="/art/portrait.webp"
+            alt="Stanjhae smiling, hands on hips"
+            width={230}
+            height={575}
+            unoptimized
+            preload
+          />
+        </Box>
+      ) : (
+        <Box className="plate">
+          <Image
+            key={plate.file}
+            src={'/art/' + plate.file + '.webp'}
+            width={1254}
+            height={1254}
+            sizes="(max-width: 740px) 82vw, 46vw"
+            alt={plate.alt}
+            loading="eager"
+          />
+        </Box>
+      )}
       <Box className="cover-foot">
-        <Box as="a" href="#selected" className="scroll label">
-          <Icon path={mdiArrowDown} /> Scroll to explore
-        </Box>
         <Box className="caption" as="fieldset" aria-label="Cover artwork">
           <Box as="p" aria-live="polite" className="label">
-            <Link
-              href={{ pathname: '/figures', hash: plate.file }}
-              className="plate-link"
-              aria-label={'Fig. ' + plate.number + ' · ' + plate.name + ' — The Figures'}
-            >
-              Fig. {plate.number} <Box as="span" /> {plate.name}
-            </Link>
+            {!plate ? (
+              <Link className="plate-link" href="/about">
+                Self-portrait <Box as="span" /> Stanjhae
+              </Link>
+            ) : (
+              <Link
+                href={{ pathname: '/figures', hash: plate.file }}
+                className="plate-link"
+                aria-label={'Fig. ' + plate.number + ' · ' + plate.name + ' — The Figures'}
+              >
+                Fig. {plate.number} <Box as="span" /> {plate.name}
+              </Link>
+            )}
           </Box>
           <Box
             as="button"
             aria-label="Previous artwork"
-            onClick={() => select((index + plates.length - 1) % plates.length)}
+            onClick={() => select((index + plates.length) % (plates.length + 1))}
           >
             <Icon path={mdiArrowLeft} />
           </Box>
           <Box
             as="button"
             aria-label="Next artwork"
-            onClick={() => select((index + 1) % plates.length)}
+            onClick={() => select((index + 1) % (plates.length + 1))}
           >
             <Icon path={mdiArrowRight} />
           </Box>

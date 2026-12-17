@@ -18,6 +18,7 @@ export function buildContentSecurityPolicy({ production }: { production: boolean
     production ? "connect-src 'self'" : "connect-src 'self' ws: wss:",
     "worker-src 'self' blob:",
     "media-src 'self'",
+    'frame-src https://www.youtube-nocookie.com',
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' mailto:",
