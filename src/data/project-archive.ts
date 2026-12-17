@@ -41,7 +41,7 @@ const notes: {
           'If people know what earns a reward, how long before they start writing for the scorer?',
       },
     ],
-    related: ['earth-income'],
+    related: ['hiitown'],
   },
 ];
 export const projectArchive: Entry[] = notes.map(

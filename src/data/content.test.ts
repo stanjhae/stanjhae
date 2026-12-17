@@ -4,9 +4,8 @@ import { writing } from './writing';
 import { projectArchive } from './project-archive';
 import { getDeployment } from './deployments';
 import { getSystem } from './systems';
-it('includes the six public Medium stories as dated local notes', () => {
-  expect(writing).toHaveLength(6);
-  expect(new Set(writing.map((e) => e.original)).size).toBe(6);
+it('keeps only the selected Medium story in the dated archive', () => {
+  expect(writing.map((entry) => entry.id)).toEqual(['economy']);
   for (const entry of writing) {
     expect(entry.original).toMatch(/^https:\/\/(stanjhae\.)?medium\.com\//);
     expect(entry.published).toMatch(/^20\d\d-\d\d-\d\d$/);
@@ -31,6 +30,9 @@ it('keeps earlier contributions and experiments distinct from owned ventures', (
 it('keeps unpublished projects outside all linked public work', () => {
   for (const entry of catalogue) {
     expect(['fashion-leaderboard', 'playdate']).not.toContain(entry.id);
+    for (const id of entry.related ?? []) {
+      expect(catalogue.some((candidate) => candidate.id === id)).toBe(true);
+    }
     expect(entry.description.trim().length).toBeGreaterThan(0);
     expect(entry.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   }
