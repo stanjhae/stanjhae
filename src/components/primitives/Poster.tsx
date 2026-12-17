@@ -70,13 +70,6 @@ export function Poster({ entry }: { entry: Entry }) {
           <br /> Things<span>stanjhae</span>
         </div>
       )}
-      {type === 'last' && (
-        <div className="last">
-          The last
-          <br />
-          word<span>.</span>
-        </div>
-      )}
     </div>
   );
 }

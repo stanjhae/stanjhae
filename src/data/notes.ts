@@ -11,12 +11,12 @@ export const notes: Entry[] = [
     tags: ['This site'],
     status: 'published',
     visibility: 'public',
-    related: ['hiitown', 'nature', 'last'],
+    related: ['hiitown', 'nature'],
     description:
       'Today I put a new version of this site online. My CV is still here. It’s got a much smaller room.',
     body: [
       'It used to be very easy to tell what I did for a living from my homepage. Try working out from that same page whether I’d ever written satire.',
-      'Now you can start with an essay, end up at an auction for the last word, and find the CV if you were genuinely looking for it. I’m curious where people will go first.',
+      'Now you can start with an essay, end up at an auction for the rest of the hour, and find the CV if you were genuinely looking for it. I’m curious where people will go first.',
     ],
   },
   {

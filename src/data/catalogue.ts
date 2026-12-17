@@ -57,7 +57,7 @@ export type Entry = {
   featured?: number;
   seo?: { title?: string; description?: string; image?: string };
   presentation?: {
-    poster?: 'ticket' | 'oops' | 'hour' | 'record' | 'book' | 'last';
+    poster?: 'ticket' | 'oops' | 'hour' | 'record' | 'book';
     dropCap?: boolean;
   };
   release?: {
@@ -212,30 +212,11 @@ const records: Entry[] = [
     featured: 3,
     presentation: { poster: 'hour' },
     links: [{ label: 'See the clock', url: 'https://ownthishour.com' }],
-    related: ['last', 'earth'],
+    related: ['earth'],
     body: [
       'A public clock in Dubai has one hour up for grabs. The highest bidder holds it until someone outbids them or the next hour begins.',
       'At twelve, there’s a whole hour left to own. By half past, the clock is offering half as much. How much is it worth if somebody else wants it too?',
       'Bid at 12:59 and you might find yourself the proud owner of a very expensive minute.',
-    ],
-  },
-  {
-    id: 'last',
-    slug: 'last-word',
-    section: 'ventures',
-    type: 'experiment',
-    title: 'Last Word',
-    description: 'One message at a time. Whoever pays more gets the last word.',
-    status: 'published',
-    visibility: 'public',
-    tags: ['Auctions', 'Language'],
-    related: ['hour', 'economy'],
-    presentation: { poster: 'last' },
-    links: [{ label: 'See who’s winning', url: 'https://lastword.rocks' }],
-    body: [
-      'There’s a throne, a price and a graveyard. A new bid replaces the reigning message. The old one gets a tombstone recording how long it lasted.',
-      'The price of having the last word keeps going up.',
-      'Once somebody replies, the previous winner has paid to be wrong about one thing. They didn’t get the last word.',
     ],
   },
   {

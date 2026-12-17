@@ -19,7 +19,7 @@ const notes: {
       'I tried to give a small language model three jobs. Read the mood of a message, work out what the sender wants, then pick a reply from a set of sixteen.',
       'I fine-tuned DistilBERT for the experiment. The aim was to run it on a device. It stayed a prototype and never handled production messages for OXygean.',
     ],
-    related: ['last', 'moonfire'],
+    related: ['moonfire'],
   },
   {
     id: 'trippa',
@@ -39,7 +39,7 @@ const notes: {
       'The Aura Engine took posts on Twitter and used a language model to score them. Those scores went into a ledger that connected engagement to rewards on Algorand.',
       'There’s a question hiding in the scoring. If people know what earns a reward, how long before they start writing for the scorer?',
     ],
-    related: ['last', 'earth-income'],
+    related: ['earth-income'],
   },
   {
     id: 'wealthview-web',

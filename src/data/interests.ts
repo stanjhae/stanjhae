@@ -5,7 +5,7 @@ const subjects = [
   { name: 'Ideas', ids: ['love', 'nature', 'economy', 'first-artist'] },
   { name: 'Money', ids: ['economy', 'earth-income', 'hour'] },
   { name: 'Play', ids: ['hour', 'moonfire', 'oops'] },
-  { name: 'Stories', ids: ['oops', 'moonfire', 'last'] },
+  { name: 'Stories', ids: ['oops', 'moonfire'] },
   { name: 'Places', ids: ['moonfire', 'hiitown', 'second-map'] },
   { name: 'Music', ids: ['hiitown', 'send-for-the-cavalry', 'first-artist'] },
 ];

@@ -26,9 +26,7 @@ export default function About() {
           </Box>
           <Box as="p">
             I keep coming back to the things people agree to believe in. A border. A currency. The
-            idea that winning an argument means getting{' '}
-            <Link href="/ventures/last-word">the last word</Link>. I put that last one up for
-            auction.
+            idea that you can <Link href="/ventures/own-this-hour">own an hour</Link>.
           </Box>
           <Box as="p">
             Then there’s <Link href="/ventures/hiitown">Hiitown</Link>. Somebody has bought a

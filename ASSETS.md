@@ -18,7 +18,7 @@
 
 - The original repository at 326f797 provides CV records, education, projects, roles and contact details. The supplied brief provides the identity, interests, section names, new concepts and intended direction.
 - [Hiitown in The Gambia](https://hiitown.com/gambia), [Hiitown in Liberia](https://hiitown.com/liberia) and [version history](https://apps.apple.com/us/app/hiitown/id1540507642) inform the business profile and two activity dates. The feed uses the App Store dates of versions 2.0.0 and 2.0.6.
-- [Last Word](https://lastword.rocks) and [Own This Hour](https://ownthishour.com/about) provide the public mechanics. No transient bids or participant data were copied.
+- [Own This Hour](https://ownthishour.com/about) provides the public mechanics. No transient bids or participant data were copied.
 - The [author feed](https://medium.com/feed/@stanjhae) supplied the story titles, links and dates. Each item links to its specific source.
 - [A Satirical Economy](https://stanjhae.medium.com/a-satirical-economy-penipsode-one-cf3c6c875e07) and [Earth 2](https://medium.com/welcometoearth2/happy-new-year-and-happy-new-earth-2-5f6105d4df1e) provide publication dates and originals. The brief quotation links back to its author.
 - Inter and Newsreader are self-hosted Latin variable fonts with their OFL notices in src/app/fonts.

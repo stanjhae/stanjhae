@@ -14,7 +14,7 @@ export const fragments: Entry[] = [
     visibility: 'public',
     published: '2026-12-13',
     tags: ['Incentives'],
-    related: ['aura-engine', 'last'],
+    related: ['aura-engine'],
   },
   {
     id: 'first-artist',

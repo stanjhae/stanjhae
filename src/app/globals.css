@@ -525,8 +525,7 @@ footer nav {
   color: var(--paper);
   aspect-ratio: 1;
 }
-.book,
-.last {
+.book {
   font: 450 19cqw/0.87 var(--serif);
   letter-spacing: -0.06em;
 }
@@ -535,13 +534,6 @@ footer nav {
   display: block;
   margin-top: 9cqw;
   letter-spacing: -0.05em;
-}
-[data-poster='last'] {
-  background: var(--obsidian);
-  color: var(--paper);
-}
-.last span {
-  color: var(--crimson);
 }
 [data-poster='record'] {
   background: var(--paper);
