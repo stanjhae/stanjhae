@@ -1,7 +1,6 @@
 import type { Entry } from './catalogue';
 
-// The dates refer to the notebook entries. Each of these first three excerpts
-// links back to the published page where it appeared.
+// Dates refer to notebook entries. Related links connect them to public work.
 export const fragments: Entry[] = [
   {
     id: 'the-scorer',
@@ -28,7 +27,7 @@ export const fragments: Entry[] = [
     visibility: 'public',
     published: '2026-12-13',
     tags: ['Music'],
-    related: ['ravevar', 'creator-aje'],
+    related: ['send-for-the-cavalry'],
   },
   {
     id: 'second-map',

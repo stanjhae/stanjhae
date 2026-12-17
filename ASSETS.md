@@ -10,7 +10,7 @@
 | Experiments | CSS clock and typographic posters are editorial stand-ins. Send approved screenshots, dates and role credits if available. |
 | Playdate and Fashion Leaderboard | Private catalogue stubs only. Confirm canonical links, a description, ownership or contribution, dates and whether still involved. |
 | Writing | Six archive notes link to Medium. [Everything Is Conditional on Love](https://stanjhae.medium.com/everything-is-conditional-on-love-16ea0236e224) opens On the Nature of Things. |
-| Music | Supply authorised previews, cover files, captions, release titles and dates, credits, platform URLs and lyric rights. The vinyl collage is editorial art. RAVEVAR is described as a label concept. |
+| Music | Supply authorised previews, cover files, captions, release titles and dates, credits, platform URLs and lyric rights. The vinyl collage is editorial art. |
 | CV and contact | The OXygean role ended on 1 December 2026, confirmed directly by Stanley. Review the remaining open-ended roles, the existing public email and social links. The old PDF contains a phone number and is excluded from the new public tree. Supply a sanitised PDF if a fixed download is preferred to printing /cv. |
 | Distribution | RSS works now. Email signup uses private Vercel Blob storage. Mailing and unsubscribe requests are handled manually. Section counts are disabled unless explicitly configured. |
 

@@ -38,8 +38,7 @@ export default function Now() {
           <Box as="p">
             I’m also wondering which <Link href="/ventures/oops-n-stuff">Oops N Stuff</Link>{' '}
             characters would survive a move from a video into a game. That question has some
-            competition from <Link href="/words/on-the-nature-of-things">an essay series</Link> and{' '}
-            <Link href="/sound/ravevar">an idea for a record label</Link>.
+            competition from <Link href="/words/on-the-nature-of-things">an essay series</Link>.
           </Box>
           <Link className="action" href="/unfinished">
             The Unfinished →

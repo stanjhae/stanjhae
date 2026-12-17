@@ -105,7 +105,7 @@ export const systems: SystemBuild[] = [
     date: null,
     period: { start: { year: 2022 }, end: null },
     description:
-      'One monorepo: shared design and domain packages.\n\nExpress for the Hiitown marketplace, Fastify tenants on Cloud Run for Wealthview, Creator Aje and partner brands, media on Cloudflare / Cloudinary.',
+      'One monorepo: shared design and domain packages.\n\nExpress for the Hiitown marketplace, Fastify tenants on Cloud Run for Wealthview and partner brands, media on Cloudflare / Cloudinary.',
     stack: [
       'Turborepo',
       'pnpm',
@@ -238,20 +238,6 @@ export const systems: SystemBuild[] = [
     stack: ['OpenAI APIs', 'Twitter API', 'Algorand', 'Next.js'],
     metrics: [],
     originId: 'hiitown-founding-engineer',
-  },
-  {
-    id: 'creator-aje',
-    name: 'The Creator Aje',
-    category: 'CONTENT + SEO',
-    tier: 'selected',
-    status: 'shipped',
-    date: { year: 2025, month: 2 },
-    period: null,
-    description:
-      'A separate brand on Hiitown monorepo technology — Next.js, shared design / blog / SEO packages, Fastify tenant and Cloudinary.\n\nNot the Hiitown marketplace.',
-    stack: ['Next.js', 'Fastify', 'Cloudinary'],
-    metrics: [],
-    originId: null,
   },
   {
     id: 'wealthview-web',

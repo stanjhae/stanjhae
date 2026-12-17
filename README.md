@@ -42,7 +42,7 @@ Add dated updates to `src/data/notes.ts` and revise the dated introduction in `s
 Add only authorised, pre-cut 25–30 second MP3 clips in `public/audio/`. The full file is publicly downloadable. Add matching English WebVTT captions beside each clip using the same basename and the `.vtt` extension. Rebuild to reveal each play button. One native audio player stays mounted during Next.js navigation. Full document loads and external links end playback. No player mounts until audio is available.
 
 - `food-for-thought.mp3` and `coming-out.mp3` appear on the Stanjhae Music card.
-- `what-i-meant.mp3` appears with RAVEVAR in the In the works section.
+- `what-i-meant.mp3` appears below the music listings.
 
 ## Follow the evolution
 

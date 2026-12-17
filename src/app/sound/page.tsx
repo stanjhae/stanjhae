@@ -7,7 +7,7 @@ import { catalogue } from '@/data/catalogue';
 import { meta } from '@/lib/metadata';
 export const metadata = meta({
   title: 'Things I Hear',
-  description: 'Stanjhae Music and the beginnings of RAVEVAR.',
+  description: 'Recordings and releases from Stanjhae Music.',
   path: '/sound',
 });
 export default function Sound() {
@@ -32,10 +32,7 @@ export default function Sound() {
           <Box as="h2" className="title">
             Stanjhae Music
           </Box>
-          <Box as="p">
-            The part of my life measured in bars. I’m also exploring what it would take to run an
-            independent label.
-          </Box>
+          <Box as="p">The part of my life measured in bars.</Box>
           <Preview track="food-for-thought" />
           <Preview track="coming-out" />
         </Box>

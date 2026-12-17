@@ -14,7 +14,6 @@ const questions = [
     id: 'nature',
     question: 'Which of the things we take for granted would survive a second look?',
   },
-  { id: 'ravevar', question: catalogue.find((entry) => entry.id === 'first-artist')?.description },
 ];
 export default function Unfinished() {
   const retired = catalogue.filter((entry) => entry.retirement?.reason.trim());

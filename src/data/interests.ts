@@ -5,9 +5,9 @@ const subjects = [
   { name: 'Ideas', ids: ['love', 'nature', 'economy', 'first-artist'] },
   { name: 'Money', ids: ['economy', 'earth-income', 'hour'] },
   { name: 'Play', ids: ['hour', 'moonfire', 'oops'] },
-  { name: 'Stories', ids: ['oops', 'creator-aje', 'last'] },
-  { name: 'Places', ids: ['creator-aje', 'hiitown', 'second-map'] },
-  { name: 'Music', ids: ['hiitown', 'ravevar', 'first-artist'] },
+  { name: 'Stories', ids: ['oops', 'moonfire', 'last'] },
+  { name: 'Places', ids: ['moonfire', 'hiitown', 'second-map'] },
+  { name: 'Music', ids: ['hiitown', 'send-for-the-cavalry', 'first-artist'] },
 ];
 export const interests = subjects.map(({ name, ids }) => ({
   name,

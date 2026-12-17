@@ -42,16 +42,6 @@ const notes: {
     related: ['last', 'earth-income'],
   },
   {
-    id: 'creator-aje',
-    topic: 'Publishing',
-    description: 'A publishing site with some unlikely relatives in ticketing and delivery.',
-    body: [
-      'The Creator Aje has its own identity. Underneath, its publishing tools share a home with the code that powers Hiitown.',
-      'The parts that travelled well were small ones, like the way a page describes itself to a search engine or an editor adds a photograph to a story.',
-    ],
-    related: ['hiitown', 'wealthview-web'],
-  },
-  {
     id: 'wealthview-web',
     role: 'Adviser',
     topic: 'Property',
@@ -60,7 +50,7 @@ const notes: {
       'As a technical adviser to Wealthview Real Estate, I helped plan how listings and the customer database would fit together. The catalogue covered both planned developments and existing homes.',
       'The work included setting up a delivery plan and the checks the team would use when publishing changes.',
     ],
-    related: ['creator-aje', 'earth-land'],
+    related: ['earth-land'],
   },
   {
     id: 'quickmed',

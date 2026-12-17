@@ -185,7 +185,7 @@ const records: Entry[] = [
     visibility: 'public',
     stage: 'Active',
     tags: ['Entertainment', 'Storytelling'],
-    related: ['moonfire', 'economy', 'ravevar'],
+    related: ['moonfire', 'economy'],
     featured: 2,
     presentation: { poster: 'oops' },
     links: [
@@ -268,23 +268,6 @@ const records: Entry[] = [
     tags: ['Philosophy'],
     presentation: { poster: 'book' },
     related: ['economy'],
-  },
-  {
-    id: 'ravevar',
-    slug: 'ravevar',
-    section: 'sound',
-    type: 'project',
-    title: 'RAVEVAR',
-    description: 'An idea for an independent music label.',
-    status: 'published',
-    visibility: 'public',
-    stage: 'Concept',
-    tags: ['Music', 'Independent labels'],
-    presentation: { poster: 'record' },
-    related: ['oops', 'hiitown'],
-    body: [
-      'Stanjhae Music is where I make music. RAVEVAR is the name I’m exploring for the label side of that work.',
-    ],
   },
   {
     id: 'squad',
