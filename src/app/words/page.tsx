@@ -4,12 +4,12 @@ import { Box } from '@/components/primitives/Box';
 import { Icon } from '@/components/primitives/Icon';
 import { Poster } from '@/components/primitives/Poster';
 import { Head, Entries, SeriesEssays } from '@/components/Editorial';
-import { catalogue, href, when, dateLabel } from '@/data/catalogue';
+import { catalogue, href, when } from '@/data/catalogue';
 import { identity } from '@/data/identity';
 import { meta } from '@/lib/metadata';
 export const metadata = meta({
   title: 'Things I Think',
-  description: 'Stanjhae Writes. Philosophy, satire and observations on human nature.',
+  description: 'Stanjhae Writes. Essays on human nature and the ideas we take for granted.',
   path: '/words',
 });
 export default function Words() {
@@ -21,7 +21,7 @@ export default function Words() {
       <Head
         first="Things I"
         last="Think"
-        description="Stanjhae Writes. Essays, observations and the occasional detour into satire."
+        description="Stanjhae Writes. Essays on human nature and the ideas we take for granted."
       />
       {words
         .filter((e) => e.type === 'series')
@@ -47,25 +47,6 @@ export default function Words() {
         title="Recent writing"
         entries={words.filter((e) => e.type !== 'series' && !e.original && !e.series)}
       />
-      <Box as="section" className="archive-notes">
-        <Box as="h2" className="label accent">
-          From the archive
-        </Box>
-        {words
-          .filter((w) => w.original)
-          .map((w) => (
-            <Link href={href(w)} key={w.id} className="archive-item">
-              <Box as="span" className="label">
-                {dateLabel({ date: w.published })}
-              </Box>
-              <Box>
-                <Box as="h3">{w.title}</Box>
-                <Box as="p">{w.description}</Box>
-              </Box>
-              <Icon path={mdiArrowTopRight} />
-            </Link>
-          ))}
-      </Box>
       <Box as="a" className="action" href={identity.medium}>
         Stanjhae Writes on Medium <Icon path={mdiArrowTopRight} />
       </Box>

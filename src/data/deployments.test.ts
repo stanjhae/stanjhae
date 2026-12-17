@@ -8,13 +8,14 @@ describe('sortCareerLedger', () => {
 
   it('preserves the confirmed end of the OXygean role', () => {
     const role = ledger.find((item) => item.id === 'oxygean-cto')!;
+    expect(role.end).toEqual({ year: 2026, month: 12, day: 1 });
     expect(role.status).toBe('shipped');
-    expect(formatDateRange(role)).toBe('Dec 2025 — 1 Dec 2026');
+    expect(formatDateRange(role)).toBe('Dec 2025 — Dec 2026');
     expect(ledger[0]?.id).toBe('oxygean-cto');
   });
   it('uses the confirmed career dates across employment and concurrent work', () => {
     expect(ledger.map((role) => formatDateRange(role))).toEqual([
-      'Dec 2025 — 1 Dec 2026',
+      'Dec 2025 — Dec 2026',
       'Jan 2025 — May 2026',
       'Mar 2024 — Dec 2025',
       'Jan 2023 — Mar 2024',

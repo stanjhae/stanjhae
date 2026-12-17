@@ -20,13 +20,12 @@ export default function About() {
         <Box className="reading">
           <Box as="p">I’m {identity.name}. I go by stanjhae.</Box>
           <Box as="p">
-            In 2020 I wrote a <Link href="/words/a-satirical-economy">satire about money</Link>. A
-            couple of months later I was explaining how to buy land on a planet that didn’t exist. I
-            was quite serious the second time.
-          </Box>
-          <Box as="p">
-            I keep coming back to the things people agree to believe in. A border. A currency. A
-            plot of land on a virtual planet.
+            In{' '}
+            <Link href="/words/everything-is-conditional-on-love">
+              Everything Is Conditional on Love
+            </Link>
+            , I keep coming back to one question. Do we love people for the reasons we give, or do
+            we come up with the reasons afterwards?
           </Box>
           <Box as="p">
             Then there’s <Link href="/ventures/hiitown">Hiitown</Link>. Somebody has bought a

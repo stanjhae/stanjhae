@@ -1,17 +1,12 @@
 import { it, expect } from 'vitest';
 import { available, catalogue, lately, connections, when } from './catalogue';
-import { writing } from './writing';
 import { projectArchive } from './project-archive';
 import { getDeployment } from './deployments';
 import { getSystem } from './systems';
-it('keeps only the selected Medium story in the dated archive', () => {
-  expect(writing.map((entry) => entry.id)).toEqual(['economy']);
-  for (const entry of writing) {
-    expect(entry.original).toMatch(/^https:\/\/(stanjhae\.)?medium\.com\//);
-    expect(entry.published).toMatch(/^20\d\d-\d\d-\d\d$/);
-    expect(entry.body?.length).toBeGreaterThan(1);
-    expect(lately).toContain(entry);
-  }
+it('dates Oops N Stuff to its public debut and recommends the musical CV', () => {
+  const entry = lately.find((item) => item.id === 'oops')!;
+  expect(when(entry)).toBe('2026-12-06');
+  expect(connections({ entry }).map((item) => item.id)).toEqual(['send-for-the-cavalry']);
 });
 it('aligns the platform and employment end dates without marking a product defunct', () => {
   const role = getDeployment({ id: 'oxygean-cto' });

@@ -27,7 +27,7 @@ The preview is [local](http://127.0.0.1:3187). Rebuild and restart after editing
 
 ## Updates and archives
 
-Revise the four current pursuits in `src/app/now/page.tsx` when the focus changes. The full timeline uses dated public entries independently of homepage curation. Earlier project notes in `src/data/project-archive.ts` draw their titles and dates from the existing career records. Series entries appear in publication order. External essays link to their first URL. Full essays open locally, with distribution links below the body. Public Medium archive notes live in `src/data/writing.ts`. To replace a reading note with an approved local original, provide the complete body, remove the original flag and preserve the source as an external link. Keep the slug stable.
+Revise the four current pursuits in `src/app/now/page.tsx` when the focus changes. The full timeline uses dated public entries independently of homepage curation. Earlier project notes in `src/data/project-archive.ts` draw their titles and dates from the existing career records. Series entries appear in publication order. External essays link to their first URL. Full essays open locally, with distribution links below the body.
 
 ## Studio sections
 

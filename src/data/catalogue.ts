@@ -1,7 +1,6 @@
 import { getDeployment } from './deployments';
 import { projectArchive } from './project-archive';
 import { essays } from './essays';
-import { writing } from './writing';
 import type { Route } from 'next';
 
 export const kinds = {
@@ -112,7 +111,6 @@ const records: Entry[] = [
   },
   ...projectArchive,
   ...essays,
-  ...writing,
   // Hold these names out of all public surfaces until there is a confirmed role and description.
   {
     id: 'playdate',
@@ -197,7 +195,8 @@ const records: Entry[] = [
     visibility: 'public',
     stage: 'Active',
     tags: ['Entertainment', 'Storytelling'],
-    related: ['economy'],
+    published: '2026-12-06',
+    related: [cavalry.id],
     featured: 2,
     presentation: { poster: 'oops' },
     links: [
@@ -220,7 +219,6 @@ const records: Entry[] = [
     stage: 'Active',
     tags: ['Philosophy'],
     presentation: { poster: 'book' },
-    related: ['economy'],
   },
 ];
 

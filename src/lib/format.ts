@@ -47,8 +47,7 @@ export function formatMonthStamp({
   uppercase?: boolean;
 }): string {
   const monthLabel = stamp.month === undefined ? undefined : MONTH_LABELS[stamp.month - 1];
-  const monthAndYear = monthLabel === undefined ? `${stamp.year}` : `${monthLabel} ${stamp.year}`;
-  const text = stamp.day && monthLabel ? `${stamp.day} ${monthAndYear}` : monthAndYear;
+  const text = monthLabel === undefined ? `${stamp.year}` : `${monthLabel} ${stamp.year}`;
   return uppercase ? text.toUpperCase() : text;
 }
 
