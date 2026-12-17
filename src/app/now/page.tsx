@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { Box } from '@/components/primitives/Box';
 import { Head } from '@/components/Editorial';
+import { identity } from '@/data/identity';
 import { dateLabel, lately, href, when } from '@/data/catalogue';
 import { meta } from '@/lib/metadata';
 export const metadata = meta({
   title: 'Things I’m Doing',
-  description:
-    'Notes on leaving OXygean, building Hiitown in The Gambia and Liberia, and making room for new ideas.',
+  description: 'Send for the Cavalry, building Hiitown, animated stories and essays.',
   path: '/now',
 });
 export default function Now() {
@@ -23,23 +23,27 @@ export default function Now() {
           <Box as="h2" className="label accent">
             On my desk
           </Box>
-          <Box as="p">13 December 2026</Box>
+          <Box as="p">17 December 2026</Box>
         </Box>
         <Box className="reading">
+          <Box as="p">I left my role as CTO at OXygean on 1 December.</Box>
           <Box as="p">
-            I’ve just given this site a new front door. Now I have to decide what to put in all
-            these rooms.
+            Somewhere between{' '}
+            {identity.availableForWork && (
+              <>
+                looking for my next <Link href="/cv">engineering role</Link>,{' '}
+              </>
+            )}
+            working on <Link href="/ventures/hiitown">Hiitown</Link> and deciding which unfinished
+            idea to pick up next, I turned my CV into a rap song. It’s called{' '}
+            <Link href="/sound/send-for-the-cavalry">Send for the Cavalry</Link>.
           </Box>
           <Box as="p">
-            <Link href="/ventures/hiitown">Hiitown</Link> is in Liberia as well as The Gambia. I’m
-            thinking about how someone in Monrovia finds a place to eat, and how the person running
-            that place gets found.
+            I’m also experimenting with animated stories through{' '}
+            <Link href="/ventures/oops-n-stuff">Oops N Stuff</Link> and writing an essay series
+            called <Link href="/words/on-the-nature-of-things">On the Nature of Things</Link>.
           </Box>
-          <Box as="p">
-            I’m also wondering which <Link href="/ventures/oops-n-stuff">Oops N Stuff</Link>{' '}
-            characters would survive a move from a video into a game. That question has some
-            competition from <Link href="/words/on-the-nature-of-things">an essay series</Link>.
-          </Box>
+          <Box as="p">My browser has an unreasonable number of tabs open.</Box>
           <Link className="action" href="/unfinished">
             The Unfinished →
           </Link>

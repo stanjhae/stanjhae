@@ -12,11 +12,9 @@ export const notes: Entry[] = [
     status: 'published',
     visibility: 'public',
     related: ['hiitown', 'nature'],
-    description:
-      'Today I put a new version of this site online. My CV is still here. It’s got a much smaller room.',
+    description: 'Writing, music and projects now share one home.',
     body: [
-      'It used to be very easy to tell what I did for a living from my homepage. Try working out from that same page whether I’d ever written satire.',
-      'Now you can start with an essay, end up at an auction for the rest of the hour, and find the CV if you were genuinely looking for it. I’m curious where people will go first.',
+      'The new site brings together the essay archive, music, experiments and engineering CV. The timeline puts the dated pieces in order.',
     ],
   },
   {
@@ -27,12 +25,9 @@ export const notes: Entry[] = [
     title: 'My last day at OXygean',
     activity: '2026-12-01',
     tags: ['Work'],
-    status: 'published',
-    visibility: 'public',
-    related: ['new-home', 'hiitown'],
+    status: 'archived',
+    visibility: 'private',
+    related: ['hiitown'],
     description: 'I finished my time as CTO at OXygean on 1 December.',
-    body: [
-      'I want to spend more of my time building things I can own and live with for a while. Hiitown is one of them. The rest of this site should give you a sense of how many different directions that could take.',
-    ],
   },
 ];

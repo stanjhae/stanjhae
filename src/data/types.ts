@@ -74,7 +74,8 @@ export interface SystemBuild {
 
 /* ── Arsenal ────────────────────────────────────────────────────────────── */
 
-export type ArsenalCategoryId = 'languages' | 'backend' | 'ai' | 'platform';
+export type ArsenalCategoryId =
+  'languages' | 'frontend' | 'backend' | 'data' | 'ai' | 'platform' | 'blockchain';
 
 export interface ArsenalCategory {
   id: ArsenalCategoryId;

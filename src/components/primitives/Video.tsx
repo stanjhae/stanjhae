@@ -9,19 +9,27 @@ export function Video({
   title,
   url,
   experience,
+  duration = '3:06',
+  children,
 }: {
   title: string;
   url: string;
   experience: string;
+  duration?: string;
+  children?: React.ReactNode;
 }) {
   const id = youtubeId({ url });
   const [open, setOpen] = useState(false);
-  const poster = (
+  const poster = children ?? (
     <Image src="/art/cavalry.jpg" width={1280} height={720} alt="My CV has a beat" unoptimized />
   );
   if (!id)
     return (
-      <a className="film" href={experience} aria-label="Read my engineering experience">
+      <a
+        className="film"
+        href={experience}
+        aria-label={children ? 'Read the story' : 'Read my engineering experience'}
+      >
         {poster}
       </a>
     );
@@ -35,11 +43,11 @@ export function Video({
           event.preventDefault();
           setOpen(true);
         }}
-        aria-label={'Play ' + title + ' · 3:06'}
+        aria-label={'Play ' + title + ' · ' + duration}
       >
         {poster}
         <span>
-          <Icon path={mdiPlay} /> Watch the full video · 3:06
+          <Icon path={mdiPlay} /> Watch the full video · {duration}
         </span>
       </a>
     );
@@ -63,7 +71,7 @@ export function Video({
         Watch on YouTube ↗
       </a>
       <a className="action" href={experience}>
-        Read experience ↓
+        {children ? 'Read the story ↓' : 'Read experience ↓'}
       </a>
     </>
   );

@@ -36,6 +36,6 @@ export const figures: Figure[] = [
     alt: 'A black vinyl record rises out of the surf.',
     note: 'A groove on a record is a single, very long spiral. A wave breaks once. Put the needle back and it breaks again.',
     path: '/sound',
-    link: 'Things I hear',
+    link: 'Music',
   },
 ];

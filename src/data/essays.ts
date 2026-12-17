@@ -31,7 +31,9 @@ export function readingTime({ body }: { body: Block[] }) {
           ? block.quote
           : 'heading' in block
             ? block.heading
-            : (block.caption ?? ''),
+            : 'flow' in block
+              ? block.flow.join(' ')
+              : (block.caption ?? ''),
     )
     .join(' ');
   return Math.max(1, Math.ceil((text.match(/\S+/g)?.length ?? 0) / 220));

@@ -19,7 +19,7 @@ export function Cover() {
           <Wordmark />
         </Box>
         <Box as="p" className="by-name">
-          Stanjhae Orji · Engineer, founder, musician and writer
+          Stanjhae Orji · Software Engineer. Founder. Creator.
         </Box>
         <Box as="p" className="statement">
           I make <Box as="em">things.</Box>

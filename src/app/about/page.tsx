@@ -56,7 +56,8 @@ export default function About() {
         </Box>
         <Box>
           <Box as="p" className="standfirst">
-            For creative collaborations, partnerships, investment or sponsorship, write to me.
+            For {identity.availableForWork && 'engineering opportunities, '}interesting problems,
+            creative collaborations, partnerships or investment, write to me.
           </Box>
           <Box className="actions">
             <Box as="a" href={'mailto:' + identity.email} className="action">

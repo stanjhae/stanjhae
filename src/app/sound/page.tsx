@@ -6,7 +6,7 @@ import { Entries, Head } from '@/components/Editorial';
 import { catalogue } from '@/data/catalogue';
 import { meta } from '@/lib/metadata';
 export const metadata = meta({
-  title: 'Things I Hear',
+  title: 'Music',
   description: 'Recordings and releases from Stanjhae Music.',
   path: '/sound',
 });
@@ -14,7 +14,7 @@ export default function Sound() {
   const sound = catalogue.filter((e) => e.section === 'sound');
   return (
     <Box className="wrap inner">
-      <Head first="Things I" last="Hear" />
+      <Head first="" last="Music" />
       <Box className="spotlight">
         <Image
           src="/art/sound.webp"

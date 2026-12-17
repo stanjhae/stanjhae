@@ -1,17 +1,6 @@
 import type { Deployment } from './types';
 
-/**
- * LEADERSHIP, VENTURES & ADVISORY.
- *
- * Same `Deployment` shape as primary experience so the deployments module can
- * render one merged timeline, distinguished by `kind`. These run concurrently
- * with salaried roles, so their release tags branch off the primary release
- * they overlap: Hiitown began during v2 (Track24) and the Wealthview engagement
- * sat inside v4 (Voizzit IndiaFirst).
- *
- * Hiitown is dated "2022 - Present" on the CV with no month, so its start
- * stamp carries year precision only.
- */
+// Advisory and founder roles can overlap employment.
 export const ventures: Deployment[] = [
   {
     id: 'wealthview-cto-consultant',
@@ -22,12 +11,12 @@ export const ventures: Deployment[] = [
     employmentType: null,
     location: 'Dubai, UAE',
     start: { year: 2025, month: 1 },
-    end: { year: 2025, month: 1 },
+    end: { year: 2026, month: 5 },
     status: 'shipped',
-    summary: 'Advised the team on how property listings and customer enquiries would fit together.',
+    summary: null,
     highlights: [
-      'Directed architecture for a scalable CRM and property-listings platform serving agencies and end clients.',
-      'Established CI/CD, testing and security standards, and aligned engineering delivery with business milestones.',
+      'Designed how property listings and customer enquiries would connect in the CRM, so agencies could follow an enquiry back to the property that prompted it.',
+      'Turned business milestones into a delivery plan and set standards for automated releases, testing and security reviews.',
     ],
     stack: ['Next.js', 'Cloudinary', 'CI/CD', 'Testing', 'Security'],
     systemIds: ['wealthview-web'],
@@ -35,19 +24,18 @@ export const ventures: Deployment[] = [
   {
     id: 'hiitown-founding-engineer',
     kind: 'venture',
-    release: 'v2.1.0-venture',
+    release: 'v1.1.0-venture',
     company: 'Hiitown',
-    role: 'Founding Engineer',
+    role: 'Founder and Engineer',
     employmentType: null,
     location: 'Remote / UAE, The Gambia & Liberia',
-    start: { year: 2022 },
+    start: { year: 2020, month: 11 },
     end: null,
     status: 'active',
-    summary:
-      'Founded Hiitown, now in The Gambia and Liberia. Built ticketing, logistics and white-label products and delivered more than 15,000 tickets across over 100 events.',
+    summary: null,
     highlights: [
-      'Built ticketing and commerce flows across React Native, Next.js, Express/MongoDB and Cloud Run, including QR check-in, Apple Wallet passes, WhatsApp ticket delivery and Stripe/Paystack/ModemPay checkout.',
-      'Built last-mile dispatch with Cloud Tasks and a multi-tenant Fastify platform on Cloud Run for independently branded partner apps, sharing auth, payments, content and backend services.',
+      'Built a shared checkout for web and mobile with Stripe, Paystack and ModemPay. Organisers can sell tickets, deliver them through WhatsApp or Apple Wallet and scan them at the door.',
+      'Built courier dispatch with Cloud Tasks and a shared Fastify backend on Cloud Run so partners could launch branded apps without rebuilding accounts and payments.',
     ],
     stack: [
       'React Native',

@@ -10,7 +10,7 @@
  * A point on the calendar with optional month and day precision.
  *
  * `month` is 1-indexed (1 = January) and optional: the CV states some periods
- * at year precision only (Hiitown, "2022 - Present"), and inventing a month
+ * at year precision only, and inventing a month
  * would be a fabrication. Formatters render year-only stamps as "2022";
  * duration maths widens a year-only stamp to the full year it denotes.
  */

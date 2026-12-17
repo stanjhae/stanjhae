@@ -15,7 +15,7 @@ export default function Make() {
       <Head
         first="Things I"
         last="Make"
-        description="A ticket, a game, a clock. Sometimes the question is whether anyone will pay for an hour."
+        description="Ticketing in The Gambia, stories on YouTube and an experiment in selling time."
       />
       <Selection />
       <Entries

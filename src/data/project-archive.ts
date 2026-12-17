@@ -7,7 +7,7 @@ const notes: {
   id: string;
   topic: string;
   description: string;
-  body: string[];
+  body: NonNullable<Entry['body']>;
   related: string[];
   role?: Entry['role'];
   featuredOnHomepage?: number;
@@ -31,6 +31,16 @@ const notes: {
     body: [
       'A shop sells a product. A carrier sells the trip from the shop to your door. Somewhere between the two, a customer wants to know what the whole thing will cost.',
       'I worked on the Shopify app and WooCommerce plugin that brought carrier quotes into the store and passed orders along for dispatch.',
+      { heading: 'From a quote to a delivery' },
+      'At checkout, the store needs a price for the trip. Once the shopper places the order, the carrier needs the details to fulfil it. Trippa handled both steps across two different store platforms.',
+      {
+        flow: [
+          'Shopify or WooCommerce checkout',
+          'Trippa requests a carrier quote',
+          'The store displays the delivery price',
+          'Confirmed order goes to dispatch',
+        ],
+      },
     ],
     related: ['hiitown', 'lifify'],
   },
@@ -41,7 +51,18 @@ const notes: {
     description:
       'A language model scored Twitter posts to calculate community rewards on Algorand.',
     body: [
-      'The Aura Engine took posts on Twitter and used a language model to score them. Those scores went into a ledger that connected engagement to rewards on Algorand.',
+      'The Aura Engine used OpenAI to score posts on Twitter. The score was only one input to a rewards system. The system also needed a record of each contribution and a way to connect that activity to staking.',
+      { heading: 'Where the model stopped' },
+      'The model evaluated the text. An off-chain ledger recorded the resulting SAURA scores. The staking interface on Algorand used that record to weight rewards by engagement.',
+      {
+        flow: [
+          'Twitter posts',
+          'Language model scoring',
+          'Off-chain SAURA ledger',
+          'Engagement-weighted rewards on Algorand',
+        ],
+      },
+      { heading: 'The incentive problem' },
       'There’s a question hiding in the scoring. If people know what earns a reward, how long before they start writing for the scorer?',
     ],
     related: ['earth-income'],
@@ -52,8 +73,8 @@ const notes: {
     topic: 'Property',
     description: 'A Dubai property catalogue that connects an enquiry to the people handling it.',
     body: [
-      'As a technical adviser to Wealthview Real Estate, I helped plan how listings and the customer database would fit together. The catalogue covered both planned developments and existing homes.',
-      'The work included setting up a delivery plan and the checks the team would use when publishing changes.',
+      'I advised Wealthview Real Estate as a CTO consultant. I designed how the property catalogue and customer database would connect so an agent could trace an enquiry to its listing. The catalogue covered both planned developments and existing homes.',
+      'My role also covered delivery planning, automated testing, security reviews and release checks. The engineering team used those standards to prepare changes for production.',
     ],
     related: ['earth-land'],
   },

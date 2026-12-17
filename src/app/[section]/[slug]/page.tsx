@@ -12,7 +12,10 @@ import {
   type Entry,
   type Block,
 } from '@/data/catalogue';
+import { getSystem } from '@/data/systems';
+import { formatDateRange } from '@/lib/format';
 import { readingTime } from '@/data/essays';
+import { Video } from '@/components/primitives/Video';
 import { Recording } from '@/components/Recording';
 import { identity } from '@/data/identity';
 import { pages } from '@/data/navigation';
@@ -47,6 +50,16 @@ export async function generateMetadata({ params }: Props) {
 }
 function Paragraph({ block }: { block: Block }) {
   if (typeof block === 'string') return <Box as="p">{block}</Box>;
+  if ('flow' in block)
+    return (
+      <Box as="ol" className="project-flow">
+        {block.flow.map((step) => (
+          <Box as="li" key={step}>
+            {step}
+          </Box>
+        ))}
+      </Box>
+    );
   if ('quote' in block) return <Box as="blockquote">“{block.quote}”</Box>;
   if ('heading' in block) return <Box as="h2">{block.heading}</Box>;
   return (
@@ -57,7 +70,13 @@ function Paragraph({ block }: { block: Block }) {
   );
 }
 function Intro({ entry }: { entry: Entry }) {
-  const label = [kinds[entry.type], entry.role, entry.stage, dateLabel({ date: when(entry) })]
+  const period = entry.role === 'Adviser' ? getSystem({ id: entry.id })?.period : null;
+  const label = [
+    kinds[entry.type],
+    entry.role,
+    entry.stage,
+    period ? formatDateRange(period) : dateLabel({ date: when(entry) }),
+  ]
     .filter(Boolean)
     .join('  /  ');
   return (
@@ -100,10 +119,23 @@ export default async function Detail({ params }: Props) {
           <Intro entry={entry} />
           {illustrated && (
             <Box as="figure">
-              <Poster entry={entry} />
+              {entry.id === 'oops' ? (
+                <Video
+                  title="Meet the Oopsies: 8 Bots, Zero Manners"
+                  url="https://youtu.be/JIzi7ClnzsI"
+                  duration="1:41"
+                  experience="#story"
+                >
+                  <Poster entry={entry} />
+                </Video>
+              ) : (
+                <Poster entry={entry} />
+              )}
               {!entry.media && (
                 <Box as="figcaption" className="label mt-3">
-                  Concept artwork
+                  {entry.id === 'oops'
+                    ? 'Meet the Oopsies · 8 Bots, Zero Manners'
+                    : 'Concept artwork'}
                 </Box>
               )}
             </Box>
@@ -111,7 +143,7 @@ export default async function Detail({ params }: Props) {
         </Box>
         {entry.id === identity.cvReleaseId && <Recording placement="detail" />}
         {entry.release && <Release title={entry.title} release={entry.release} />}
-        <Box className={cn('reading', { drop: entry.presentation?.dropCap })}>
+        <Box id="story" className={cn('reading', { drop: entry.presentation?.dropCap })}>
           {entry.original && (
             <Box as="p" className="reading-label label">
               Archive note · {entry.tags[0]}

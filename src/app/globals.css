@@ -1789,7 +1789,7 @@ footer .follow button {
   height: 100%;
   object-fit: contain;
 }
-.film span {
+.film > span {
   font-size: clamp(0.8rem, 1.05vw, 1.05rem);
   position: absolute;
   bottom: 5%;
@@ -1803,7 +1803,7 @@ footer .follow button {
   border: 1px solid;
   font-weight: 600;
 }
-.film svg {
+.film > span svg {
   font-size: 1.4em;
 }
 .detail-recording {
@@ -1863,9 +1863,9 @@ footer .follow button {
 }
 .evidence {
   border-top: 1px solid var(--rule);
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   align-items: start;
-  padding: 3vw 0 4vw;
+  padding: 2em 0 0;
   gap: 3vw;
 }
 .evidence h3 {
@@ -1967,7 +1967,7 @@ footer .follow button {
     margin: 0;
   }
   .cv-intro h1 {
-    font-size: 9.65vw;
+    font-size: min(9.65vw, 3.6rem);
   }
   .cv-intro .profession {
     font-size: 1.4rem;
@@ -2110,4 +2110,184 @@ footer .follow button {
   .work-item p {
     max-width: 55ch;
   }
+}
+
+/* Engineering CV */
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--rule);
+  padding: 1.6em 0;
+  gap: 2em;
+}
+.results > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.results dd {
+  font: 500 clamp(2.15rem, 4.3vw, 5rem)/1.1 var(--serif);
+  letter-spacing: -0.05em;
+  color: var(--signal);
+}
+.results dt {
+  font-size: 0.92em;
+}
+@media screen {
+  .cv-intro {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 7vw;
+    padding-bottom: 2.2em;
+  }
+  .cv .roles {
+    font-size: 1em;
+    border-left: 1px solid var(--rule);
+    padding-left: 3vw;
+  }
+  .cv .roles h2 {
+    font: 600 0.8em/1.4 var(--sans);
+    letter-spacing: 0.08em;
+    color: var(--signal);
+  }
+  .cv .roles strong {
+    display: block;
+    margin-top: 1em;
+  }
+  .cv .skip-cv {
+    margin: 1rem 0;
+  }
+  .cv-recording {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 4vw;
+    align-items: center;
+    padding: 1em 0 3em;
+  }
+  .cv-recording .label {
+    margin-top: 0;
+  }
+  #builds {
+    padding-block: 2em 3em;
+  }
+  #builds h2 {
+    margin-bottom: 0.65em;
+  }
+  .evidence a {
+    text-decoration: underline;
+  }
+  #skills > div > div {
+    display: grid;
+    grid-template-columns: 11em 1fr;
+    gap: 0.6em;
+    align-items: baseline;
+    margin: 0.65em 0;
+  }
+  #skills p {
+    margin: 0;
+  }
+}
+@media screen and (max-width: 900px) {
+  .cv .roles {
+    margin-top: 1.6em;
+    border: 0;
+    padding: 0;
+    font-size: 0.92em;
+  }
+  .cv-recording {
+    display: block;
+    padding-bottom: 1.5em;
+  }
+  .cv-recording .label {
+    margin-top: 1.2em;
+  }
+  #skills > div > div {
+    display: block;
+    margin: 1em 0;
+  }
+}
+@media (max-width: 600px) {
+  .results {
+    grid-template-columns: 1fr;
+    gap: 0.75em;
+  }
+  .results > div {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.8em;
+  }
+  .results dd {
+    font-size: 1.95rem;
+    flex: 0 0 3.7em;
+  }
+  .results dt {
+    font-size: 0.85em;
+  }
+}
+@media print {
+  .results {
+    padding: 6pt 0;
+    margin-bottom: 8pt;
+  }
+  .results dd {
+    font-size: 15pt;
+    color: var(--obsidian);
+  }
+  .results dt {
+    font-size: 8.5pt;
+  }
+  #skills > div > div {
+    display: flex;
+    align-items: baseline;
+    gap: 10pt;
+  }
+  #skills h3 {
+    width: 92pt;
+    flex-shrink: 0;
+  }
+  .cv .spread {
+    padding-block: 8pt;
+    line-height: 1.35;
+  }
+  .cv li {
+    margin-top: 3.5pt;
+  }
+}
+
+.film > .poster {
+  aspect-ratio: 16/9;
+}
+.film > span {
+  z-index: 1;
+}
+.project-flow {
+  counter-reset: step;
+  list-style: none;
+  margin-block: 1.5em;
+  font: 500 0.8em/1.4 var(--sans);
+}
+.project-flow li {
+  counter-increment: step;
+  display: flex;
+  gap: 1em;
+  align-items: baseline;
+  border-top: 1px solid var(--rule);
+  padding: 0.8em 0;
+}
+.project-flow li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.project-flow li::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+.film .oops {
+  transform: translate(-12%, -12%) rotate(-10deg) scale(0.62);
+}
+.film .poster {
+  place-content: center;
+}
+.film:hover .poster {
+  color: var(--obsidian);
 }

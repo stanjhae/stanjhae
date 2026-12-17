@@ -7,7 +7,7 @@ import { SelectedWork } from '@/components/SelectedWork';
 import { meta } from '@/lib/metadata';
 
 export const metadata = meta({
-  title: 'Stanjhae Orji — Engineer, Founder, Musician & Writer',
+  title: 'Stanjhae Orji — Software Engineer. Founder. Creator.',
   description:
     'I make things. Some run on code. Some run on beats. Some are just thoughts that got out of hand.',
   path: '/',

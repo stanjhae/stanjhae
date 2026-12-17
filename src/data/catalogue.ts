@@ -1,3 +1,4 @@
+import { getDeployment } from './deployments';
 import { identity } from './identity';
 import { projectArchive } from './project-archive';
 import { fragments } from './fragments';
@@ -24,6 +25,7 @@ export type Block =
   | string
   | { heading: string }
   | { quote: string }
+  | { flow: string[] }
   | { image: string; alt: string; caption?: string };
 export type Entry = {
   id: string;
@@ -39,7 +41,7 @@ export type Entry = {
   updated?: string;
   // Event dates can have less precision than publication dates.
   activity?: string;
-  stage?: 'Active' | 'Emerging' | 'Prototype' | 'Concept' | 'Released' | 'Past';
+  stage?: 'Active' | 'Emerging' | 'Prototype' | 'Concept' | 'Released' | 'Past' | 'Archived';
   role?:
     | 'Founder'
     | 'Co-founder'
@@ -74,6 +76,7 @@ export type Entry = {
   body?: Block[];
 };
 
+const hiitownStart = getDeployment({ id: 'hiitown-founding-engineer' })!.start;
 const appStore = 'https://apps.apple.com/us/app/hiitown/id1540507642';
 export const cavalry = {
   id: 'send-for-the-cavalry',
@@ -152,23 +155,31 @@ const records: Entry[] = [
     status: 'published',
     visibility: 'public',
     role: 'Founder',
-    activity: '2022',
+    activity: hiitownStart.year + '-' + String(hiitownStart.month).padStart(2, '0'),
     updated: '2026-12-13',
     stage: 'Active',
     tags: ['Local commerce', 'Events', 'Africa'],
     related: ['squad', 'food', 'trippa', 'hour'],
     featured: 1,
-    presentation: { poster: 'ticket' },
+    media: {
+      src: '/art/hiitown-gambia.jpg',
+      alt: 'Hiitown’s public marketplace in The Gambia with Events, Food and Shops in the navigation',
+    },
     links: [
       { label: 'Visit Hiitown', url: 'https://hiitown.com' },
       { label: 'Hiitown in The Gambia', url: 'https://hiitown.com/gambia' },
       { label: 'Hiitown in Liberia', url: 'https://hiitown.com/liberia' },
     ],
     body: [
-      'I founded Hiitown in 2022. It brings together some very ordinary decisions. Where are we going? Who’s coming? Has anybody eaten?',
+      'I founded Hiitown to bring together some very ordinary decisions. Where are we going? Who’s coming? Has anybody eaten?',
       { heading: 'One ticket, two sides' },
       'On one side, someone scrolling through events in Banjul or Kololi. On the other, an organiser trying to get a queue of people through a door. A ticket has to work for both.',
       'I built the path between them. You can buy your ticket online and have it sent to WhatsApp or save it in Apple Wallet. At the venue, the organiser scans a QR code. Hiitown has handled more than 15,000 tickets across over 100 events.',
+      { heading: 'What happens if checkout times out?' },
+      'A payment can go through even when the buyer never sees the confirmation. If they tap again, the system needs to recognise a retry of the same purchase.',
+      'I built a single checkout API for the Next.js site and React Native app. Stripe, Paystack and ModemPay send payment updates through webhooks. The API treats a repeated request for the same purchase as a retry, so the buyer can try again without starting a second order.',
+      { heading: 'One checkout, different storefronts' },
+      'Partner brands needed their own storefronts. Rebuilding accounts and payments for each one would also mean maintaining several versions of the same checkout. I kept those services shared and used Fastify on Cloud Run to serve the different brands.',
       { heading: 'Who’s coming?' },
       'Choosing an event is one decision. Getting four people to make it is quite another. Hiitown lets friends form a squad around an event and set a goal together. The group has something more useful to go on than four versions of “I might come.”',
       { heading: 'Beyond the venue' },
@@ -177,8 +188,7 @@ const records: Entry[] = [
       'You can look for an event in Monrovia or somewhere to eat in Paynesville. If you order food through our pilot in Monrovia, you pay in cash when it arrives.',
       { heading: 'After checkout' },
       'The restaurant knows the order. The courier needs a destination. The person who ordered wants to know where lunch is. The tracking and dispatch work has to keep those three versions of the same trip in agreement.',
-      { heading: 'Under the counter' },
-      'The same business stretches into dispatch for rides, parcels and errands. I built shared payment and account services, courier tracking and a way for partners to run independently branded products on the same infrastructure.',
+      'For rides, parcels and errands, I used Cloud Tasks to retry dispatch and built courier tracking so customers could follow the trip.',
     ],
   },
   {
@@ -214,18 +224,18 @@ const records: Entry[] = [
     type: 'experiment',
     title: 'Own This Hour',
     description:
-      'Bid on a public clock in Dubai to hold the rest of the hour until someone outbids you.',
+      'An archived experiment in which people bid for the time left on a public clock in Dubai.',
     status: 'published',
     visibility: 'public',
     tags: ['Time', 'Auctions'],
     featured: 3,
     presentation: { poster: 'hour' },
-    links: [{ label: 'See the clock', url: 'https://ownthishour.com' }],
+    stage: 'Archived',
     related: ['earth'],
     body: [
-      'A public clock in Dubai has one hour up for grabs. The highest bidder holds it until someone outbids them or the next hour begins.',
-      'At twelve, there’s a whole hour left to own. By half past, the clock is offering half as much. How much is it worth if somebody else wants it too?',
-      'Bid at 12:59 and you might find yourself the proud owner of a very expensive minute.',
+      'The auction is offline. When it ran, the highest bidder held the clock until someone outbid them or a new hour began.',
+      'At twelve, a bid could buy a whole hour. By half past, the same bid bought half as much. What would you pay if somebody else wanted it too?',
+      'At 12:59 you could end up the proud owner of a very expensive minute.',
     ],
   },
   {

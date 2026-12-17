@@ -12,14 +12,25 @@ describe('sortCareerLedger', () => {
     expect(formatDateRange(role)).toBe('Dec 2025 — 1 Dec 2026');
     expect(ledger[0]?.id).toBe('oxygean-cto');
   });
+  it('uses the confirmed career dates across employment and concurrent work', () => {
+    expect(ledger.map((role) => formatDateRange(role))).toEqual([
+      'Dec 2025 — 1 Dec 2026',
+      'Jan 2025 — May 2026',
+      'Mar 2024 — Dec 2025',
+      'Jan 2023 — Mar 2024',
+      'Mar 2021 — Jan 2023',
+      'Nov 2020 — Present',
+      'Jun 2019 — Mar 2021',
+    ]);
+  });
   it('keeps remaining entries newest-first so ventures sit beside salaried work', () => {
     expect(ledger.map((entry) => entry.id)).toEqual([
       'oxygean-cto',
       'wealthview-cto-consultant',
       'voizzit-technical-lead',
       'cashew-senior-frontend',
-      'hiitown-founding-engineer',
       'track24-frontend-lead',
+      'hiitown-founding-engineer',
       'the-it-solutions-developer',
     ]);
   });

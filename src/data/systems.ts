@@ -1,4 +1,11 @@
 import type { SystemBuild, SystemTier } from './types';
+import { getDeployment } from './deployments';
+
+function careerPeriod({ id }: { id: string }) {
+  const role = getDeployment({ id });
+  if (!role) throw new Error('Missing career record for ' + id);
+  return { start: role.start, end: role.end };
+}
 
 /**
  * The builds, presented by the systems module as monitored services.
@@ -28,9 +35,9 @@ export const systems: SystemBuild[] = [
     tier: 'flagship',
     status: 'operational',
     date: null,
-    period: { start: { year: 2025, month: 12 }, end: { year: 2026, month: 12, day: 1 } },
+    period: careerPeriod({ id: 'oxygean-cto' }),
     description:
-      'The platform served approximately 400,000 monthly active users during my time as CTO.\n\nParticipants complete short jobs and referrals for OXIT, then activate OXME on-chain after KYC; businesses pay those participants through the same rail.\n\nReact Native with encrypted Realm, NestJS API and Bull worker, admin console, OXME Factory checkout (Privy / MoonPay), and UUPS Solidity on Base with Safe treasury ops.',
+      'Participants complete short jobs and referrals for OXIT, then activate OXME on-chain after KYC; businesses pay those participants through the same rail.\n\nReact Native with encrypted Realm, NestJS API and Bull worker, admin console, OXME Factory checkout (Privy / MoonPay), and UUPS Solidity on Base with Safe treasury ops.',
     stack: [
       'React Native',
       'Realm',
@@ -47,7 +54,6 @@ export const systems: SystemBuild[] = [
       'Solidity',
     ],
     metrics: [
-      { id: 'mau', label: 'MONTHLY ACTIVE USERS', value: '~400,000', numeric: 400000 },
       { id: 'partnerships', label: 'THIRD-PARTY PARTNERSHIPS', value: '6 active', numeric: 6 },
     ],
     originId: 'oxygean-cto',
@@ -59,7 +65,7 @@ export const systems: SystemBuild[] = [
     tier: 'flagship',
     status: 'operational',
     date: null,
-    period: { start: { year: 2022 }, end: null },
+    period: careerPeriod({ id: 'hiitown-founding-engineer' }),
     description:
       'Events and ticketing for 15,000+ tickets and 100+ events.\n\nReact Native and Next.js clients, QR check-in, Apple Wallet passes, WhatsApp ticket delivery, and checkout in Stripe, Paystack and ModemPay.',
     stack: [
@@ -89,7 +95,7 @@ export const systems: SystemBuild[] = [
     tier: 'flagship',
     status: 'operational',
     date: null,
-    period: { start: { year: 2022 }, end: null },
+    period: careerPeriod({ id: 'hiitown-founding-engineer' }),
     description:
       'Last-mile rides, parcels and errands — courier tracking, Cloud Tasks dispatch retries, and provider payouts through the same Stripe / Paystack / ModemPay wallet.',
     stack: ['Cloud Tasks', 'Express', 'Cloud Run', 'Stripe', 'Paystack', 'ModemPay'],
@@ -103,7 +109,7 @@ export const systems: SystemBuild[] = [
     tier: 'flagship',
     status: 'operational',
     date: null,
-    period: { start: { year: 2022 }, end: null },
+    period: careerPeriod({ id: 'hiitown-founding-engineer' }),
     description:
       'One monorepo: shared design and domain packages.\n\nExpress for the Hiitown marketplace, Fastify tenants on Cloud Run for Wealthview and partner brands, media on Cloudflare / Cloudinary.',
     stack: [
@@ -133,7 +139,7 @@ export const systems: SystemBuild[] = [
     tier: 'flagship',
     status: 'shipped',
     date: null,
-    period: { start: { year: 2024, month: 3 }, end: { year: 2025, month: 11 } },
+    period: careerPeriod({ id: 'voizzit-technical-lead' }),
     description:
       'Android TV learning platform scaled to 500,000+ active devices, built on offline-first sync, local encryption and low-connectivity-optimized analytics.',
     stack: ['Android TV', 'Offline-first sync', 'Local encryption', 'Analytics'],
@@ -150,7 +156,7 @@ export const systems: SystemBuild[] = [
     tier: 'flagship',
     status: 'shipped',
     date: null,
-    period: { start: { year: 2024, month: 3 }, end: { year: 2025, month: 11 } },
+    period: careerPeriod({ id: 'voizzit-technical-lead' }),
     description:
       'News and OTT products built in a unified Next.js + React Native monorepo spanning mobile, TV and web.\n\nScalable video hosting and live-streaming infrastructure for high-traffic broadcast events.',
     stack: ['Next.js', 'React Native', 'Monorepo', 'Video hosting', 'Live streaming'],
@@ -167,7 +173,7 @@ export const systems: SystemBuild[] = [
     tier: 'flagship',
     status: 'shipped',
     date: null,
-    period: { start: { year: 2023, month: 1 }, end: { year: 2024, month: 2 } },
+    period: careerPeriod({ id: 'cashew-senior-frontend' }),
     description:
       'Core buy-now-pay-later experiences and a merchant-facing CMS used daily by thousands of customers.',
     stack: [],
@@ -183,7 +189,7 @@ export const systems: SystemBuild[] = [
     tier: 'flagship',
     status: 'shipped',
     date: null,
-    period: { start: { year: 2021, month: 3 }, end: { year: 2023, month: 1 } },
+    period: careerPeriod({ id: 'track24-frontend-lead' }),
     description:
       'Mission-critical security and asset-tracking platform.\n\nBuilt interactive geospatial features with Mapbox for real-time asset visualization and situational awareness, then led frontend delivery for Atlas V1.',
     stack: ['Mapbox', 'Geospatial'],
@@ -197,7 +203,7 @@ export const systems: SystemBuild[] = [
   /* ── SELECTED BUILDS ──────────────────────────────────────────────────── */
   {
     id: 'oxygen-local-brain',
-    name: 'Oxygen Local Brain V1',
+    name: 'On-Device Language Classification',
     category: 'ML PROTOTYPE',
     tier: 'selected',
     status: 'prototype',
@@ -246,7 +252,7 @@ export const systems: SystemBuild[] = [
     tier: 'selected',
     status: 'shipped',
     date: { year: 2025, month: 1 },
-    period: null,
+    period: careerPeriod({ id: 'wealthview-cto-consultant' }),
     description:
       'Dubai real-estate marketing and listings — off-plan and secondary, inquiries, referrals, Cloudinary media. Built in the Hiitown Fastify white-label factory.',
     stack: ['Next.js', 'Cloudinary', 'Fastify'],
